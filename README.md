@@ -38,6 +38,7 @@ Android 7.0 or newer.
 | **Flashcards** | Spaced repetition like Anki: tap to see the answer, then pick Again, Hard, Good or Easy. Each card comes back right when you're about to forget it. |
 | **Courses** | Switch courses, add ready-made course packs from this repo, or import your own course file or Anki flashcards. |
 | **Quests** | Daily quests that reset each morning, a session tracker, your own quests, and a 30-day habit grid. |
+| **Sync** | Optional. Sign in with email in Settings and your XP, streak, cards, lessons and imported courses follow you to every device. Progress from both devices is merged, so nothing is lost. |
 | **Daily reminder** | A notification at the time you pick, every day. |
 | **Badges and stats** | 12 badges, plus a bar for each topic showing how often you get it right. |
 
@@ -105,6 +106,18 @@ Darsi updates itself, so you only download the APK once.
 - **Lessons and questions**: `content/content.json` is downloaded each time the app opens.
 
 You can also check by hand in **Badges → App version → Check for updates**.
+
+## Sync and privacy
+
+Sync uses Firebase (Authentication + Cloud Firestore), called directly over REST with no SDK. Each user's data lives under `users/{uid}`, and the security rules only let a signed-in user read and write their own folder:
+
+```
+match /users/{uid}/{document=**} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
+```
+
+The Firebase web API key in `web/index.html` is a public project identifier, not a secret; the rules above are what protect the data. If you fork Darsi, create your own Firebase project and put your own key and project ID in the `FB` constant.
 
 ## How it's built
 

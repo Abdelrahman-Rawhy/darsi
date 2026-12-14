@@ -113,6 +113,10 @@ nav a.on{background:var(--coral);color:#fff}
 <section id="v-settings" class="view hide wrap" style="padding:24px 16px">
   <h2>Settings</h2>
   <div class="card" id="setBox"></div>
+  <div class="card" style="margin-top:16px" id="syncCard">
+    <h3>Sync across devices</h3>
+    <div id="syncBox"></div>
+  </div>
   <div class="card" style="margin-top:16px">
     <h3>Daily reminder</h3>
     <label class="chk" style="border:0"><input type="checkbox" id="remOn"><span>Remind me to study every day</span></label>
@@ -344,7 +348,7 @@ const fresh=()=>({xp:0,coins:0,right:0,wrong:0,learned:{},topic:{},rev:{},cleare
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 let saveT=0;const saveNow=()=>{clearTimeout(saveT);saveT=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const save=()=>{if(!saveT)saveT=setTimeout(saveNow,400)};
+const save=()=>{S.mt=Date.now();if(!saveT)saveT=setTimeout(saveNow,400);if(window.syncSoon)syncSoon()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});addEventListener('pagehide',saveNow);
 useContent();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -508,7 +512,7 @@ $('updBtn').onclick=manualCheck;
 $('sfxBtn').onclick=()=>{S.sfx=!S.sfx;save();$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off')};$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off');
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=7;
+const APP_VERSION=8;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
@@ -696,7 +700,7 @@ function renderSettings(){const s=SET();
  +'<div class="setrow"><span><b>Welcome setup</b><small>Pick course, goal and reminder again</small></span><button class="ghost" id="sWel">Run again</button></div>';
  const bind=(id,fn)=>$(id).querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{fn(b.dataset.v);save();applyTheme();buzz(8);renderSettings()});
  bind('sGoal',v=>s.goal=+v);bind('sNew',v=>{s.newPerDay=+v;S.newLimit=+v;cq=null});bind('sTheme',v=>s.theme=v);bind('sSound',v=>{s.sound=v==='on';S.sfx=s.sound});bind('sHap',v=>s.haptics=v==='on');
- $('sWel').onclick=()=>{S.onboarded=false;save();location.hash='welcome'};renderReminder()}
+ $('sWel').onclick=()=>{S.onboarded=false;save();location.hash='welcome'};renderReminder();renderSync()}
 
 /* ---------- welcome (first run) ---------- */
 let wStep=0;
@@ -714,6 +718,56 @@ function renderWelcome(){const box=$('welBox'),s=SET(),dots='<p class="px" style
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('confetti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#ff5a3c','#f2b632','#1f8f84','#38b3a5','#2f6fd0'];
  const ps=Array.from({length:90},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*9,vy:-Math.random()*9-4,s:4+Math.random()*5,c:cols[Math.random()*5|0],r:Math.random()*6}));let t=0;
  (function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*1.6);x.restore()});if(++t<80)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+
+/* ---------- sync across devices (Firebase Auth + Firestore over REST, no SDK) ---------- */
+const FB={apiKey:'AIzaSyDhsMqatJ0FMVdpy56eC5yoUodmC9NHUSU',projectId:'darsi-d1e12'};
+const AKEY='darsi.auth';let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}
+const saveAuth=()=>{try{AUTH?localStorage.setItem(AKEY,JSON.stringify(AUTH)):localStorage.removeItem(AKEY)}catch(e){}};
+const FB_READY=()=>FB.apiKey&&!FB.apiKey.startsWith('/*');
+async function idCall(path,body){const r=await fetch('https://identitytoolkit.googleapis.com/v1/'+path+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+ if(!r.ok){const m=(j.error&&j.error.message)||'ERROR';throw new Error({EMAIL_EXISTS:'This email already has an account. Sign in instead.',EMAIL_NOT_FOUND:'No account with this email.',INVALID_PASSWORD:'Wrong password.',INVALID_LOGIN_CREDENTIALS:'Wrong email or password.',INVALID_EMAIL:'That email looks wrong.',MISSING_PASSWORD:'Type a password.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes.'}[m.split(' ')[0]]||(m.startsWith('WEAK_PASSWORD')?'Use at least 6 characters.':'Sign-in failed ('+m+')'))}return j}
+function setAuth(j){AUTH={uid:j.localId||j.user_id,email:j.email||(AUTH&&AUTH.email),id:j.idToken||j.id_token,rt:j.refreshToken||j.refresh_token,exp:Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000};saveAuth()}
+async function token(){if(!AUTH)throw new Error('signed out');if(Date.now()<AUTH.exp)return AUTH.id;
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.rt)});
+ const j=await r.json();if(!r.ok){AUTH=null;saveAuth();throw new Error('Please sign in again')}setAuth(j);return AUTH.id}
+const docUrl=p=>'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/users/'+AUTH.uid+'/'+p;
+async function fsGet(p){const r=await fetch(docUrl(p),{headers:{Authorization:'Bearer '+await token()}});if(r.status===404)return null;if(!r.ok)throw new Error('Cloud read failed ('+r.status+')');const j=await r.json();return j.fields||{}}
+async function fsSet(p,fields){const r=await fetch(docUrl(p),{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok)throw new Error('Cloud save failed ('+r.status+')')}
+function mergeState(a,b){/* a = this device, b = cloud. Never lose progress: take the best of both. */
+ const o={...(+(b.mt||0)>+(a.mt||0)?b:a)};
+ for(const k of ['xp','coins','right','wrong','cleared','bossBest'])o[k]=Math.max(+a[k]||0,+b[k]||0);
+ for(const k of ['learned','track','eng','badges','boxes'])o[k]=Object.assign({},b[k]||{},a[k]||{});
+ o.daily={...(b.daily||{})};for(const d in (a.daily||{}))o.daily[d]=Object.assign({},o.daily[d]||{},a.daily[d]);
+ o.topic={...(b.topic||{})};for(const t in (a.topic||{}))if(!o.topic[t]||a.topic[t].t>o.topic[t].t)o.topic[t]=a.topic[t];
+ o.srs={...(b.srs||{})};for(const c in (a.srs||{}))if(!o.srs[c]||(a.srs[c].d||0)>(o.srs[c].d||0))o.srs[c]=a.srs[c];
+ o.rev=Object.assign({},b.rev||{},a.rev||{});
+ o.hist={...(b.hist||{})};for(const d in (a.hist||{}))o.hist[d]=Math.max(o.hist[d]||0,a.hist[d]);
+ const seen=new Set();o.custom=[...(a.custom||[]),...(b.custom||[])].filter(c=>{const k=c.w+'|'+c.text;if(seen.has(k))return false;seen.add(k);return true});
+ const sa=a.streak||{n:0,last:''},sb=b.streak||{n:0,last:''};o.streak=sa.last>sb.last||(sa.last===sb.last&&sa.n>=sb.n)?sa:sb;
+ o.onboarded=!!(a.onboarded||b.onboarded);o.mt=Math.max(+a.mt||0,+b.mt||0);return o}
+let syncing=false,syncT=0,lastSync=+localStorage.getItem('darsi.lastSync')||0,syncErr='';
+window.syncSoon=()=>{if(!AUTH||!FB_READY())return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),20000)};
+async function syncNow(manual){if(!AUTH||!FB_READY()||syncing)return;syncing=true;syncErr='';if(manual)renderSync();
+ try{const f=await fsGet('data/state');if(f&&f.s){const remote=JSON.parse(f.s.stringValue||'{}');const m=mergeState(S,remote);S=Object.assign(fresh(),m)}
+  saveNow();applyTheme();hud();await fsSet('data/state',{s:{stringValue:JSON.stringify(S)},t:{integerValue:String(Date.now())}});
+  const mine=Object.values(PACKS);const pf=await fsGet('data/packs');const list=pf&&pf.ids?JSON.parse(pf.ids.stringValue||'[]'):[];
+  for(const id of list)if(!PACKS[id]){const d=await fsGet('packs/'+encodeURIComponent(id));if(d&&d.p){try{PACKS[id]=JSON.parse(d.p.stringValue)}catch(e){}}}
+  let skipped=0;for(const c of mine){const s=JSON.stringify(c);if(s.length>900000){skipped++;continue}if(!list.includes(c.id))await fsSet('packs/'+encodeURIComponent(c.id),{p:{stringValue:s}})}
+  const ids=[...new Set([...list,...mine.filter(c=>JSON.stringify(c).length<=900000).map(c=>c.id)])];await fsSet('data/packs',{ids:{stringValue:JSON.stringify(ids)}});
+  savePacks();useContent();lastSync=Date.now();localStorage.setItem('darsi.lastSync',String(lastSync));hud();if(skipped)syncErr=skipped+' very big deck'+(skipped>1?'s stay':' stays')+' on this device only.';
+  if(manual)toast('Synced ✓');if(location.hash!=='#settings')route()}
+ catch(e){syncErr=e.message||'Sync failed';if(manual)toast(syncErr)}finally{syncing=false;hud();if(location.hash==='#settings')renderSync();else route()}}
+function renderSync(){const b=$('syncBox');if(!b)return;
+ if(!FB_READY()){b.innerHTML='<p style="color:var(--mute)">Coming in the next update.</p>';return}
+ if(AUTH){b.innerHTML='<p>Signed in as <b>'+esc(AUTH.email||'')+'</b></p><p style="color:var(--mute);font-size:14px">'+(syncing?'Syncing…':lastSync?'Last sync: '+new Date(lastSync).toLocaleString():'Not synced yet')+(syncErr?'<br><span style="color:var(--coral)">'+esc(syncErr)+'</span>':'')+'</p><div class="row"><button id="syncGo">Sync now</button><button class="ghost" id="syncOut">Sign out</button></div>';
+  $('syncGo').onclick=()=>syncNow(true);$('syncOut').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}AUTH=null;saveAuth();renderSync();toast('Signed out. Your progress stays on this phone.')};return}
+ b.innerHTML='<p style="color:var(--mute);margin-top:0">Sign in to keep your XP, cards and courses on all your devices. Optional: Darsi works fine without it.</p><label class="tasklbl">Email<input id="sEmail" type="email" autocomplete="email" inputmode="email"></label><label class="tasklbl" style="margin-top:10px">Password<input id="sPass" type="password" autocomplete="current-password" minlength="6"></label><div class="row"><button id="sIn">Sign in</button><button class="ghost" id="sUp">Create account</button><button class="ghost" id="sForgot">Forgot password</button></div><p id="sMsg" style="font-weight:800;color:var(--coral)"></p>';
+ const go=async(path,btn)=>{const email=$('sEmail').value.trim(),password=$('sPass').value;$('sMsg').textContent='';btn.disabled=true;
+  try{setAuth(await idCall(path,{email,password,returnSecureToken:true}));toast('Signed in ✓');renderSync();syncNow(true)}catch(e){$('sMsg').textContent=e.message}btn.disabled=false};
+ $('sIn').onclick=function(){go('accounts:signInWithPassword',this)};$('sUp').onclick=function(){go('accounts:signUp',this)};
+ $('sForgot').onclick=async()=>{const email=$('sEmail').value.trim();if(!email){$('sMsg').textContent='Type your email first.';return}try{await idCall('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email});$('sMsg').style.color='var(--teal)';$('sMsg').textContent='Check your email for a reset link.'}catch(e){$('sMsg').textContent=e.message}}}
+if(AUTH&&FB_READY())setTimeout(()=>syncNow(false),3000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&AUTH&&FB_READY()&&Date.now()-lastSync>60000)syncNow(false)});
 
 /* ---------- router ---------- */
 function route(){let h=(location.hash||'#focus').slice(1);if(!S.onboarded&&h!=='welcome'&&h!=='library'){h='welcome'}let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}
