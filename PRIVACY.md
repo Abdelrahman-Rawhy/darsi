@@ -26,7 +26,7 @@ Darsi uses the internet only to download app and content updates from GitHub, an
 
 ## Deleting your data
 
-Uninstall the app to delete everything on your phone. To delete your synced account and data, email the address below and it will be deleted.
+Uninstall the app to delete everything on your phone. To delete your synced account and data, contact us (below) and it will be deleted.
 
 ## Contact
 
