@@ -83,7 +83,23 @@ nav a.on{background:var(--coral);color:#fff}
 .step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800}.step.done .n{background:var(--gold);color:#1b2a2a}.step.done b{text-decoration:line-through;opacity:.7}
 .step span{flex:1}.step small{display:block;color:var(--mute)}.step::after{content:'›';font-size:24px;color:var(--coral);font-weight:800}
 .goalbar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.goalbar i{display:block;height:100%;background:var(--gold);transition:width .5s}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:110px;margin:14px 0 8px;align-items:end}.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.week span{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--teal);opacity:.55}.week span.hit{background:var(--gold);opacity:1}.week small{font-size:13px;color:var(--mute)}
+.tdhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.tdhead h3{margin:0}
+.tdstreak{background:color-mix(in srgb,var(--gold) 22%,transparent);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--ink);font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
+.tdgoal{position:relative;display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;margin:14px 0 6px}
+.ring{width:88px;height:88px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.ring .rt{stroke:var(--line)}.ring .rf{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .6s}.ring .rf.done{stroke:var(--gold)}
+.ringtxt{position:absolute;left:0;top:0;width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.ringtxt b{font-size:22px}.ringtxt small{font-size:12px;color:var(--mute);margin-top:3px}
+.tdmsg b{display:block;font-size:17px}.tdmsg span{color:var(--mute);font-size:14px}
+.wkhead{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--mute);font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:96px;margin:8px 0 6px;align-items:end}
+.week em{font-style:normal;font-size:11px;color:var(--mute);min-height:13px;font-weight:700}
+.week .trk{opacity:1;display:flex;align-items:flex-end;flex:1;width:100%;max-width:34px;border-radius:6px;background:color-mix(in srgb,var(--line) 55%,transparent);overflow:hidden}
+.week .trk span{width:100%;max-width:none;border-radius:6px;opacity:1}
+.week .tday small{color:var(--coral);font-weight:800}
+.wkempty{margin:2px 0 0;text-align:center;color:var(--mute);font-size:13px}
+.fstats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+@media(max-width:399px){.fstats{grid-template-columns:repeat(2,minmax(0,1fr))}.tile small{font-size:13px}}
+.tile .ti{font-size:16px;line-height:1}.tile b{font-size:20px!important;line-height:1.1}.tile small{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;max-width:100%}.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.week span{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--teal);opacity:.55}.week span.hit{background:var(--gold);opacity:1}.week small{font-size:13px;color:var(--mute)}
 .fstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}.fstats b{font-size:22px;display:block}
 </style>
 <section id="v-focus" class="view hide wrap" style="padding:20px 16px">
@@ -101,7 +117,7 @@ nav a.on{background:var(--coral);color:#fff}
       <div class="steps" id="fSteps"></div>
     </div>
   </div>
-  <div class="card" style="margin-top:16px"><h3>Today</h3><div id="fGoal"></div><div class="fstats" id="fStats"></div></div>
+  <div class="card" style="margin-top:16px"><div id="fGoal"></div><div class="fstats" id="fStats"></div></div>
 </section>
 
 <style>
@@ -138,6 +154,7 @@ nav a.on{background:var(--coral);color:#fff}
 .today>a::after{content:'›';margin-left:auto;font-size:24px;line-height:1;color:var(--coral);font-weight:800}
 .today span{color:var(--mute)}
 .today b{color:var(--coral)}
+.today>.hchips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0;background:none;border:0;min-height:0}.hchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;border-radius:12px;background:var(--panel);border:2px solid var(--line);color:var(--ink);text-decoration:none;min-height:60px}.today .hchip b{color:var(--ink);font-size:18px}.hchip small{font-size:12px;color:var(--mute)}.hchip.hot{border-color:var(--coral)}.today .hchip.hot b{color:var(--coral)}
 .today>.cbox{display:block}.ctop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ctop .cupd{margin-left:auto;color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}.ctop .cupd i{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}.bubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.today .bub{color:var(--ink);background:color-mix(in srgb,var(--teal) 18%,transparent);border:1px solid color-mix(in srgb,var(--teal) 45%,transparent);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -147,9 +164,8 @@ nav a.on{background:var(--coral);color:#fff}
   <div class="hero">
     <div>
       <p class="px" id="courseName" style="color:var(--coral);margin:0 0 6px"></p><h1 id="title">Rookie, the map is open</h1>
-      <p>Walk the course one stop at a time. Read the lesson, beat its quiz, then take on the boss exam. Every right answer gives XP. Every mistake goes to your Revenge deck so you can beat it later.</p>
+      <p>One stop at a time: read the lesson, beat its quiz, then face the boss exam.</p>
       <div class="today" id="today"></div>
-      <p style="font-size:13px;margin-top:14px">New lessons download by themselves when you open the app. Progress stays on this device unless you turn on Sync in Settings.</p>
     </div>
     <div class="card" style="padding:10px"><svg id="mapSvg" role="img" aria-label="World map of course sessions"></svg></div>
   </div>
@@ -158,6 +174,7 @@ nav a.on{background:var(--coral);color:#fff}
 <style>
 .lesson ul{padding-left:20px}.lesson li{margin:.3em 0}
 .lsec{margin:18px 0}.lsec h3{margin:0 0 6px}.lsec p{line-height:1.6;margin:6px 0}.lintro{font-size:1.05em;line-height:1.6}.lout{margin:-4px 0 10px}.lout .px{font-size:12px;color:var(--mute)}.lout pre{opacity:.9;border-left:4px solid var(--teal)}.lnote{background:color-mix(in srgb,var(--teal) 12%,transparent);border-left:4px solid var(--teal);padding:8px 12px;border-radius:8px;margin:8px 0}.ltoc{margin:10px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--mute) 12%,transparent)}.ltoc summary{cursor:pointer;font-weight:700}.tin{width:100%;font:inherit;font-family:ui-monospace,monospace;padding:12px;border-radius:10px;border:2px solid var(--mute);background:transparent;color:inherit;box-sizing:border-box;margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .trap{background:color-mix(in srgb,var(--coral) 14%,transparent);border-left:4px solid var(--coral);padding:10px 12px;border-radius:8px;margin:12px 0}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 </style>
@@ -235,9 +252,9 @@ nav a.on{background:var(--coral);color:#fff}
 </style>
 <section id="v-library" class="view hide" style="padding:24px 0">
   <h2>Courses</h2>
-  <p style="color:var(--mute)">Pick the course you study, add ready-made courses, or import your own (Darsi course files or Anki text exports).</p>
+  <p style="color:var(--mute)">Pick the course you study, or import your own: a Darsi course pack (.json) or flashcards from Anki, Excel and Quizlet.</p>
   <div class="card"><h3>Your courses</h3><div class="clist" id="myCourses"></div></div>
-  <div class="card" style="margin-top:16px"><h3>Get more courses</h3><div class="clist" id="storeCourses"><p style="color:var(--mute)">Loading…</p></div></div>
+  <div class="card" id="storeCard" style="margin-top:16px;display:none"><h3>Get more courses</h3><div class="clist" id="storeCourses"><p style="color:var(--mute)">Loading…</p></div></div>
   <div class="card" style="margin-top:16px"><h3>Import</h3>
     <p style="color:var(--mute);margin-top:0">Works with <b>Anki decks</b> (.apkg, .colpkg), <b>Excel</b> (.xlsx: front in column A, back in column B), <b>Quizlet</b> and other exports (.csv, .tsv, .txt: one card per line, split by a Tab, semicolon or comma), and Darsi course files (.json).</p>
     <label class="filebtn">Choose a file<input type="file" id="impFile" accept=".apkg,.colpkg,.xlsx,.json,.txt,.tsv,.csv"></label>
@@ -396,9 +413,7 @@ const rows=[];
 rows.unshift('<a href="#library"><b>Course</b> '+esc(COURSE.name)+' <span>· change or add</span></a>');
 if(false)rows.push('<div><b>Course</b> <select id="courseSel" style="font:inherit;min-height:40px;border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink);border:2px solid var(--line)">'+DATA.courses.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===COURSE.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></div>');
 if(nx)rows.push('<a href="#lesson-'+esc(nx[0])+'"><b>Next stop</b> '+esc(nx[1]+' · '+nx[2])+'</a>');
-rows.push('<a href="#quests"><b>Daily quests</b> '+dq+' of '+DAILY.length+' done</a>');
-rows.push('<a href="#badges"><b>Streak</b> '+S.streak.n+(S.streak.n===1?' day':' days')+' <span>· '+S.coins+' coins</span></a>');
-if(rev)rows.push('<a href="#revenge"><b>Revenge deck</b> '+rev+' waiting</a>');
+rows.push('<div class="hchips"><a href="#quests" class="hchip"><b>'+dq+'/'+DAILY.length+'</b><small>quests</small></a><a href="#badges" class="hchip"><b>🔥 '+S.streak.n+'</b><small>day'+(S.streak.n===1?'':'s')+'</small></a><a href="#badges" class="hchip"><b>'+S.coins+'</b><small>coins</small></a>'+(rev?'<a href="#revenge" class="hchip hot"><b>'+rev+'</b><small>revenge</small></a>':'')+'</div>');
 {const isPack=!!PACKS[COURSE.id]&&!DATA.courses.some(d=>d.id===COURSE.id),raw=String(isPack?(COURSE.version||''):(DATA.updated||'')),m=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);let when='';
 if(m){const d=new Date(+m[1],+m[2]-1,+m[3]),days=Math.round((new Date(new Date().toDateString())-d)/864e5);when=days===0?'today':days===1?'yesterday':d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:d.getFullYear()===new Date().getFullYear()?undefined:'numeric'})}
 const nl=Object.keys(LESSONS).length;
@@ -514,7 +529,7 @@ function customList(w){return S.custom.map((c,i)=>c.w===w?'<div style="display:f
 
 /* ---------- badges & backup ---------- */
 function renderBadges(){S.badges=S.badges||{};$('badgeGrid').innerHTML=BADGES.map(b=>{const got=S.badges[b[0]];return '<div class="badge'+(got?' got':'')+'"><svg viewBox="0 0 56 56"><polygon points="28,3 51,16 51,40 28,53 5,40 5,16" fill="'+(got?'var(--gold)':'var(--line)')+'" stroke="var(--deep)" stroke-width="3"/><circle cx="28" cy="28" r="10" fill="'+(got?'var(--coral)':'var(--panel)')+'"/></svg><b style="display:block">'+esc(b[1])+'</b><span style="font-size:13px;color:var(--mute)">'+esc(b[2])+'</span></div>'}).join('');
-$('strength').innerHTML=Object.keys(T).map(t=>{const s=S.topic[t]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return '<div><span>'+esc(T[t])+'</span><span class="b"><i style="width:'+p+'%;background:'+(p>=70?'var(--teal)':p>=40?'var(--gold)':'var(--coral)')+'"></i></span><span>'+(s.t?p+'%':'–')+'</span></div>'}).join('');
+const SHORT={};NODES.forEach(x=>SHORT[x[0]]=x[1]+' · '+x[2]);$('strength').innerHTML=Object.keys(T).map(t=>{const s=S.topic[t]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return '<div><span>'+esc(SHORT[t]||T[t])+'</span><span class="b"><i style="width:'+p+'%;background:'+(p>=70?'var(--teal)':p>=40?'var(--gold)':'var(--coral)')+'"></i></span><span>'+(s.t?p+'%':'–')+'</span></div>'}).join('');
 {const n=nativeCode(),v=Math.max(APP_VERSION,+localStorage.getItem('darsi.appV')||0);$('verTxt').textContent='Version '+APP_VERSION+(n?' · phone app 1.'+n:'')+(v>APP_VERSION?' · update '+v+' ready (restart the app)':'')+'. Updates download by themselves.'}
 $('bk').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
 $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='Copied. Paste it on your other device.'}catch(e){$('bk').select();$('bkMsg').textContent='Select the code above and copy it.'}};
@@ -613,7 +628,7 @@ function renderLibrary(){
  $('myCourses').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useCourse(b.dataset.use));
  $('myCourses').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const c=ALLC.find(x=>x.id===b.dataset.copy);const t=JSON.stringify(c);try{await navigator.clipboard.writeText(t);toast('Course copied. Paste it to share.')}catch(e){$('impText').value=t;$('impText').scrollIntoView();toast('Copy the text in the Import box')}});
  $('myCourses').querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to remove';return}delete PACKS[b.dataset.del];savePacks();S.gone=S.gone||{};S.gone[b.dataset.del]=Date.now();if(S.course===b.dataset.del)S.course='';save();useContent();cq=null;renderLibrary();toast('Removed')});
- packFetch('index.json').then(r=>r.ok?r.json():null).then(j=>{const box=$('storeCourses');if(!j||!j.packs){box.innerHTML='<p style="color:var(--mute)">Could not load the course list. Check your internet.</p>';return}
+ packFetch('index.json').then(r=>r.ok?r.json():null).then(j=>{const box=$('storeCourses');if(!j||!j.packs||!j.packs.length){$('storeCard').style.display='none';return}$('storeCard').style.display='';
   box.innerHTML=j.packs.map(p=>{const have=PACKS[p.id];const old=have&&String(have.version)!==String(p.version);return '<div class="citem"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.subtitle||'')+'</small><small>'+(+p.questions||0)+' questions · '+(+p.cards||0)+' cards</small></div>'+(have&&!old?'<span class="pill">Added</span>':'<button data-pack="'+esc(p.file)+'">'+(old?'Update':'Add')+'</button>')+'</div>'}).join('')||'<p style="color:var(--mute)">No shared courses right now. Import your own file below (Anki, Excel, CSV or a Darsi .json pack).</p>';
   box.querySelectorAll('[data-pack]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Adding…';try{const c=await (await packFetch(b.dataset.pack)).json();const o=addPack(c);if(o)useCourse(o.id)}catch(e){b.disabled=false;b.textContent='Try again';toast('Could not download. Check your internet.')}})}).catch(()=>{$('storeCourses').innerHTML='<p style="color:var(--mute)">Could not load the course list. Check your internet.</p>'})}
 $('impBtn').onclick=()=>importText($('impText').value,$('impName').value.trim());
@@ -656,8 +671,15 @@ function renderFocus(){const f=fState();$('fTitle').textContent=f.state==='run'?
  const t=$('fTask');if(document.activeElement!==t)t.value=f.task||'';t.oninput=()=>{f.task=t.value;save()};
  $('fSteps').innerHTML=stepsHtml();
  const d=dayStat(),goal=SET().goal,gp=Math.min(1,d.min/goal),H=S.hist||{};const days=[...Array(7)].map((_,k)=>{const t=new Date();t.setDate(t.getDate()-6+k);const key=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');return [key,'SMTWTFS'[t.getDay()],key===today()?d.min:(H[key]||0)]}),mx=Math.max(goal,...days.map(x=>x[2]));
- $('fGoal').innerHTML='<div class="goalbar"><i style="width:'+(gp*100)+'%"></i></div><p style="margin:6px 0 0"><b>'+d.min+' of '+goal+' min</b> today'+(gp>=1?' · goal reached 🎉':'')+'</p><div class="week">'+days.map(x=>'<div><span style="height:'+Math.max(4,x[2]/mx*100)+'%" class="'+(x[2]>=goal?'hit':'')+'"></span><small>'+x[1]+'</small></div>').join('')+'</div>';
- $('fStats').innerHTML='<span><b>'+d.min+'</b>minutes focused</span><span><b>'+d.ses+'</b>sessions</span><span><b>'+d.q+'</b>questions</span><span><b>'+d.c+'</b>cards</span><span><b>'+S.streak.n+'</b>day streak</span>';
+ const R=34,C=2*Math.PI*R,left=Math.max(0,goal-d.min),wk=days.reduce((s,x)=>s+x[2],0),best=Math.max(...days.map(x=>x[2]));
+ $('fGoal').innerHTML='<div class="tdhead"><h3>Today</h3><span class="tdstreak">🔥 '+S.streak.n+' day'+(S.streak.n===1?'':'s')+'</span></div>'
+  +'<div class="tdgoal"><svg viewBox="0 0 80 80" class="ring" aria-hidden="true"><circle cx="40" cy="40" r="'+R+'" class="rt"/><circle cx="40" cy="40" r="'+R+'" class="rf'+(gp>=1?' done':'')+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-gp)).toFixed(1)+'"/></svg>'
+  +'<div class="ringtxt"><b>'+d.min+'</b><small>/ '+goal+' min</small></div>'
+  +'<div class="tdmsg"><b>'+(gp>=1?'Goal reached 🎉':d.min?left+' min to go':'Not started yet')+'</b><span>'+(gp>=1?'Anything more is a bonus.':d.min?'Keep going, you\'re '+Math.round(gp*100)+'% there.':'Start a focus session to fill the ring.')+'</span></div></div>'
+  +'<div class="wkhead"><span>This week</span><span>'+wk+' min'+(best?' · best '+best:'')+'</span></div>'
+  +'<div class="week">'+days.map(x=>{const isT=x[0]===today();return '<div class="'+(isT?'tday':'')+'"><em>'+(x[2]?x[2]:'')+'</em><span class="trk"><span style="height:'+(x[2]?Math.max(8,x[2]/mx*100):0)+'%" class="'+(x[2]>=goal?'hit':'')+'"></span></span><small>'+(isT?'Today':x[1])+'</small></div>'}).join('')+'</div>'
+  +(wk?'':'<p class="wkempty">Your week fills up as you focus.</p>');
+ $('fStats').innerHTML=[['⏱',d.min,'minutes'],['🎯',d.ses,'sessions'],['❓',d.q,'questions'],['🃏',d.c,'cards']].map(x=>'<div class="tile"><span class="ti">'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('');
  if(f.left&&f.state!=='idle')$('fNote').textContent='You left the app '+f.left+(f.left===1?' time':' times')+' this session.';else $('fNote').textContent='Finish without leaving the app for a +33% XP bonus.';
  fUpdate()}
 clearInterval(fTick);fTick=setInterval(fUpdate,1000);
@@ -719,7 +741,7 @@ function renderSettings(){const s=SET();
 let wStep=0;
 function renderWelcome(){const box=$('welBox'),s=SET(),dots='<p class="px" style="color:var(--coral)">Step '+(wStep+1)+' of 3</p>';
  if(wStep===0){box.innerHTML=dots+'<h2>Welcome to Darsi 👋</h2><p style="color:var(--mute)">What do you want to study first? You can add more later.</p><div class="clist" id="wCourses"></div><div class="row"><button class="hot" id="wNext">Next</button></div>';
-  $('wCourses').innerHTML=ALLC.map(c=>'<button class="citem'+(c.id===COURSE.id?' on':'')+'" data-c="'+esc(c.id)+'" style="background:var(--bg);color:var(--ink);text-align:left;box-shadow:none"><span class="grow"><b>'+esc(c.name)+'</b><small>'+(c.questions||[]).length+' questions · '+(c.flashcards||[]).length+' cards</small></span></button>').join('')+'<a class="citem" href="#library" style="color:var(--ink);text-decoration:none"><span class="grow"><b>More courses or my own Anki deck</b><small>McKinsey, imports and more</small></span></a>';
+  $('wCourses').innerHTML=ALLC.map(c=>'<button class="citem'+(c.id===COURSE.id?' on':'')+'" data-c="'+esc(c.id)+'" style="background:var(--bg);color:var(--ink);text-align:left;box-shadow:none"><span class="grow"><b>'+esc(c.name)+'</b><small>'+(c.questions||[]).length+' questions · '+(c.flashcards||[]).length+' cards</small></span></button>').join('')+'<a class="citem" href="#library" style="color:var(--ink);text-decoration:none"><span class="grow"><b>More courses or my own Anki deck</b><small>Import an Anki deck, Excel sheet or a course pack</small></span></a>';
   $('wCourses').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.course=b.dataset.c;useContent();cq=null;save();buzz(8);renderWelcome()})}
  else if(wStep===1){box.innerHTML=dots+'<h2>Your daily goal</h2><p style="color:var(--mute)">How many focused minutes a day? Your priority is 60–90.</p>'+seg('wGoal',[15,30,60,90,120],s.goal,v=>v+' min')+'<div class="row"><button class="ghost" id="wBack">Back</button><button class="hot" id="wNext">Next</button></div>';
   $('wGoal').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{s.goal=+b.dataset.v;save();buzz(8);renderWelcome()})}
