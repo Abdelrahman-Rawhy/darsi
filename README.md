@@ -34,7 +34,8 @@ Android 7.0 or newer.
 | **Quiz** | Pick a topic and a level (Easy, Medium, Hard, Extreme). Rounds of 10, with "select all" questions and code-output questions. |
 | **Boss exam** | 20 questions, 5 per level, worth 1 / 2 / 3 / 5 points, with a 30-minute timer and a score per topic. |
 | **Revenge deck** | Every wrong answer lands here. Get it right twice in a row and it's gone for good. |
-| **Flashcards** | Flip cards with a simple 3-box review: the ones you know show up less. |
+| **Flashcards** | Spaced repetition like Anki: tap to see the answer, then pick Again, Hard, Good or Easy. Each card comes back right when you're about to forget it. |
+| **Courses** | Switch courses, add ready-made course packs from this repo, or import your own course file or Anki flashcards. |
 | **Quests** | Daily quests that reset each morning, a session tracker, your own quests, and a 30-day habit grid. |
 | **Badges and stats** | 12 badges, plus a bar for each topic showing how often you get it right. |
 
@@ -43,6 +44,16 @@ The app uses sound effects only, with no music, and you can turn them off.
 ## The starter course
 
 Darsi ships with **AI & Machine Learning**: Python basics, NumPy, Pandas, plotting, preprocessing, linear and logistic regression, SVM, decision trees, random forests and ensembles. That's 74 questions and 40 flashcards. Every question was written for this app.
+
+## Course packs and Anki import
+
+Open **Me → Courses** in the app:
+
+- **Get more courses** lists the packs in [`packs/`](packs/). Tap **Add**, and the course appears with its own map, quiz, flashcards and tracker.
+- **Import** takes a Darsi course file (`.json`) or flashcards as text. In Anki, use **File → Export → Notes in Plain Text**. Darsi reads one card per line, with front and back split by a Tab, a semicolon or a comma.
+- **Copy** on any course gives you its file, so you can share it with a friend.
+
+To publish a new pack: add `packs/your-course.json` (same format as a course in `content.json`, plus a `version`), list it in `packs/index.json`, and run `python3 tools/check_content.py`.
 
 ## Add your own course
 

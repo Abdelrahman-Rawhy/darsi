@@ -6,10 +6,28 @@ try:
     data = json.loads((root / "content/content.json").read_text(encoding="utf-8"))
 except Exception as e:
     sys.exit(f"content.json is not valid JSON: {e}")
+# course packs in packs/ are checked the same way
+packs_dir = root / "packs"
+pack_courses = []
+if (packs_dir / "index.json").exists():
+    index = json.loads((packs_dir / "index.json").read_text(encoding="utf-8"))
+    for entry in index.get("packs", []):
+        f = packs_dir / entry["file"]
+        if not f.exists():
+            errors.append(f"packs/index.json lists {entry['file']}, but the file is missing")
+            continue
+        c = json.loads(f.read_text(encoding="utf-8"))
+        if c.get("id") != entry.get("id"):
+            errors.append(f"{entry['file']}: id doesn't match packs/index.json")
+        if str(c.get("version")) != str(entry.get("version")):
+            errors.append(f"{entry['file']}: version doesn't match packs/index.json (apps won't see the update)")
+        if len(c.get("questions", [])) != entry.get("questions") or len(c.get("flashcards", [])) != entry.get("cards"):
+            errors.append(f"{entry['file']}: question/card counts in packs/index.json are out of date")
+        pack_courses.append(c)
 for key in ("version", "updated", "daily", "courses"):
     if key not in data:
         errors.append(f"missing top-level key: {key}")
-for c in data.get("courses", []):
+for c in data.get("courses", []) + pack_courses:
     cid = c.get("id", "?")
     topics = c.get("topics", {})
     for n in c.get("map", []):
@@ -34,4 +52,4 @@ for c in data.get("courses", []):
             errors.append(f"[{cid}] flashcard {j} needs [front, back]")
 if errors:
     print("\n".join(errors)); sys.exit(1)
-print("content OK:", ", ".join(f"{c['name']} ({len(c['questions'])} questions)" for c in data["courses"]))
+print("content OK:", ", ".join(f"{c['name']} ({len(c['questions'])} questions, {len(c.get('flashcards', []))} cards)" for c in data["courses"] + pack_courses))

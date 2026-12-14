@@ -17,6 +17,8 @@ import android.provider.Settings;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -29,6 +31,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private long downloadId = -1;
     private boolean waitingForPermission = false;
+    private ValueCallback<Uri[]> fileCallback;
+    private static final int PICK_FILE = 7;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -60,6 +64,22 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);                 // keeps XP, progress and downloaded app updates
         s.setMediaPlaybackRequiresUserGesture(false); // sound effects
         web.setWebViewClient(new WebViewClient());
+        // Lets <input type="file"> open Android's file picker (course and Anki imports).
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = cb;
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try {
+                    startActivityForResult(Intent.createChooser(pick, "Choose a course or flashcards file"), PICK_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         web.setBackgroundColor(BAR_COLOR);
         web.addJavascriptInterface(new Bridge(), "DarsiNative");
         root.addView(web, new FrameLayout.LayoutParams(
@@ -163,6 +183,16 @@ public class MainActivity extends Activity {
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(it);
         js("window.darsiApkState&&darsiApkState('installing')");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != PICK_FILE || fileCallback == null) return;
+        Uri[] result = null;
+        if (resultCode == RESULT_OK && data != null && data.getData() != null) result = new Uri[]{data.getData()};
+        fileCallback.onReceiveValue(result);
+        fileCallback = null;
     }
 
     @Override

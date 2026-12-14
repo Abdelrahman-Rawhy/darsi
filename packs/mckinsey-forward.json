@@ -1,0 +1,809 @@
+{
+ "id": "mckinsey-forward",
+ "name": "McKinsey Forward: key ideas",
+ "subtitle": "Problem solving, communication, resilience and more. A study companion written from public frameworks, not official course content.",
+ "version": "2026-12-14",
+ "topics": {
+  "start": "Getting started",
+  "adapt": "Adaptability & resilience",
+  "mind": "Mindsets for growth",
+  "ps": "Problem solving",
+  "case": "Case practice",
+  "comm": "Communicating for impact",
+  "rel": "Relationships & well-being",
+  "digi": "Digital & AI essentials"
+ },
+ "map": [
+  [
+   "start",
+   "Part 1",
+   "Welcome"
+  ],
+  [
+   "adapt",
+   "Part 2",
+   "Adaptability"
+  ],
+  [
+   "mind",
+   "Part 3",
+   "Webinar: mindsets"
+  ],
+  [
+   "ps",
+   "Part 4",
+   "Problem solving"
+  ],
+  [
+   "case",
+   "Part 5",
+   "Traffic case"
+  ],
+  [
+   "comm",
+   "Part 6",
+   "Communicating"
+  ],
+  [
+   "rel",
+   "Part 7",
+   "Relationships"
+  ],
+  [
+   "digi",
+   "Part 8",
+   "Digital & AI"
+  ]
+ ],
+ "lessons": {
+  "start": {
+   "points": [
+    "The program is 10 parts and all are mandatory: Welcome, Adaptability & Resilience, the webinar, Problem Solving, the traffic case, Communicating for Impact, Relationships & Well-Being, Digital & AI Essentials, and 2 surveys.",
+    "Total time is about 15 hours. The long ones are Problem Solving and Communicating (3.5 h each).",
+    "Do them in order: the webinar builds on Adaptability, and the case uses Problem Solving.",
+    "Use this course pack to review the key ideas in 10 minutes a day, not to skip the real lessons."
+   ],
+   "trap": "Finishing a part means finishing every lesson inside it. Check that the progress bar says done."
+  },
+  "adapt": {
+   "points": [
+    "Adaptability = adjusting how you think and act when things change. Resilience = recovering and growing after setbacks.",
+    "Notice your reaction first: name the feeling before you act on it.",
+    "Separate what you can control (your effort, your response) from what you can't (other people, the news).",
+    "Reframe: ask \"What can I learn from this?\" instead of \"Why me?\"",
+    "Small daily habits build resilience: sleep, movement, real breaks, people you trust.",
+    "Stress isn't always bad. A short challenge can help you grow; long stress with no recovery burns you out."
+   ],
+   "trap": "Resilience doesn't mean never feeling stressed. It means recovering and learning."
+  },
+  "mind": {
+   "points": [
+    "Growth mindset: abilities grow with effort, strategy and feedback. Fixed mindset: abilities are set.",
+    "Add the word \"yet\": \"I can't do this yet.\"",
+    "Treat feedback as data, not as a judgment of you.",
+    "Mistakes are part of learning. Look at what to change next time.",
+    "Lead yourself first: clear goals, a plan, and honest reflection."
+   ],
+   "trap": "Growth mindset isn't just effort. Effort without a better strategy keeps you stuck."
+  },
+  "ps": {
+   "points": [
+    "Start with a sharp problem statement: specific, measurable, with a time frame and an owner.",
+    "MECE = Mutually Exclusive, Collectively Exhaustive: no overlaps, no gaps.",
+    "Issue tree: break the main question into smaller questions until each one can be answered with data.",
+    "Hypothesis-driven: make your best early guess, then test it with data. Change it if the data says so.",
+    "80/20 rule: a few causes usually explain most of the effect. Prioritize them.",
+    "Prioritize by impact and ease: do the high-impact, easy wins first.",
+    "Synthesize: \"so what?\" Turn findings into a clear recommendation."
+   ],
+   "trap": "A problem statement that already includes the solution (\"we need a new app\") is a weak one."
+  },
+  "case": {
+   "points": [
+    "Case steps: define the problem → structure it (issue tree) → hypothesis → analysis → recommendation.",
+    "For a traffic problem, split causes MECE: demand (too many cars), supply (not enough road capacity), and flow (signals, accidents, parking, behavior).",
+    "Ask what data you need: travel times, peak hours, accident spots, public transport use.",
+    "Solutions come in types: reduce demand (public transport, remote work), add capacity (lanes, routes), improve flow (smart signals, enforcement).",
+    "End with a recommendation, its expected impact, risks, and first next steps."
+   ],
+   "trap": "Jumping straight to solutions before structuring the problem."
+  },
+  "comm": {
+   "points": [
+    "Pyramid Principle: start with the answer, then the supporting points, then the details.",
+    "SCR storyline: Situation → Complication → Resolution.",
+    "Know your audience: what do they already know, care about, and need to decide?",
+    "One message per slide. The title should state the point, not the topic.",
+    "Keep it short, concrete and visual. Cut jargon.",
+    "Listen actively: paraphrase what you heard before you reply."
+   ],
+   "trap": "Saving the conclusion for the end. Busy listeners want the answer first."
+  },
+  "rel": {
+   "points": [
+    "Strong relationships are built on trust: be reliable, honest and caring.",
+    "Empathy: try to understand how the other person sees it before you respond.",
+    "Give feedback that's specific, about behavior (not personality), and timely, for example with SBI: Situation, Behavior, Impact.",
+    "Set boundaries and protect your energy: sleep, breaks, time offline.",
+    "Well-being has several parts: physical, mental, social and purpose."
+   ],
+   "trap": "Feedback about personality (\"you're lazy\") instead of behavior (\"the report was late twice\")."
+  },
+  "digi": {
+   "points": [
+    "AI tools can draft, summarize, brainstorm and analyze, but they can be wrong. Always check facts.",
+    "A good prompt gives context, a clear task, the format you want and examples.",
+    "Don't paste private or sensitive data into public AI tools.",
+    "Data literacy: ask where data comes from, what's missing, and whether a chart could mislead.",
+    "Use digital tools to save time on routine work so you can focus on thinking."
+   ],
+   "trap": "Trusting an AI answer without checking it."
+  }
+ },
+ "questions": [
+  {
+   "topic": "start",
+   "level": 1,
+   "q": "How many parts must you finish to complete the program?",
+   "code": "",
+   "options": [
+    "6",
+    "8",
+    "10",
+    "12"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "All 10 parts are mandatory, including the 2 surveys."
+  },
+  {
+   "topic": "start",
+   "level": 2,
+   "q": "Which two parts take the longest?",
+   "code": "",
+   "options": [
+    "Welcome and surveys",
+    "Problem Solving and Communicating for Impact",
+    "Digital Toolkit and the webinar",
+    "Relationships and Adaptability"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Each is about 3.5 hours."
+  },
+  {
+   "topic": "start",
+   "level": 2,
+   "q": "Which part should you finish before the traffic case?",
+   "code": "",
+   "options": [
+    "Problem Solving",
+    "Relationships & Well-Being",
+    "The feedback survey",
+    "Digital & AI Essentials"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "The case uses the problem-solving tools."
+  },
+  {
+   "topic": "adapt",
+   "level": 1,
+   "q": "Which is inside your control?",
+   "code": "",
+   "options": [
+    "The weather",
+    "How you respond",
+    "Other people's opinions",
+    "The economy"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Focus energy on what you can control."
+  },
+  {
+   "topic": "adapt",
+   "level": 2,
+   "q": "A good first step when you feel a strong reaction to a change?",
+   "code": "",
+   "options": [
+    "Act fast before it fades",
+    "Name the feeling, then decide how to act",
+    "Ignore it",
+    "Blame the change"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Noticing and naming the feeling gives you a choice in how you respond."
+  },
+  {
+   "topic": "adapt",
+   "level": 2,
+   "q": "Which habits build resilience? (select all)",
+   "code": "",
+   "options": [
+    "Good sleep",
+    "Regular movement",
+    "Working with no breaks",
+    "Time with people you trust"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "why": "Recovery is part of resilience."
+  },
+  {
+   "topic": "adapt",
+   "level": 3,
+   "q": "Which statement about stress is most accurate?",
+   "code": "",
+   "options": [
+    "All stress is harmful",
+    "Short challenges can help growth; long stress without recovery burns you out",
+    "Stress only comes from work",
+    "Resilient people never feel stress"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "It's the lack of recovery that hurts."
+  },
+  {
+   "topic": "mind",
+   "level": 1,
+   "q": "Growth mindset means believing that…",
+   "code": "",
+   "options": [
+    "talent is fixed",
+    "abilities can grow with effort, strategy and feedback",
+    "effort doesn't matter",
+    "only experts can improve"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Abilities can be developed."
+  },
+  {
+   "topic": "mind",
+   "level": 2,
+   "q": "Which sentence shows a growth mindset?",
+   "code": "",
+   "options": [
+    "I'm just bad at math",
+    "I can't do this yet",
+    "This is too hard for people like me",
+    "Feedback means I failed"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "The word \"yet\" leaves room to grow."
+  },
+  {
+   "topic": "mind",
+   "level": 3,
+   "q": "You've tried hard for weeks and aren't improving. Growth-mindset move?",
+   "code": "",
+   "options": [
+    "Keep doing exactly the same",
+    "Quit",
+    "Change your strategy and ask for feedback",
+    "Decide you lack talent"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "Effort plus a better strategy and feedback."
+  },
+  {
+   "topic": "ps",
+   "level": 1,
+   "q": "What does MECE stand for?",
+   "code": "",
+   "options": [
+    "Most Effective, Commonly Engaged",
+    "Mutually Exclusive, Collectively Exhaustive",
+    "Measured Exactly, Checked Early",
+    "Main Evidence, Clear Explanation"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "No overlaps, no gaps."
+  },
+  {
+   "topic": "ps",
+   "level": 2,
+   "q": "Which split is MECE for \"customers\"?",
+   "code": "",
+   "options": [
+    "Young, students, women",
+    "Under 30, 30–50, over 50",
+    "Happy, rich, local",
+    "Online, loyal, new"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Age bands don't overlap and cover everyone."
+  },
+  {
+   "topic": "ps",
+   "level": 2,
+   "q": "Which problem statement is strongest?",
+   "code": "",
+   "options": [
+    "Sales are bad",
+    "We need a new app",
+    "How can we raise monthly online sales by 15% by June?",
+    "Marketing should work harder"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "Specific, measurable, time-bound, and it doesn't assume the solution."
+  },
+  {
+   "topic": "ps",
+   "level": 2,
+   "q": "What is an issue tree for?",
+   "code": "",
+   "options": [
+    "Listing team members",
+    "Breaking a big question into smaller, answerable ones",
+    "Drawing an org chart",
+    "Tracking deadlines"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Each branch becomes something you can analyze."
+  },
+  {
+   "topic": "ps",
+   "level": 3,
+   "q": "Hypothesis-driven problem solving means…",
+   "code": "",
+   "options": [
+    "waiting for all the data before thinking",
+    "making an early best guess and testing it with data",
+    "never changing your mind",
+    "choosing the answer the boss likes"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Guess early, test, update."
+  },
+  {
+   "topic": "ps",
+   "level": 3,
+   "q": "80/20 rule in problem solving?",
+   "code": "",
+   "options": [
+    "Spend 80% of time on slides",
+    "A few causes usually explain most of the effect",
+    "80% of ideas are wrong",
+    "Work 80 hours"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Prioritize the vital few."
+  },
+  {
+   "topic": "ps",
+   "level": 3,
+   "q": "Idea A: high impact, little effort. Idea B: high impact, lots of effort. Idea C: low impact, little effort. Which do you do first?",
+   "code": "",
+   "options": [
+    "Idea A",
+    "Idea B",
+    "Idea C",
+    "All three at once"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "High impact for little effort is the quick win. Plan B next; C can wait."
+  },
+  {
+   "topic": "case",
+   "level": 2,
+   "q": "Which is a MECE way to split causes of traffic?",
+   "code": "",
+   "options": [
+    "Cars, buses, drivers, roads",
+    "Demand, capacity, and flow",
+    "Morning, evening, weekends",
+    "Cairo, Giza, Alex"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Too many trips, too little road, or poor flow."
+  },
+  {
+   "topic": "case",
+   "level": 3,
+   "q": "Which belong under \"improve flow\"? (select all)",
+   "code": "",
+   "options": [
+    "Smart traffic signals",
+    "Better accident clearing",
+    "Building a new city",
+    "Parking enforcement"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "why": "They help the same roads move better."
+  },
+  {
+   "topic": "case",
+   "level": 3,
+   "q": "What comes right after defining the problem in a case?",
+   "code": "",
+   "options": [
+    "The recommendation",
+    "Structuring it",
+    "Picking a solution",
+    "Writing slides"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Structure before solutions."
+  },
+  {
+   "topic": "case",
+   "level": 4,
+   "q": "A strong final recommendation includes… (select all)",
+   "code": "",
+   "options": [
+    "Expected impact",
+    "Risks",
+    "First next steps",
+    "Every chart you made"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "why": "Decision-makers need impact, risks and actions, not every chart."
+  },
+  {
+   "topic": "comm",
+   "level": 1,
+   "q": "The Pyramid Principle starts with…",
+   "code": "",
+   "options": [
+    "background details",
+    "the main answer",
+    "a joke",
+    "the data table"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Answer first, then support."
+  },
+  {
+   "topic": "comm",
+   "level": 2,
+   "q": "SCR stands for…",
+   "code": "",
+   "options": [
+    "Summary, Chart, Result",
+    "Situation, Complication, Resolution",
+    "Start, Continue, Repeat",
+    "Story, Context, Reason"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "A simple storyline."
+  },
+  {
+   "topic": "comm",
+   "level": 2,
+   "q": "Best slide title?",
+   "code": "",
+   "options": [
+    "Sales data",
+    "Q3 results",
+    "Online sales grew 20% because of the new app",
+    "Chart 4"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "The title states the point."
+  },
+  {
+   "topic": "comm",
+   "level": 3,
+   "q": "Active listening looks like… (select all)",
+   "code": "",
+   "options": [
+    "Paraphrasing what you heard",
+    "Planning your reply while they talk",
+    "Asking clarifying questions",
+    "Checking your phone"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "why": "Show you understood before you respond."
+  },
+  {
+   "topic": "rel",
+   "level": 1,
+   "q": "What builds trust fastest?",
+   "code": "",
+   "options": [
+    "Being reliable and honest",
+    "Agreeing with everything",
+    "Talking a lot",
+    "Never asking for help"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Do what you say you'll do."
+  },
+  {
+   "topic": "rel",
+   "level": 2,
+   "q": "Which feedback is about behavior, not personality?",
+   "code": "",
+   "options": [
+    "You're lazy",
+    "You're not a team player",
+    "You sent the report a day late twice this month",
+    "You don't care"
+   ],
+   "answer": [
+    2
+   ],
+   "why": "Specific and observable."
+  },
+  {
+   "topic": "rel",
+   "level": 3,
+   "q": "SBI feedback stands for…",
+   "code": "",
+   "options": [
+    "Situation, Behavior, Impact",
+    "Start, Build, Improve",
+    "Skill, Benefit, Idea",
+    "Speak, Breathe, Inform"
+   ],
+   "answer": [
+    0
+   ],
+   "why": "Describe when, what happened, and its effect."
+  },
+  {
+   "topic": "digi",
+   "level": 1,
+   "q": "Before using an AI answer at work you should…",
+   "code": "",
+   "options": [
+    "Copy it directly",
+    "Check the facts",
+    "Share it right away",
+    "Delete your sources"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "AI can be confidently wrong."
+  },
+  {
+   "topic": "digi",
+   "level": 2,
+   "q": "A strong prompt includes… (select all)",
+   "code": "",
+   "options": [
+    "Context",
+    "A clear task",
+    "The format you want",
+    "Your passwords"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "why": "Never share private data."
+  },
+  {
+   "topic": "digi",
+   "level": 3,
+   "q": "Which is a data-literacy question?",
+   "code": "",
+   "options": [
+    "Is the chart colorful?",
+    "Where did this data come from, and what's missing?",
+    "Who made the slide?",
+    "How many pages is it?"
+   ],
+   "answer": [
+    1
+   ],
+   "why": "Know the source and the gaps."
+  }
+ ],
+ "flashcards": [
+  [
+   "MECE",
+   "Mutually Exclusive, Collectively Exhaustive: no overlaps, no gaps."
+  ],
+  [
+   "Issue tree",
+   "Breaks a big question into smaller ones you can answer with data."
+  ],
+  [
+   "Hypothesis-driven",
+   "Make an early best guess, test it, update it."
+  ],
+  [
+   "80/20 rule",
+   "A few causes explain most of the effect."
+  ],
+  [
+   "Good problem statement",
+   "Specific, measurable, time-bound, no solution inside."
+  ],
+  [
+   "Impact vs. ease",
+   "Do high-impact, easy wins first."
+  ],
+  [
+   "\"So what?\"",
+   "Turn findings into a clear recommendation."
+  ],
+  [
+   "Case steps",
+   "Define → structure → hypothesis → analysis → recommend."
+  ],
+  [
+   "Traffic causes (MECE)",
+   "Demand, capacity, flow."
+  ],
+  [
+   "Pyramid Principle",
+   "Answer first, then supporting points, then details."
+  ],
+  [
+   "SCR",
+   "Situation, Complication, Resolution."
+  ],
+  [
+   "Slide title",
+   "States the point, not the topic."
+  ],
+  [
+   "Active listening",
+   "Paraphrase and ask questions before replying."
+  ],
+  [
+   "Growth mindset",
+   "Abilities grow with effort, strategy and feedback."
+  ],
+  [
+   "The power of \"yet\"",
+   "\"I can't do this yet.\""
+  ],
+  [
+   "Feedback is…",
+   "Data to learn from, not a judgment of you."
+  ],
+  [
+   "Resilience",
+   "Recovering and growing after setbacks."
+  ],
+  [
+   "Control circle",
+   "Focus on your effort and response, not on what you can't control."
+  ],
+  [
+   "Healthy stress",
+   "Short challenge + recovery = growth."
+  ],
+  [
+   "Trust",
+   "Reliable + honest + caring."
+  ],
+  [
+   "Empathy",
+   "Understand their view before responding."
+  ],
+  [
+   "SBI feedback",
+   "Situation, Behavior, Impact."
+  ],
+  [
+   "Boundaries",
+   "Protect sleep, breaks and offline time."
+  ],
+  [
+   "Well-being parts",
+   "Physical, mental, social, purpose."
+  ],
+  [
+   "AI output",
+   "Useful draft, but always check facts."
+  ],
+  [
+   "Good prompt",
+   "Context + task + format + examples."
+  ],
+  [
+   "Private data",
+   "Never paste it into public AI tools."
+  ],
+  [
+   "Data literacy",
+   "Ask: source? what's missing? could the chart mislead?"
+  ]
+ ],
+ "tracker": {
+  "name": "Program parts",
+  "items": [
+   [
+    "p1",
+    "Welcome (20 m)"
+   ],
+   [
+    "p2",
+    "Adaptability & Resilience (2 h)"
+   ],
+   [
+    "p3",
+    "Webinar: Mindsets for Growth (1h 40m)"
+   ],
+   [
+    "p4",
+    "Problem Solving (3.5 h)"
+   ],
+   [
+    "p5",
+    "Case: Solve a traffic problem (1 h)"
+   ],
+   [
+    "p6",
+    "Communicating for Impact (3.5 h)"
+   ],
+   [
+    "p7",
+    "Relationships & Well-Being (2 h)"
+   ],
+   [
+    "p8",
+    "Digital & AI Essentials (1 h)"
+   ],
+   [
+    "p9",
+    "Survey: Reflect on your growth (15 m)"
+   ],
+   [
+    "p10",
+    "Feedback survey (5 m)"
+   ]
+  ]
+ }
+}
