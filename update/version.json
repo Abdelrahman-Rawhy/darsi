@@ -1,6 +1,6 @@
 {
- "v": 9,
- "note": "Lessons got a big upgrade: full parts, code with real output, key points and exam traps. Quizzes now have typed-answer questions too. The built-in course is now a short Darsi guide; import your own courses from the Library.",
+ "v": 10,
+ "note": "Removing a course now removes it on all your synced devices, and updated courses sync too.",
  "apk": 12,
  "apk_note": "Adds vibration on answers and swipes."
 }

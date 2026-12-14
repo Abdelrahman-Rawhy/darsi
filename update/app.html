@@ -520,7 +520,7 @@ $('updBtn').onclick=manualCheck;
 $('sfxBtn').onclick=()=>{S.sfx=!S.sfx;save();$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off')};$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off');
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=9;
+const APP_VERSION=10;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
@@ -594,7 +594,7 @@ async function importFile(f){const name=f.name.replace(/\.[^.]+$/,''),ext=(f.nam
 const PACK_BASE='packs/';
 function useCourse(id){S.course=id;save();useContent();cq=null;toast('Now studying: '+COURSE.name);renderLibrary()}
 function addPack(c,silent){let o;try{o=normCourse(c)}catch(e){toast('That file is not a Darsi course');return false}
- if(DATA.courses.some(d=>d.id===o.id))o.id=o.id+'-copy';PACKS[o.id]=o;if(!savePacks())return false;useContent();if(!silent)toast('Added: '+o.name+' ('+o.questions.length+' questions, '+o.flashcards.length+' cards)');return o}
+ if(DATA.courses.some(d=>d.id===o.id))o.id=o.id+'-copy';o.added=Date.now();PACKS[o.id]=o;if(!savePacks())return false;useContent();if(!silent)toast('Added: '+o.name+' ('+o.questions.length+' questions, '+o.flashcards.length+' cards)');return o}
 function parseCards(txt){const out=[];for(let line of String(txt).split(/\r?\n/)){if(!line.trim()||line.startsWith('#'))continue;let sep=line.includes('\t')?'\t':line.includes(';')?';':',';
  let parts=[],cur='',q=false;for(const ch of line){if(ch==='"'){q=!q;continue}if(ch===sep&&!q){parts.push(cur);cur='';continue}cur+=ch}parts.push(cur);
  parts=parts.map(s=>s.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim());if(parts.length>=2&&parts[0]&&parts[1])out.push([parts[0],parts.slice(1).join(' · ')])}return out}
@@ -608,7 +608,7 @@ function renderLibrary(){
  $('myCourses').innerHTML=ALLC.map(c=>{const mine=!!PACKS[c.id]&&!DATA.courses.some(d=>d.id===c.id);return '<div class="citem'+(c.id===COURSE.id?' on':'')+'"><div class="grow"><b>'+esc(c.name)+'</b><small>'+(c.questions||[]).length+' questions · '+(c.flashcards||[]).length+' cards'+(mine?' · added':' · built in')+'</small></div>'+(c.id===COURSE.id?'<span class="pill">Studying</span>':'<button data-use="'+esc(c.id)+'">Study</button>')+'<button class="ghost" data-copy="'+esc(c.id)+'">Copy</button>'+(mine?'<button class="ghost" data-del="'+esc(c.id)+'">Remove</button>':'')+'</div>'}).join('');
  $('myCourses').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useCourse(b.dataset.use));
  $('myCourses').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const c=ALLC.find(x=>x.id===b.dataset.copy);const t=JSON.stringify(c);try{await navigator.clipboard.writeText(t);toast('Course copied. Paste it to share.')}catch(e){$('impText').value=t;$('impText').scrollIntoView();toast('Copy the text in the Import box')}});
- $('myCourses').querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to remove';return}delete PACKS[b.dataset.del];savePacks();if(S.course===b.dataset.del)S.course='';save();useContent();cq=null;renderLibrary();toast('Removed')});
+ $('myCourses').querySelectorAll('[data-del]').forEach(b=>b.onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to remove';return}delete PACKS[b.dataset.del];savePacks();S.gone=S.gone||{};S.gone[b.dataset.del]=Date.now();if(S.course===b.dataset.del)S.course='';save();useContent();cq=null;renderLibrary();toast('Removed')});
  packFetch('index.json').then(r=>r.ok?r.json():null).then(j=>{const box=$('storeCourses');if(!j||!j.packs){box.innerHTML='<p style="color:var(--mute)">Could not load the course list. Check your internet.</p>';return}
   box.innerHTML=j.packs.map(p=>{const have=PACKS[p.id];const old=have&&String(have.version)!==String(p.version);return '<div class="citem"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.subtitle||'')+'</small><small>'+(+p.questions||0)+' questions · '+(+p.cards||0)+' cards</small></div>'+(have&&!old?'<span class="pill">Added</span>':'<button data-pack="'+esc(p.file)+'">'+(old?'Update':'Add')+'</button>')+'</div>'}).join('')||'<p style="color:var(--mute)">No shared courses right now. Import your own file below (Anki, Excel, CSV or a Darsi .json pack).</p>';
   box.querySelectorAll('[data-pack]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Adding…';try{const c=await (await packFetch(b.dataset.pack)).json();const o=addPack(c);if(o)useCourse(o.id)}catch(e){b.disabled=false;b.textContent='Try again';toast('Could not download. Check your internet.')}})}).catch(()=>{$('storeCourses').innerHTML='<p style="color:var(--mute)">Could not load the course list. Check your internet.</p>'})}
@@ -750,6 +750,7 @@ function mergeState(a,b){/* a = this device, b = cloud. Never lose progress: tak
  o.topic={...(b.topic||{})};for(const t in (a.topic||{}))if(!o.topic[t]||a.topic[t].t>o.topic[t].t)o.topic[t]=a.topic[t];
  o.srs={...(b.srs||{})};for(const c in (a.srs||{}))if(!o.srs[c]||(a.srs[c].d||0)>(o.srs[c].d||0))o.srs[c]=a.srs[c];
  o.rev=Object.assign({},b.rev||{},a.rev||{});
+ o.gone={...(b.gone||{})};for(const k in (a.gone||{}))o.gone[k]=Math.max(o.gone[k]||0,a.gone[k]);
  o.hist={...(b.hist||{})};for(const d in (a.hist||{}))o.hist[d]=Math.max(o.hist[d]||0,a.hist[d]);
  const seen=new Set();o.custom=[...(a.custom||[]),...(b.custom||[])].filter(c=>{const k=c.w+'|'+c.text;if(seen.has(k))return false;seen.add(k);return true});
  const sa=a.streak||{n:0,last:''},sb=b.streak||{n:0,last:''};o.streak=sa.last>sb.last||(sa.last===sb.last&&sa.n>=sb.n)?sa:sb;
@@ -759,10 +760,17 @@ window.syncSoon=()=>{if(!AUTH||!FB_READY())return;clearTimeout(syncT);syncT=setT
 async function syncNow(manual){if(!AUTH||!FB_READY()||syncing)return;syncing=true;syncErr='';if(manual)renderSync();
  try{const f=await fsGet('data/state');if(f&&f.s){const remote=JSON.parse(f.s.stringValue||'{}');const m=mergeState(S,remote);S=Object.assign(fresh(),m)}
   saveNow();applyTheme();hud();await fsSet('data/state',{s:{stringValue:JSON.stringify(S)},t:{integerValue:String(Date.now())}});
-  const mine=Object.values(PACKS);const pf=await fsGet('data/packs');const list=pf&&pf.ids?JSON.parse(pf.ids.stringValue||'[]'):[];
-  for(const id of list)if(!PACKS[id]){const d=await fsGet('packs/'+encodeURIComponent(id));if(d&&d.p){try{PACKS[id]=JSON.parse(d.p.stringValue)}catch(e){}}}
-  let skipped=0;for(const c of mine){const s=JSON.stringify(c);if(s.length>900000){skipped++;continue}if(!list.includes(c.id))await fsSet('packs/'+encodeURIComponent(c.id),{p:{stringValue:s}})}
-  const ids=[...new Set([...list,...mine.filter(c=>JSON.stringify(c).length<=900000).map(c=>c.id)])];await fsSet('data/packs',{ids:{stringValue:JSON.stringify(ids)}});
+  /* courses: a removed course stays removed on every device, unless it was added again later */
+  const G=S.gone||{},dead=c=>c&&G[c.id]&&G[c.id]>(+c.added||0);
+  for(const id in PACKS)if(dead(PACKS[id])){delete PACKS[id];if(S.course===id)S.course=''}
+  const pf=await fsGet('data/packs');const list=pf&&pf.ids?JSON.parse(pf.ids.stringValue||'[]'):[];
+  for(const id of list)if(!PACKS[id]){const d=await fsGet('packs/'+encodeURIComponent(id));if(d&&d.p){try{const c=JSON.parse(d.p.stringValue);if(!dead(c))PACKS[id]=c}catch(e){}}}
+  let up={};try{up=JSON.parse(localStorage.getItem('darsi.upv')||'{}')}catch(e){}
+  const sig=c=>[c.version,c.added||0,(c.questions||[]).length,(c.flashcards||[]).length,c.name].join('|');
+  let skipped=0;const mine=Object.values(PACKS);for(const c of mine){const s=JSON.stringify(c);if(s.length>900000){skipped++;continue}if(!list.includes(c.id)||up[c.id]!==sig(c)){await fsSet('packs/'+encodeURIComponent(c.id),{p:{stringValue:s}});up[c.id]=sig(c)}}
+  try{localStorage.setItem('darsi.upv',JSON.stringify(up))}catch(e){}
+  const ids=mine.filter(c=>JSON.stringify(c).length<=900000).map(c=>c.id);await fsSet('data/packs',{ids:{stringValue:JSON.stringify(ids)}});
+  if(S.course&&!PACKS[S.course]&&!DATA.courses.some(d=>d.id===S.course))S.course='';save();
   savePacks();useContent();lastSync=Date.now();localStorage.setItem('darsi.lastSync',String(lastSync));hud();if(skipped)syncErr=skipped+' very big deck'+(skipped>1?'s stay':' stays')+' on this device only.';
   if(manual)toast('Synced ✓');if(location.hash!=='#settings')route()}
  catch(e){syncErr=e.message||'Sync failed';if(manual)toast(syncErr)}finally{syncing=false;hud();if(location.hash==='#settings')renderSync();else route()}}
