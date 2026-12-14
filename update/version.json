@@ -1,6 +1,6 @@
 {
- "v": 8,
- "note": "Sync is here: go to Me, then Settings, then Sync across devices, and sign in with your email. Your XP, streak, cards, lessons and imported courses follow you to every device, and Darsi merges progress so nothing is lost.",
+ "v": 9,
+ "note": "Lessons got a big upgrade: full parts, code with real output, key points and exam traps. Quizzes now have typed-answer questions too. The built-in course is now a short Darsi guide; import your own courses from the Library.",
  "apk": 12,
  "apk_note": "Adds vibration on answers and swipes."
 }

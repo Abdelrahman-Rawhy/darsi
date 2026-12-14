@@ -1,6 +1,7 @@
 """Checks content/content.json so a typo can't break the app. Run: python3 tools/check_content.py"""
 import json, pathlib, sys
 root = pathlib.Path(__file__).resolve().parent.parent
+
 errors = []
 try:
     data = json.loads((root / "content/content.json").read_text(encoding="utf-8"))
@@ -24,6 +25,9 @@ if (packs_dir / "index.json").exists():
         if len(c.get("questions", [])) != entry.get("questions") or len(c.get("flashcards", [])) != entry.get("cards"):
             errors.append(f"{entry['file']}: question/card counts in packs/index.json are out of date")
         pack_courses.append(c)
+# extra pack files (for example a private pack) can be checked too: python3 tools/check_content.py my-pack.json
+for extra in sys.argv[1:]:
+    pack_courses.append(json.loads(pathlib.Path(extra).read_text(encoding="utf-8")))
 for key in ("version", "updated", "daily", "courses"):
     if key not in data:
         errors.append(f"missing top-level key: {key}")
@@ -42,6 +46,10 @@ for c in data.get("courses", []) + pack_courses:
         if q.get("level") not in (1, 2, 3, 4):
             errors.append(f"{where}: level must be 1-4")
         opts = q.get("options", [])
+        if q.get("accept") is not None:
+            if not isinstance(q["accept"], list) or not q["accept"] or not all(isinstance(a, str) and a.strip() for a in q["accept"]):
+                errors.append(f"{where}: typed question needs a non-empty 'accept' list of strings")
+            continue
         if len(opts) < 2:
             errors.append(f"{where}: needs at least 2 options")
         ans = q.get("answer", [])

@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updated": "2026-12-14",
+ "version": 2,
+ "updated": "2026-12-14b",
  "daily": [
   [
    "d-rec",
@@ -35,1683 +35,461 @@
  ],
  "courses": [
   {
-   "id": "ai-ml",
-   "name": "AI & Machine Learning",
-   "subtitle": "Python, NumPy, Pandas, preprocessing and classic ML models",
+   "id": "darsi-guide",
+   "name": "Darsi guide",
+   "subtitle": "How to use Darsi and how to bring your own courses. Import a course pack or an Anki deck from the Library to start studying.",
    "topics": {
-    "orient": "Orientation",
-    "py": "Python basics",
-    "np": "NumPy",
-    "pd": "Pandas",
-    "viz": "Matplotlib & Seaborn",
-    "prep": "Preprocessing",
-    "lin": "Linear regression",
-    "log": "Logistic & metrics",
-    "svm": "SVM",
-    "tree": "Trees & Random Forest",
-    "ens": "Ensembles",
-    "beyond": "Beyond ensembles"
+    "g-start": "Start here",
+    "g-focus": "Focus sessions",
+    "g-map": "Map and lessons",
+    "g-quiz": "Quiz and exam mode",
+    "g-cards": "Flashcards",
+    "g-import": "Bring your own course",
+    "g-sync": "Sync and backup"
    },
    "map": [
     [
-     "orient",
-     "S0",
-     "Orientation"
+     "g-start",
+     "Step 1",
+     "Start here"
     ],
     [
-     "py",
-     "S1–S4",
-     "Python basics"
+     "g-focus",
+     "Step 2",
+     "Focus"
     ],
     [
-     "np",
-     "S5",
-     "NumPy"
+     "g-map",
+     "Step 3",
+     "Map + lessons"
     ],
     [
-     "pd",
-     "S6–S8",
-     "Pandas"
+     "g-quiz",
+     "Step 4",
+     "Quiz + exam"
     ],
     [
-     "viz",
-     "S9",
-     "Plots"
+     "g-cards",
+     "Step 5",
+     "Flashcards"
     ],
     [
-     "prep",
-     "S10–S12",
-     "Preprocessing"
+     "g-import",
+     "Step 6",
+     "Your courses"
     ],
     [
-     "lin",
-     "S13",
-     "Linear reg."
-    ],
-    [
-     "log",
-     "S14",
-     "Logistic"
-    ],
-    [
-     "svm",
-     "S15",
-     "SVM"
-    ],
-    [
-     "tree",
-     "S16",
-     "Trees & RF"
-    ],
-    [
-     "ens",
-     "S17",
-     "Ensembles"
-    ],
-    [
-     "beyond",
-     "S18",
-     "Beyond"
-    ],
-    [
-     "next",
-     "S19+",
-     "Coming next"
+     "g-sync",
+     "Step 7",
+     "Sync"
     ]
    ],
    "lessons": {
-    "orient": {
-     "points": [
-      "Supervised learning = features + a known label. Classification predicts a class, regression predicts a number.",
-      "pip installs packages from PyPI. A virtual environment keeps each project's packages apart (inside one, sys.prefix != sys.base_prefix).",
-      "Train on older data and test on newer data to copy real life.",
-      "A column that is only filled in after the event you predict is target leakage. IDs are not features.",
-      "Never tune hyperparameters on the test set. Use validation or cross-validation."
+    "g-start": {
+     "intro": "Darsi is a study game: lessons on a map, exam-style quizzes, spaced-repetition flashcards, focus sessions and daily quests. This guide is the built-in course. Your real courses come from the Library.",
+     "sections": [
+      {
+       "h": "Your first 5 minutes",
+       "list": [
+        "Open **Me → Library** and add a course pack, or import your own file (Anki deck, Excel, CSV or a Darsi .json pack).",
+        "Pick the course from the course menu on the Map.",
+        "Start a **Focus** session, read one lesson, then answer its quiz."
+       ]
+      },
+      {
+       "h": "How you earn XP",
+       "list": [
+        "Reading a lesson: +20 XP.",
+        "Right answers: 10 XP per point (Easy 1, Medium 2, Hard 3, Extreme 5).",
+        "Daily quests, streaks and badges add more."
+       ]
+      }
      ],
-     "trap": "Leakage hides in columns that are only known after the thing you predict."
+     "points": [
+      "Courses live in the Library.",
+      "XP comes from lessons, quizzes, cards and quests."
+     ],
+     "traps": [
+      "The guide is only an example course. Import your own to really study."
+     ]
     },
-    "py": {
-     "points": [
-      "Types: int, float, str, bool. int(3.9) = 3 (it cuts). int(\"3.5\") = error.",
-      "/ always gives a float. // floors toward minus infinity: -7 // 2 = -4. % gives the remainder. -2**2 = -4.",
-      "Strings and tuples are immutable. Lists, dicts and sets are mutable.",
-      "b = a is an alias. a[:] or a.copy() is a shallow copy (inner lists are still shared). copy.deepcopy copies everything.",
-      "a.sort() changes the list and returns None. sorted(a) returns a new list.",
-      "d.get(k, default) never crashes. 1, True and 1.0 are the same dict key.",
-      "Falsy: 0, 0.0, \"\", [], {}, None. \"0\" and \" \" are truthy.",
-      "input() always returns a string. \"5\" > \"10\" is True (it compares characters).",
-      "A mutable default argument is created once and reused. Use items=None.",
-      "Set and dict-key lookups are O(1). Searching a list is O(n)."
+    "g-focus": {
+     "intro": "Darsi opens in a Focus session so you start studying right away.",
+     "sections": [
+      {
+       "h": "How it works",
+       "list": [
+        "Write what you are working on, pick a length and press start.",
+        "Leaving the app is counted. Finish without leaving for a bonus.",
+        "On Android you get a notification when the session ends."
+       ]
+      }
      ],
-     "trap": "A return inside the loop's else branch runs on the first item. Check the indentation."
+     "points": [
+      "Focus opens first.",
+      "Staying in the app earns a bonus."
+     ],
+     "traps": [
+      "Switching apps during a session breaks the no-leave bonus."
+     ]
     },
-    "np": {
-     "points": [
-      "Vectorization: math on the whole array, no loop.",
-      "Broadcasting compares shapes from the right; each dimension must be equal or 1. (3,1) + (4,) gives (3,4).",
-      "axis=0 goes down the rows (one result per column). axis=1 goes across (one result per row).",
-      "* is element-wise. @ and np.dot are matrix multiplication: (m,n) @ (n,p) = (m,p).",
-      "Masks: a[(a > 2) & (a < 8)], with & and | plus parentheses.",
-      "A slice a[1:4] is a view (changing it changes a). Fancy indexing a[[1,2,3]] is a copy.",
-      "argsort returns indexes. The median resists outliers; the mean does not."
+    "g-map": {
+     "intro": "Each stop on the map is one lesson.",
+     "sections": [
+      {
+       "h": "Lessons",
+       "list": [
+        "Lessons have parts, code examples with their real output, key points and exam traps.",
+        "Tap **I read it** to mark the lesson and get XP, then **Quiz this topic**."
+       ]
+      }
      ],
-     "trap": "x.sum(axis=0) on [[1,2],[3,4]] is [4, 6]: one sum per column."
+     "points": [
+      "One stop = one lesson + its questions."
+     ],
+     "traps": [
+      "Read the exam traps; they are the usual wrong answers."
+     ]
     },
-    "pd": {
-     "points": [
-      "Series = one column. DataFrame = table.",
-      "loc uses labels and includes the end. iloc uses positions and excludes the end.",
-      "df.info() = dtypes + non-null counts. df.isnull().sum() counts missing values.",
-      "Most methods return a new DataFrame: df = df.dropna().",
-      "groupby(\"col\").agg(...) = split, apply, combine.",
-      "merge = SQL-style join on keys. concat = stack rows or columns.",
-      "df[mask][\"col\"] = x writes to a copy and warns. Use df.loc[mask, \"col\"] = x.",
-      "to_csv(index=False) so the index isn't saved as a column."
+    "g-quiz": {
+     "intro": "Practice mode shows the answer right away. Exam mode works like a real exam.",
+     "sections": [
+      {
+       "h": "Question types",
+       "list": [
+        "Single answer, **Select ALL** (several right answers) and **typed** answers (type the exact output or value).",
+        "Wrong answers go to the **Revenge deck** until you get them right twice."
+       ]
+      },
+      {
+       "h": "Exam mode",
+       "list": [
+        "20 questions across all levels, a timer, flag and review, and no answers until you submit.",
+        "Leaving the app is counted, like a real exam."
+       ]
+      }
      ],
-     "trap": "With a descending index, df.loc[4:2] still includes both ends."
+     "points": [
+      "Select ALL needs every right option.",
+      "Typed answers ignore spaces and quotes."
+     ],
+     "traps": [
+      "In exam mode you only see answers after you submit."
+     ]
     },
-    "viz": {
-     "points": [
-      "Figure = the whole canvas. Axes = one plot. fig, ax = plt.subplots().",
-      "Histogram = one number column. Boxplot = outliers. Scatter = two numbers. Countplot = categories.",
-      "plt.subplots(1, 3) returns a 1-D array: use axes[1], not axes[0, 1].",
-      "plt.title works on the current (last) axes. Prefer ax.set_title.",
-      "The legend skips lines with no label and labels that start with \"_\".",
-      "In a histogram the last bin includes its right edge.",
-      "Call savefig before show."
+    "g-cards": {
+     "intro": "Flashcards use spaced repetition: cards you know come back later, hard ones come back soon.",
+     "sections": [
+      {
+       "h": "Rating a card",
+       "list": [
+        "**Again**: you forgot. **Hard**, **Good**, **Easy**: how well you remembered.",
+        "Swipe left or right, and use Undo if you tap the wrong one.",
+        "Set the number of new cards per day in Settings."
+       ]
+      }
      ],
-     "trap": "subplots(1, n) or (n, 1) is 1-D. Only grids like (2, 2) are 2-D."
+     "points": [
+      "Rate honestly; the schedule depends on it."
+     ],
+     "traps": [
+      "Pressing Easy on everything makes cards disappear before you really know them."
+     ]
     },
-    "prep": {
-     "points": [
-      "Missing data types: MCAR, MAR, MNAR.",
-      "Fill numbers with the median when skewed or with outliers; fill categories with the mode.",
-      "IQR rule: outside Q1 − 1.5·IQR or Q3 + 1.5·IQR. Z-score: |z| > 3.",
-      "Right skew with zeros: np.log1p.",
-      "StandardScaler = mean 0, std 1. MinMaxScaler = 0 to 1. RobustScaler = median and IQR.",
-      "Trees don't need scaling. KNN, SVM and linear/logistic models do.",
-      "One-hot for categories with no order (one column per value). handle_unknown=\"ignore\" gives all zeros for new values.",
-      "Split first, then fit the imputer, scaler and SMOTE on train only.",
-      "In a pipeline each step learns from the previous step's output."
+    "g-import": {
+     "intro": "Bring any course into Darsi.",
+     "sections": [
+      {
+       "h": "Supported files",
+       "list": [
+        "**Anki**: .apkg and .colpkg (old and new formats, cloze cards).",
+        "**Excel** .xlsx: front in column A, back in column B.",
+        "**Quizlet / CSV / TSV / TXT**: one card per line, split by a Tab, semicolon or comma.",
+        "**Darsi pack** .json: a full course with map, lessons, questions and cards."
+       ]
+      },
+      {
+       "h": "Darsi pack format",
+       "code": "{\n  \"id\": \"my-course\", \"name\": \"My course\",\n  \"topics\": {\"t1\": \"Topic 1\"},\n  \"map\": [[\"t1\", \"S1\", \"Topic 1\"]],\n  \"lessons\": {\"t1\": {\"intro\": \"...\", \"sections\": [{\"h\": \"Part\", \"p\": [\"text\"], \"code\": \"print(1)\", \"out\": \"1\"}], \"points\": [\"...\"], \"traps\": [\"...\"]}},\n  \"questions\": [\n    {\"topic\": \"t1\", \"level\": 1, \"q\": \"2 + 2?\", \"options\": [\"4\", \"5\"], \"answer\": [0], \"why\": \"...\"},\n    {\"topic\": \"t1\", \"level\": 2, \"q\": \"Type 3 * 3\", \"options\": [], \"answer\": [], \"accept\": [\"9\"], \"why\": \"...\"}\n  ],\n  \"flashcards\": [[\"front\", \"back\"]],\n  \"tracker\": {\"name\": \"Sessions\", \"items\": [[\"t1\", \"S1\"]]}\n}"
+      }
      ],
-     "trap": "Scaling or SMOTE before the split = data leakage."
+     "points": [
+      "Me → Library → Import a file.",
+      "A .json pack can hold full lessons and exam questions."
+     ],
+     "traps": [
+      "Imported packs stay private on your device (and in your account if you sync)."
+     ]
     },
-    "lin": {
-     "points": [
-      "y = w·x + b. Residual = true − predicted (positive = the model guessed too low).",
-      "MSE squares errors, RMSE is in the target's units, MAE resists outliers. RMSE ≥ MAE always.",
-      "R² is at most 1 and can be negative.",
-      "Gradient descent: w = w − lr · gradient. Batch, SGD, mini-batch.",
-      "Duplicate columns (multicollinearity): the weight gets split between them.",
-      "Changing units changes OLS coefficients but not predictions. Ridge and Lasso need scaling."
+    "g-sync": {
+     "intro": "Optional: sign in with email to keep your progress on every device.",
+     "sections": [
+      {
+       "h": "Sync",
+       "list": [
+        "Me → Settings → Sync across devices → Create account.",
+        "XP, streak, lessons, cards and imported courses follow you. Progress from two devices is merged, so nothing is lost.",
+        "Your data is private to your account."
+       ]
+      }
      ],
-     "trap": "R² below 0 means worse than always guessing the mean."
-    },
-    "log": {
      "points": [
-      "Sigmoid squashes to 0–1. sigmoid(0) = 0.5. Negative z gives p < 0.5.",
-      "Softmax for many classes: coef_ is (n_classes, n_features), rows of predict_proba sum to 1.",
-      "Log loss gradient: dL/dz = p − y.",
-      "Precision = TP/(TP+FP). Recall = TP/(TP+FN). F1 = 2TP/(2TP+FP+FN).",
-      "Accuracy lies on imbalanced data.",
-      "A lower threshold = more positives = higher recall, lower precision.",
-      "KNN: K=1 memorizes (100% train accuracy). Bigger K = less variance.",
-      "Underfit = high bias. Overfit = high variance."
+      "Sync is optional and private."
      ],
-     "trap": "proba[:, 1] is the class-1 column, not the first row."
-    },
-    "svm": {
-     "points": [
-      "SVM finds the biggest margin. The closest points are support vectors (n_support_ counts them per class).",
-      "C = how much mistakes cost. Big C = narrow margin = overfit.",
-      "RBF gamma: big = wiggly = overfit. Small = smooth. gamma does nothing in a linear kernel.",
-      "Hinge loss for SVM, log loss for logistic regression.",
-      "SVR: points inside the ε tube have zero error."
-     ],
-     "trap": "To fix an overfitting SVM, lower C and/or lower gamma."
-    },
-    "tree": {
-     "points": [
-      "Gini = 1 − Σp². Pure node = 0. 50/50 = 0.5 (entropy 1).",
-      "Information gain = parent entropy − weighted child entropy.",
-      "Deep trees overfit. Limit them with max_depth and min_samples.",
-      "Random Forest = bootstrap rows + random features, then vote or average. It lowers variance.",
-      "max_features makes trees different, so averaging helps more.",
-      "More trees never makes a forest overfit more. feature_importances_ sums to 1.",
-      "MDI importance favors columns with many unique values. Trust permutation importance on test data."
-     ],
-     "trap": "Weight each child's entropy by its share of the samples."
-    },
-    "ens": {
-     "points": [
-      "Bagging = parallel, same model, lowers variance.",
-      "Boosting = one after another, each fixes the last one's mistakes, lowers bias. AdaBoost pushes the mistakes to half the total weight.",
-      "Overfit model → bagging. Underfit model → boosting.",
-      "Hard voting = majority of labels. Soft voting = average of probabilities.",
-      "Stacking = a meta-model trained on K-fold out-of-fold predictions. Blending = one 80/20 holdout."
-     ],
-     "trap": "Bagging lowers variance; boosting lowers bias. Don't swap them."
-    },
-    "beyond": {
-     "points": [
-      "Voting wins with diverse models (each > 50% and with uncorrelated errors). 3 diverse > 10 similar.",
-      "Soft voting needs predict_proba, so SVC needs probability=True.",
-      "weights=[1,2,2,1] follows the order of the estimators list.",
-      "Pick weights from CV scores, never training accuracy.",
-      "StackingClassifier(final_estimator=LogisticRegression(), cv=5): the meta-model stays simple.",
-      "Mixture of Experts routes each input to the top-k experts. Cascading stops early when a cheap model is confident.",
-      "stratify=y keeps the class ratio in train and test.",
-      "classification_report(y_true, y_pred): swap the order and precision and recall swap."
-     ],
-     "trap": "Hard and soft voting can disagree: soft voting looks at confidence."
-    },
-    "next": {
-     "points": [
-      "Coming sessions: KNN and more, MediaPipe, YOLO training, FastAPI deployment.",
-      "New lessons appear here automatically when the content file is updated."
-     ],
-     "trap": "One recording a day, in order."
+     "traps": [
+      "Use the same email on every device."
+     ]
     }
    },
    "questions": [
     {
-     "topic": "py",
+     "topic": "g-start",
      "level": 1,
-     "q": "What does this print?",
-     "code": "print(7 // 2, 7 % 2)",
+     "q": "Where do you add or import courses?",
      "options": [
-      "3 1",
-      "3.5 1",
-      "4 1",
-      "3 0"
+      "Me → Library",
+      "Map",
+      "Quests",
+      "Exam mode"
      ],
      "answer": [
       0
      ],
-     "why": "// floors, % is the remainder."
+     "why": "The Library holds course packs and imports."
     },
     {
-     "topic": "py",
+     "topic": "g-quiz",
      "level": 1,
-     "q": "Which one is immutable?",
-     "code": "",
+     "q": "Wrong answers go to which deck?",
      "options": [
-      "list",
-      "dict",
-      "tuple",
-      "set"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "Tuples can't change after you create them."
-    },
-    {
-     "topic": "py",
-     "level": 2,
-     "q": "What does this print?",
-     "code": "a = [3, 1, 2]\nb = a\nb.append(4)\nprint(a)",
-     "options": [
-      "[3, 1, 2]",
-      "[3, 1, 2, 4]",
-      "[4, 3, 1, 2]",
-      "Error"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "b is another name for the same list."
-    },
-    {
-     "topic": "py",
-     "level": 2,
-     "q": "What does this print?",
-     "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)",
-     "options": [
-      "[1, 2, 3] [3, 1, 2]",
-      "None [1, 2, 3]",
-      "[1, 2, 3] [1, 2, 3]",
-      "None [3, 1, 2]"
-     ],
-     "answer": [
-      1
-     ],
-     "why": ".sort() works in place and returns None."
-    },
-    {
-     "topic": "py",
-     "level": 2,
-     "q": "What does this print?",
-     "code": "print(-9 // 4, -9 % 4)",
-     "options": [
-      "-2 -1",
-      "-3 3",
-      "-2 1",
-      "(-3, 3)"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "// floors toward minus infinity: −2.25 → −3. Then −3·4 + 3 = −9."
-    },
-    {
-     "topic": "py",
-     "level": 3,
-     "q": "Which values are falsy? (select all)",
-     "code": "",
-     "options": [
-      "0",
-      "\"False\"",
-      "{}",
-      "\"  \"",
-      "None",
-      "[0]"
-     ],
-     "answer": [
-      0,
-      2,
-      4
-     ],
-     "why": "Zero, empty containers and None are falsy. Any non-empty string or list is truthy."
-    },
-    {
-     "topic": "py",
-     "level": 3,
-     "q": "The user types 9. What prints?",
-     "code": "x = input()\nif x > \"100\":\n    print(\"big\")\nelif x == 9:\n    print(\"nine\")\nelse:\n    print(\"other\")",
-     "options": [
-      "big",
-      "nine",
-      "other",
-      "Error"
+      "Revenge deck",
+      "Trash",
+      "Library",
+      "Focus"
      ],
      "answer": [
       0
      ],
-     "why": "Strings compare character by character: \"9\" > \"1\". And \"9\" == 9 is never True."
+     "why": "Clear them by getting them right twice."
     },
     {
-     "topic": "py",
-     "level": 3,
-     "q": "What does this print?",
-     "code": "def find_index(items, target):\n    for i, x in enumerate(items):\n        if x == target:\n            return i\n        else:\n            return -1\n\nprint(find_index([5, 8, 2], 2))",
-     "options": [
-      "2",
-      "None",
-      "-1",
-      "IndexError"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "return -1 sits inside the loop, so the function returns after checking only 5."
-    },
-    {
-     "topic": "py",
-     "level": 3,
-     "q": "Which are O(1) on average? (select all)",
-     "code": "",
-     "options": [
-      "y in a_list",
-      "k in a_dict",
-      "a_set.add(x)",
-      "a_list.count(x)",
-      "a_dict[k]",
-      "v in a_dict.values()"
-     ],
-     "answer": [
-      1,
-      2,
-      4
-     ],
-     "why": "Sets and dict keys use hash tables. Lists and .values() are scanned one by one."
-    },
-    {
-     "topic": "py",
-     "level": 4,
-     "q": "What does this print?",
-     "code": "d = {0: \"x\", False: \"y\", 0.0: \"z\"}\ns = {1, True, 1.0, \"1\"}\nprint(len(d), d[0], len(s))",
-     "options": [
-      "3 x 4",
-      "1 x 2",
-      "1 z 4",
-      "1 z 2"
-     ],
-     "answer": [
-      3
-     ],
-     "why": "0 == False == 0.0 → one key, the last value wins. In the set, 1/True/1.0 are one item and \"1\" is another."
-    },
-    {
-     "topic": "py",
-     "level": 4,
-     "q": "After this code, which are true? (select all)",
-     "code": "import copy\na = [[7], [8]]\nb = a\nc = list(a)\nd = copy.deepcopy(a)\na[1].append(0)\na.append([9])",
-     "options": [
-      "len(b) == 3",
-      "0 in c[1]",
-      "len(c) == 3",
-      "0 in d[1]",
-      "b is a",
-      "c[0] is a[0]"
-     ],
-     "answer": [
-      0,
-      1,
-      4,
-      5
-     ],
-     "why": "b is a. c is a shallow copy: its own outer list, shared inner lists. d is fully separate."
-    },
-    {
-     "topic": "py",
-     "level": 4,
-     "q": "What does this print?",
-     "code": "print(round(0.5), round(3.5))",
-     "options": [
-      "1 4",
-      "0 4",
-      "0 3",
-      "1 3"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Python rounds halves to the even number (banker's rounding)."
-    },
-    {
-     "topic": "np",
-     "level": 1,
-     "q": "What is np.array([4, 5, 6]).shape?",
-     "code": "",
-     "options": [
-      "(3,)",
-      "(1, 3)",
-      "(3, 1)",
-      "3"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "A 1-D array has shape (n,)."
-    },
-    {
-     "topic": "np",
+     "topic": "g-quiz",
      "level": 2,
-     "q": "What does this give?",
-     "code": "x = np.array([[1, 2], [3, 4]])\nx.sum(axis=0)",
+     "q": "Select ALL question types Darsi supports.",
      "options": [
-      "[3, 7]",
-      "[4, 6]",
-      "10",
-      "[[4, 6]]"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "axis=0 goes down the rows: one sum per column."
-    },
-    {
-     "topic": "np",
-     "level": 3,
-     "q": "Shapes (3,1) + (4,) give what?",
-     "code": "",
-     "options": [
-      "(3, 4)",
-      "Error",
-      "(4, 3)",
-      "(3, 1)"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "(4,) acts like (1,4), then both broadcast."
-    },
-    {
-     "topic": "np",
-     "level": 3,
-     "q": "B is the 2×2 identity. Which are true? (select all)",
-     "code": "A = np.array([[2, 0],\n              [1, 3]])\nP = A * B\nM = A @ B",
-     "options": [
-      "P equals [[2, 0], [0, 3]]",
-      "M equals A",
-      "np.matmul(A, B) equals M",
-      "* and @ always agree for square matrices",
-      "@ needs both arrays to have the same shape"
+      "Single answer",
+      "Select ALL",
+      "Typed answer",
+      "Voice answer"
      ],
      "answer": [
       0,
       1,
       2
      ],
-     "why": "* is element-wise. @ is matrix multiplication; only the inner dimensions must match."
+     "why": "Voice answers aren't supported."
     },
     {
-     "topic": "np",
-     "level": 4,
-     "q": "What does this print?",
-     "code": "a = np.arange(15).reshape(3, 5)\nprint(a[:, ::-1][2, 1])",
-     "options": [
-      "11",
-      "13",
-      "12",
-      "(3, 5)"
+     "topic": "g-cards",
+     "level": 1,
+     "q": "Type the button you press when you completely forgot a card.",
+     "options": [],
+     "answer": [],
+     "accept": [
+      "Again"
      ],
-     "answer": [
-      1
-     ],
-     "why": "Row 2 reversed is [14 13 12 11 10]; index 1 is 13."
+     "why": "Again brings the card back soon."
     },
     {
-     "topic": "np",
-     "level": 4,
-     "q": "What does this print?",
-     "code": "a = np.arange(8)\nb = a[2:5]\nc = a[[2, 3, 4]]\nb[1] = 50\nc[0] = 70\nprint(a)",
+     "topic": "g-import",
+     "level": 2,
+     "q": "Which file types can you import?",
      "options": [
-      "[0 1 2 3 4 5 6 7]",
-      "[0 1 70 50 4 5 6 7]",
-      "[0 1 2 50 4 5 6 7]",
-      "[0 1 70 3 4 5 6 7]"
+      "Anki, Excel, CSV/TSV/TXT and Darsi .json packs",
+      "Only PDF",
+      "Only Word files",
+      "Only images"
      ],
      "answer": [
+      0
+     ],
+     "why": "See the list in the import lesson."
+    },
+    {
+     "topic": "g-sync",
+     "level": 1,
+     "q": "Where do you turn on sync?",
+     "options": [
+      "Me → Settings → Sync across devices",
+      "The Map",
+      "Exam mode",
+      "It is always on"
+     ],
+     "answer": [
+      0
+     ],
+     "why": "Sync is optional."
+    },
+    {
+     "topic": "g-focus",
+     "level": 1,
+     "q": "What happens if you leave the app during a Focus session?",
+     "options": [
+      "It is counted and you lose the no-leave bonus",
+      "Nothing",
+      "The session restarts",
+      "Your XP is deleted"
+     ],
+     "answer": [
+      0
+     ],
+     "why": "Stay in the app to keep the bonus."
+    },
+    {
+     "topic": "g-focus",
+     "level": 2,
+     "q": "Select ALL that are part of a Focus session.",
+     "options": [
+      "A timer",
+      "A task you write",
+      "A leave-app counter",
+      "A music playlist"
+     ],
+     "answer": [
+      0,
+      1,
       2
      ],
-     "why": "A slice is a view, so b[1] changes a[3]. Fancy indexing makes a copy."
+     "why": "Darsi has no music."
     },
     {
-     "topic": "pd",
+     "topic": "g-map",
      "level": 1,
-     "q": "df.iloc[0:3] returns how many rows?",
-     "code": "",
+     "q": "How much XP does reading a lesson give?",
      "options": [
-      "2",
+      "20 XP",
+      "5 XP",
+      "100 XP",
+      "0 XP"
+     ],
+     "answer": [
+      0
+     ],
+     "why": "Tap I read it for +20 XP."
+    },
+    {
+     "topic": "g-map",
+     "level": 2,
+     "q": "What is an exam trap box?",
+     "options": [
+      "The usual wrong answer for that topic",
+      "A bonus question",
+      "A broken lesson",
+      "An ad"
+     ],
+     "answer": [
+      0
+     ],
+     "why": "Read them before quizzes."
+    },
+    {
+     "topic": "g-start",
+     "level": 1,
+     "q": "How many points is an Extreme question worth?",
+     "options": [
+      "5",
       "3",
-      "4",
-      "It depends on the index"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "iloc excludes the end: rows 0, 1, 2."
-    },
-    {
-     "topic": "pd",
-     "level": 1,
-     "q": "Which shows dtypes and non-null counts?",
-     "code": "",
-     "options": [
-      "df.describe()",
-      "df.info()",
-      "df.head()",
-      "df.shape"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "info() = dtypes + non-null counts."
-    },
-    {
-     "topic": "pd",
-     "level": 2,
-     "q": "Why does df.dropna() seem to do nothing?",
-     "code": "",
-     "options": [
-      "You need df = df.dropna()",
-      "It only drops columns",
-      "It needs axis=2",
-      "It only works on a Series"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "Most methods return a new DataFrame."
-    },
-    {
-     "topic": "pd",
-     "level": 4,
-     "q": "What prints?",
-     "code": "df = pd.DataFrame({\"v\": [1, 2, 3, 4, 5]},\n                  index=[9, 8, 7, 6, 5])\nprint(df.loc[8:6, \"v\"].tolist())\nprint(df.iloc[0:2][\"v\"].tolist())",
-     "options": [
-      "[2, 3] / [1, 2]",
-      "[2, 3, 4] / [1, 2]",
-      "[2, 3, 4] / [1, 2, 3]",
-      "Error"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "loc uses labels and includes the end. iloc uses positions and excludes it."
-    },
-    {
-     "topic": "pd",
-     "level": 4,
-     "q": "Which are true? (select all)",
-     "code": "df = pd.DataFrame({\"score\": [50, 70, 90], \"passed\": [0, 0, 0]})\ndf[df[\"score\"] > 60][\"passed\"] = 1\nprint(df[\"passed\"].tolist())",
-     "options": [
-      "It prints [0, 0, 0]",
-      "pandas shows a SettingWithCopyWarning",
-      "df.loc[df[\"score\"] > 60, \"passed\"] = 1 is the fix",
-      "KeyError",
-      "It prints [0, 1, 1]"
-     ],
-     "answer": [
-      0,
-      1,
-      2
-     ],
-     "why": "Chained indexing writes into a temporary copy."
-    },
-    {
-     "topic": "viz",
-     "level": 1,
-     "q": "Which plot is best for finding outliers?",
-     "code": "",
-     "options": [
-      "Histogram",
-      "Boxplot",
-      "Scatter",
-      "Pie"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Boxplots show points past the whiskers."
-    },
-    {
-     "topic": "viz",
-     "level": 3,
-     "q": "What appears in the legend?",
-     "code": "ax.plot([1, 2], [3, 4], label=\"val\")\nax.plot([1, 2], [4, 6])\nax.plot([1, 2], [1, 1], label=\"_ghost\")\nax.legend()",
-     "options": [
-      "\"val\" and \"_ghost\"",
-      "\"val\", \"line1\" and \"_ghost\"",
-      "Only \"val\"",
-      "Error"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "Lines with no label, or a label that starts with _, are skipped."
-    },
-    {
-     "topic": "viz",
-     "level": 3,
-     "q": "What happens?",
-     "code": "fig, axes = plt.subplots(2, 1)\naxes[1, 0].set_title(\"Bottom\")",
-     "options": [
-      "The bottom plot gets the title",
-      "The top plot gets the title",
-      "A new 2-D grid is made",
-      "IndexError"
-     ],
-     "answer": [
-      3
-     ],
-     "why": "subplots(2, 1) returns a 1-D array. Use axes[1]."
-    },
-    {
-     "topic": "viz",
-     "level": 4,
-     "q": "How many values fall into the LAST bin?",
-     "code": "data = [2, 4, 4, 6, 6, 6, 8]\nfig, ax = plt.subplots()\ncounts, edges, patches = ax.hist(data, bins=3)",
-     "options": [
-      "1",
       "2",
-      "3",
-      "4"
-     ],
-     "answer": [
-      3
-     ],
-     "why": "Edges are [2, 4, 6, 8]. The last bin includes its right edge, so it holds the three 6s and the 8."
-    },
-    {
-     "topic": "viz",
-     "level": 4,
-     "q": "What prints?",
-     "code": "fig, (a1, a2, a3) = plt.subplots(1, 3)\nplt.title(\"Hi\")\nprint(repr(a1.get_title()), repr(a3.get_title()))",
-     "options": [
-      "'Hi' 'Hi'",
-      "'' 'Hi'",
-      "'Hi' ''",
-      "'' ''"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "plt.title changes the current axes, which is the last one made (a3)."
-    },
-    {
-     "topic": "prep",
-     "level": 1,
-     "q": "A right-skewed column has missing values. Fill with?",
-     "code": "",
-     "options": [
-      "Mean",
-      "Median",
-      "Zero",
-      "Max"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "The median isn't pulled by the skew."
-    },
-    {
-     "topic": "prep",
-     "level": 1,
-     "q": "OneHotEncoder(handle_unknown=\"ignore\") was fitted on sizes S, M, L. It now sees \"XL\". Result?",
-     "code": "",
-     "options": [
-      "ValueError",
-      "All zeros in the 3 size columns",
-      "A new 4th column",
-      "The most common size"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "With \"ignore\", unknown values become all zeros."
-    },
-    {
-     "topic": "prep",
-     "level": 1,
-     "q": "What is X_test.shape?",
-     "code": "X = np.arange(120).reshape(40, 3)\ny = np.arange(40) % 2\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=0)\nprint(X_test.shape)",
-     "options": [
-      "(30, 3)",
-      "(10, 3)",
-      "(10,)",
-      "(40, 3)"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "25% of 40 rows = 10. Columns stay 3."
-    },
-    {
-     "topic": "prep",
-     "level": 2,
-     "q": "A column has big outliers. Which scaler fits best?",
-     "code": "",
-     "options": [
-      "StandardScaler",
-      "MinMaxScaler",
-      "RobustScaler",
-      "No scaling"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "RobustScaler uses the median and IQR."
-    },
-    {
-     "topic": "prep",
-     "level": 3,
-     "q": "What is the output shape?",
-     "code": "df = pd.DataFrame({\n  \"age\": [22, 35, 41, 29, 50],\n  \"income\": [30, 55, 70, 45, 90],\n  \"city\": [\"Cairo\", \"Giza\", \"Alex\", \"Luxor\", \"Cairo\"]})\nct = ColumnTransformer([\n  (\"num\", StandardScaler(), [\"age\", \"income\"]),\n  (\"cat\", OneHotEncoder(), [\"city\"])])\nprint(ct.fit_transform(df).shape)",
-     "options": [
-      "(5, 3)",
-      "(5, 6)",
-      "(5, 5)",
-      "(4, 6)"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "2 numeric columns + 4 city columns, 5 rows."
-    },
-    {
-     "topic": "prep",
-     "level": 4,
-     "q": "Which steps cause data leakage? (select all)",
-     "code": "",
-     "options": [
-      "Scaling before the split",
-      "SMOTE on the whole dataset",
-      "Fitting the imputer on train only",
-      "Filling missing values with the mean of all the data"
-     ],
-     "answer": [
-      0,
-      1,
-      3
-     ],
-     "why": "Anything learned from test rows leaks into training."
-    },
-    {
-     "topic": "prep",
-     "level": 4,
-     "q": "What prints (rounded)?",
-     "code": "X_train = np.array([[2.0], [4.0], [6.0], [np.nan], [20.0]])\nX_test = np.array([[np.nan]])\npipe = make_pipeline(SimpleImputer(strategy=\"median\"),\n                     StandardScaler())\npipe.fit(X_train)\nprint(round(float(pipe.transform(X_test)[0, 0]), 2))",
-     "options": [
-      "-1.42",
-      "-0.37",
-      "0.0",
-      "5.0"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Median of [2, 4, 6, 20] = 5. The scaler then fits on [2, 4, 6, 5, 20]: mean 7.4, std 6.44 → (5 − 7.4) / 6.44."
-    },
-    {
-     "topic": "prep",
-     "level": 4,
-     "q": "You predict sales at day t with this feature. What's wrong?",
-     "code": "df[\"avg3\"] = df[\"sales\"].rolling(3).mean()",
-     "options": [
-      "Target leakage: use shift(1) first",
-      "Too few features",
-      "Only the NaNs",
-      "It needs one-hot encoding"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "The window includes sales[t], the value you're predicting."
-    },
-    {
-     "topic": "lin",
-     "level": 1,
-     "q": "Residual = y_true − y_pred is large and NEGATIVE. What does it mean?",
-     "code": "",
-     "options": [
-      "The prediction was too high",
-      "The prediction was too low",
-      "It was exactly right",
-      "The target is negative"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "Negative means the model guessed more than the true value."
-    },
-    {
-     "topic": "lin",
-     "level": 2,
-     "q": "Targets [5, 5, 5, 5]. A predicts [6, 6, 4, 4]; B predicts [5, 5, 5, 9]. Which are true? (select all)",
-     "code": "",
-     "options": [
-      "Same MAE",
-      "B has the higher RMSE",
-      "RMSE ≥ MAE always",
-      "MSE is in the target's units",
-      "A has the higher MSE"
-     ],
-     "answer": [
-      0,
-      1,
-      2
-     ],
-     "why": "A: MAE 1, RMSE 1. B: MAE 1, RMSE 2."
-    },
-    {
-     "topic": "lin",
-     "level": 3,
-     "q": "Both columns are copies of x, and y = 2x + 3. What prints?",
-     "code": "x = np.array([1.0, 2.0, 3.0, 4.0])\ny = 2 * x + 3\nX = np.column_stack([x, x])\nm = LinearRegression().fit(X, y)\nprint(m.coef_.round(2), round(m.intercept_, 2))",
-     "options": [
-      "[2. 0.] 3.0",
-      "[2. 2.] 3.0",
-      "[1. 1.] 3.0",
-      "LinAlgError"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "Any w1 + w2 = 2 fits. sklearn returns the smallest solution, which splits it evenly."
-    },
-    {
-     "topic": "lin",
-     "level": 4,
-     "q": "What prints?",
-     "code": "from sklearn.metrics import r2_score\nprint(r2_score([2, 4, 6], [6, 4, 2]))",
-     "options": [
-      "0.0",
-      "-1.0",
-      "-3.0",
-      "-4.0"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "SS_res = 32, SS_tot = 8, so R² = 1 − 4 = −3."
-    },
-    {
-     "topic": "lin",
-     "level": 4,
-     "q": "A weight feature in grams has OLS coefficient 0.004. You change it to kilograms and refit. Which is right?",
-     "code": "",
-     "options": [
-      "OLS: coefficient stays 0.004, predictions change",
-      "OLS: coefficient becomes 0.000004; Ridge doesn't change",
-      "Both: coefficient becomes 4.0, same predictions",
-      "OLS: coefficient becomes 4.0, same predictions; Ridge predictions can change"
-     ],
-     "answer": [
-      3
-     ],
-     "why": "x is 1000× smaller, so the coefficient is 1000× bigger. Ridge's penalty depends on scale."
-    },
-    {
-     "topic": "log",
-     "level": 1,
-     "q": "Which algorithm is for classification?",
-     "code": "",
-     "options": [
-      "Linear regression",
-      "Logistic regression",
-      "Both",
-      "Neither"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "The name tricks people."
-    },
-    {
-     "topic": "log",
-     "level": 2,
-     "q": "980 negatives, 20 positives. The model always predicts 0. Accuracy and recall?",
-     "code": "",
-     "options": [
-      "0.02 0.0",
-      "0.5 0.5",
-      "0.9 0.1",
-      "0.98 0.0"
-     ],
-     "answer": [
-      3
-     ],
-     "why": "The accuracy paradox."
-    },
-    {
-     "topic": "log",
-     "level": 2,
-     "q": "w = [1, −2], b = 0.5, x = [2, 1.5]. P(y = 1), rounded?",
-     "code": "",
-     "options": [
-      "0.05",
-      "0.38",
-      "0.62",
-      "0.5"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "z = 2 − 3 + 0.5 = −0.5. sigmoid(−0.5) ≈ 0.38."
-    },
-    {
-     "topic": "log",
-     "level": 2,
-     "q": "Train accuracy 98%, test 61%. What's wrong?",
-     "code": "",
-     "options": [
-      "Underfitting",
-      "Overfitting",
-      "The data is too clean",
-      "Wrong metric"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "High variance."
-    },
-    {
-     "topic": "log",
-     "level": 3,
-     "q": "What prints?",
-     "code": "proba = np.array([[0.70, 0.30],\n                  [0.40, 0.60],\n                  [0.55, 0.45],\n                  [0.20, 0.80]])\nprint((proba[:, 1] >= 0.5).astype(int),\n      (proba[:, 1] >= 0.4).astype(int))",
-     "options": [
-      "[0 1 0 1] [0 1 1 1]",
-      "[0 1 0 1] [0 1 0 1]",
-      "[1 0 1 0] [1 0 0 0]",
-      "[0 1 1 1] [1 1 1 1]"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "proba[:, 1] = all rows, column 1 = [0.30, 0.60, 0.45, 0.80]."
-    },
-    {
-     "topic": "log",
-     "level": 3,
-     "q": "For log loss with p = sigmoid(z), what is dL/dz?",
-     "code": "",
-     "options": [
-      "p(1 − p)",
-      "z − y",
-      "p − y",
-      "y − p"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "p(1 − p) is only the sigmoid's derivative. The chain rule simplifies to p − y."
-    },
-    {
-     "topic": "log",
-     "level": 3,
-     "q": "TP = 30, FP = 10, FN = 20. F1 to 4 decimals?",
-     "code": "",
-     "options": [
-      "0.6666",
-      "0.6667",
-      "0.7500",
-      "0.6000"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "F1 = 2TP / (2TP + FP + FN) = 60/90 = 0.66667, which rounds up."
-    },
-    {
-     "topic": "log",
-     "level": 3,
-     "q": "Query point (2, 2). Which are true? (select all)",
-     "code": "X = [[0, 0], [1, 0], [3, 3], [4, 4], [0, 1], [5, 4]]\ny = [\"A\", \"A\", \"B\", \"B\", \"A\", \"B\"]",
-     "options": [
-      "K = 1 predicts B",
-      "K = 3 predicts A",
-      "Bigger K usually lowers variance",
-      "Bigger K always raises variance",
-      "K = 1 has low training accuracy"
-     ],
-     "answer": [
-      0,
-      1,
-      2
-     ],
-     "why": "The nearest point is (3, 3) = B. The next two, (1, 0) and (0, 1), are A."
-    },
-    {
-     "topic": "log",
-     "level": 4,
-     "q": "LogisticRegression on 200 rows, 6 features, 4 classes. Which are true? (select all)",
-     "code": "",
-     "options": [
-      "coef_.shape is (4, 6)",
-      "predict_proba(X).shape is (200, 4)",
-      "coef_.shape is (1, 6)",
-      "Each row of predict_proba sums to 1",
-      "predict returns the highest probability"
-     ],
-     "answer": [
-      0,
-      1,
-      3
-     ],
-     "why": "Softmax gives one weight row per class. predict returns a label, not a probability."
-    },
-    {
-     "topic": "svm",
-     "level": 1,
-     "q": "In a soft-margin SVM, what does C control?",
-     "code": "",
-     "options": [
-      "The RBF width",
-      "The penalty for margin violations",
-      "The polynomial degree",
-      "The max number of support vectors"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "C = how much mistakes cost."
-    },
-    {
-     "topic": "svm",
-     "level": 3,
-     "q": "An RBF SVM overfits. Which changes help? (select all)",
-     "code": "",
-     "options": [
-      "Lower C",
-      "Raise gamma",
-      "Lower gamma",
-      "Raise C"
-     ],
-     "answer": [
-      0,
-      2
-     ],
-     "why": "Big C or big gamma = overfitting."
-    },
-    {
-     "topic": "svm",
-     "level": 3,
-     "q": "For an RBF SVC, which are true? (select all)",
-     "code": "",
-     "options": [
-      "A very large gamma makes a wiggly boundary that can overfit",
-      "A smaller C means stronger regularization",
-      "Large C with large gamma usually underfits",
-      "Underfitting can often be fixed by raising C and/or gamma",
-      "gamma changes a linear-kernel SVC"
-     ],
-     "answer": [
-      0,
-      1,
-      3
-     ],
-     "why": "gamma only matters for RBF and poly kernels."
-    },
-    {
-     "topic": "svm",
-     "level": 2,
-     "q": "Class 0: (0,0), (1,2), (0,4). Class 1: (4,0), (5,2), (4,4). Hard-margin linear SVM. What is n_support_?",
-     "code": "",
-     "options": [
-      "[1 3]",
-      "[1 2]",
-      "[2 2]",
-      "[3 3]"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "The boundary is the line x = 2.5. Support vectors: (1,2) for class 0; (4,0) and (4,4) for class 1."
-    },
-    {
-     "topic": "tree",
-     "level": 1,
-     "q": "Bootstrap sampling in a random forest gives…",
-     "code": "",
-     "options": [
-      "each tree different data",
-      "scaled features",
-      "fewer trees",
-      "deeper trees"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "Different trees average out better."
-    },
-    {
-     "topic": "tree",
-     "level": 3,
-     "q": "A node holds 6 samples of class A and 6 of class B. Gini?",
-     "code": "",
-     "options": [
-      "0",
-      "0.25",
-      "0.5",
       "1"
      ],
      "answer": [
-      2
+      0
      ],
-     "why": "1 − (0.5² + 0.5²) = 0.5."
+     "why": "Easy 1, Medium 2, Hard 3, Extreme 5."
     },
     {
-     "topic": "tree",
+     "topic": "g-cards",
      "level": 2,
-     "q": "Parent: 4 positive, 4 negative (entropy 1). Left gets 3+/0−, right gets 1+/4−. Information gain, rounded?",
-     "code": "",
+     "q": "Pressing Easy on every card will…",
      "options": [
-      "0.45",
-      "0.55",
-      "0.72",
-      "1.0"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Right entropy ≈ 0.722, weighted by 5/8 ≈ 0.451. IG = 1 − 0.451 ≈ 0.55."
-    },
-    {
-     "topic": "tree",
-     "level": 2,
-     "q": "Why does a random forest try only a random subset of features at each split?",
-     "code": "",
-     "options": [
-      "To make every tree the same",
-      "To delete noisy features",
-      "To make trees less alike, so averaging removes more variance",
-      "To give each tree all the strong features"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "If one feature is very strong, every tree would start with it."
-    },
-    {
-     "topic": "tree",
-     "level": 3,
-     "q": "About RandomForestClassifier, which are true? (select all)",
-     "code": "",
-     "options": [
-      "oob_score=True needs bootstrap=True",
-      "feature_importances_ sums to 1",
-      "More trees mainly lowers variance",
-      "Features must be standardized",
-      "Averaging mainly lowers bias"
-     ],
-     "answer": [
-      0,
-      1,
-      2
-     ],
-     "why": "Forests need no scaling, and averaging lowers variance."
-    },
-    {
-     "topic": "tree",
-     "level": 4,
-     "q": "A random customer number (pure noise, all unique) gets a high feature_importances_ value, but its permutation importance on test data is near 0. Why?",
-     "code": "",
-     "options": [
-      "Bootstrap links it to the label",
-      "Columns with many unique values give many chance splits",
-      "MDI measures cause and effect",
-      "Forests standardize the features"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "MDI is computed on training data and favors high-cardinality columns."
-    },
-    {
-     "topic": "ens",
-     "level": 1,
-     "q": "Which ensemble trains models one after another to fix mistakes?",
-     "code": "",
-     "options": [
-      "Bagging",
-      "Boosting",
-      "Voting",
-      "Blending"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Boosting lowers bias."
-    },
-    {
-     "topic": "ens",
-     "level": 2,
-     "q": "Bagging mainly lowers…",
-     "code": "",
-     "options": [
-      "bias",
-      "variance",
-      "training time",
-      "the number of features"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Averaging parallel models lowers variance."
-    },
-    {
-     "topic": "ens",
-     "level": 4,
-     "q": "Model A: deep trees, train 0.99, CV 0.74, scores jump between folds. Model B: stumps, train 0.68, CV 0.67. What fits each?",
-     "code": "",
-     "options": [
-      "A bagging, B boosting",
-      "Both boosting",
-      "A boosting, B bagging",
-      "Both bagging"
+      "Push cards far away before you really know them",
+      "Make you learn faster",
+      "Delete the deck",
+      "Reset your streak"
      ],
      "answer": [
       0
      ],
-     "why": "Overfit → bagging. Underfit → boosting."
+     "why": "Rate honestly."
     },
     {
-     "topic": "ens",
-     "level": 4,
-     "q": "AdaBoost: a learner has weighted error ε = 0.25. After reweighting and renormalizing, what is the total weight on the misclassified samples?",
-     "code": "",
-     "options": [
-      "0.25",
-      "0.433",
-      "0.5",
-      "0.75"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "e^α = √3. Wrong: 0.25·√3 ≈ 0.433. Right: 0.75/√3 ≈ 0.433. Each side ends up at half."
-    },
-    {
-     "topic": "beyond",
-     "level": 1,
-     "q": "Soft voting needs what from every model?",
-     "code": "",
-     "options": [
-      "predict_proba",
-      "coef_",
-      "feature_importances_",
-      "fit_transform"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "It averages probabilities."
-    },
-    {
-     "topic": "beyond",
+     "topic": "g-sync",
      "level": 2,
-     "q": "VotingClassifier(voting=\"soft\") with SVC() inside fails. Fix?",
-     "code": "",
+     "q": "You study on two phones. What do you need for both to show the same progress?",
      "options": [
-      "SVC(probability=True)",
-      "SVC(kernel=\"linear\")",
-      "Only use voting=\"hard\"",
-      "Scale the data"
+      "Sign in to Sync with the same email on both",
+      "Nothing",
+      "Two different accounts",
+      "Export a PDF"
      ],
      "answer": [
       0
      ],
-     "why": "SVC has no predict_proba by default."
-    },
-    {
-     "topic": "beyond",
-     "level": 2,
-     "q": "Estimators are lr, rf, svc, knn with weights=[1, 2, 2, 1]. Which count double?",
-     "code": "",
-     "options": [
-      "lr and knn",
-      "rf and svc",
-      "svc and knn",
-      "All are equal"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Weights follow the order of the list."
-    },
-    {
-     "topic": "beyond",
-     "level": 3,
-     "q": "Three models give P(CAT) = 0.85, 0.35, 0.45. Hard vote / soft vote?",
-     "code": "",
-     "options": [
-      "CAT / CAT",
-      "DOG / DOG",
-      "DOG / CAT",
-      "CAT / DOG"
-     ],
-     "answer": [
-      2
-     ],
-     "why": "Two of three say DOG, but the average is 0.55, so soft says CAT."
-    },
-    {
-     "topic": "beyond",
-     "level": 3,
-     "q": "Which ensemble trains its meta-model on one 20% holdout?",
-     "code": "",
-     "options": [
-      "Stacking",
-      "Blending",
-      "Bagging",
-      "Cascading"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Stacking uses K-fold out-of-fold predictions."
-    },
-    {
-     "topic": "beyond",
-     "level": 3,
-     "q": "Which are true? (select all)",
-     "code": "",
-     "options": [
-      "n_jobs=-1 uses all CPU cores",
-      "Stacking with cv=5 helps prevent leakage",
-      "Hard voting averages probabilities",
-      "Ensembles always beat the best single model"
-     ],
-     "answer": [
-      0,
-      1
-     ],
-     "why": "When the base models already agree, ensembles change little."
-    },
-    {
-     "topic": "beyond",
-     "level": 4,
-     "q": "A gating network sends each input to its top-k experts only. Name it.",
-     "code": "",
-     "options": [
-      "Stacking",
-      "Mixture of Experts",
-      "Cascading",
-      "Snapshot ensemble"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Sparse activation: big capacity, low compute."
-    },
-    {
-     "topic": "beyond",
-     "level": 4,
-     "q": "How should you choose voting weights?",
-     "code": "",
-     "options": [
-      "Training accuracy",
-      "CV or validation score",
-      "Gut feeling",
-      "Number of parameters"
-     ],
-     "answer": [
-      1
-     ],
-     "why": "Training accuracy lies."
-    },
-    {
-     "topic": "orient",
-     "level": 1,
-     "q": "Supervised learning means…",
-     "code": "",
-     "options": [
-      "features + known labels",
-      "no labels at all",
-      "rewards only",
-      "clustering"
-     ],
-     "answer": [
-      0
-     ],
-     "why": "The label is known during training."
-    },
-    {
-     "topic": "orient",
-     "level": 4,
-     "q": "A company predicts whether a customer cancels within 60 days. Which are correct? (select all)",
-     "code": "",
-     "options": [
-      "It's supervised binary classification",
-      "A \"cancellation date\" column, filled in later, must not be a feature",
-      "Train on older months and test on newer ones",
-      "Keep the customer ID as a feature",
-      "Tune on the test set again and again"
-     ],
-     "answer": [
-      0,
-      1,
-      2
-     ],
-     "why": "Columns known only after the event leak. IDs aren't features."
+     "why": "Sync merges progress from both devices."
     }
    ],
    "flashcards": [
     [
-     "loc vs iloc end",
-     "loc includes the end (labels). iloc excludes it (positions)."
+     "Where are courses?",
+     "Me → Library: add a pack or import a file."
     ],
     [
-     "axis=0",
-     "Down the rows → one result per column."
+     "Revenge deck",
+     "Questions you got wrong, until you answer them right twice."
     ],
     [
-     "Fit the scaler, imputer and SMOTE on…",
-     "Train only, after the split."
+     "Exam mode",
+     "Timed, flag and review, answers only after submit."
     ],
     [
-     "Do trees need scaling?",
-     "No. KNN, SVM and linear/logistic models do."
+     "Spaced repetition",
+     "Again / Hard / Good / Easy decides when a card comes back."
     ],
     [
-     "Big C or big gamma",
-     "Overfitting."
-    ],
-    [
-     "Bagging vs boosting",
-     "Bagging lowers variance. Boosting lowers bias."
-    ],
-    [
-     "a.sort() returns",
-     "None. sorted(a) returns a new list."
-    ],
-    [
-     "b = a for a list",
-     "An alias, not a copy."
-    ],
-    [
-     "Metric for imbalanced data",
-     "Recall, precision, F1. Not accuracy."
-    ],
-    [
-     "Right skew with zeros",
-     "np.log1p"
-    ],
-    [
-     "Soft voting with SVC",
-     "SVC(probability=True)"
-    ],
-    [
-     "classification_report order",
-     "(y_true, y_pred). Swap them and precision and recall swap."
-    ],
-    [
-     "Stacking vs blending",
-     "Stacking = K-fold out-of-fold. Blending = one 80/20 holdout."
-    ],
-    [
-     "MoE and cascading",
-     "Run only some models. Voting and stacking run all of them."
-    ],
-    [
-     "Gini of a 50/50 node",
-     "0.5 (entropy = 1)"
-    ],
-    [
-     "Precision",
-     "TP / (TP + FP)"
-    ],
-    [
-     "Recall",
-     "TP / (TP + FN)"
-    ],
-    [
-     "F1 shortcut",
-     "2TP / (2TP + FP + FN)"
-    ],
-    [
-     "dL/dz for log loss",
-     "p − y"
-    ],
-    [
-     "R² range",
-     "At most 1, can be negative."
-    ],
-    [
-     "RMSE vs MAE",
-     "RMSE ≥ MAE. RMSE punishes big errors."
-    ],
-    [
-     "NumPy slice vs fancy index",
-     "Slice = view. a[[1, 2]] = copy."
-    ],
-    [
-     "-7 // 2",
-     "-4 (floors toward minus infinity)"
-    ],
-    [
-     "round(2.5)",
-     "2 (banker's rounding)"
-    ],
-    [
-     "Falsy values",
-     "0, 0.0, \"\", [], {}, None"
-    ],
-    [
-     "subplots(1, 3)",
-     "A 1-D array of axes: axes[1]"
-    ],
-    [
-     "Last histogram bin",
-     "Includes its right edge."
-    ],
-    [
-     "IQR outlier rule",
-     "Below Q1 − 1.5·IQR or above Q3 + 1.5·IQR"
-    ],
-    [
-     "StandardScaler",
-     "Mean 0, std 1"
-    ],
-    [
-     "RobustScaler",
-     "Median and IQR, good with outliers"
-    ],
-    [
-     "One-hot output",
-     "One column per unique value"
-    ],
-    [
-     "SettingWithCopyWarning fix",
-     "df.loc[mask, \"col\"] = value"
-    ],
-    [
-     "Overfit model → ?",
-     "Bagging / Random Forest"
-    ],
-    [
-     "Underfit model → ?",
-     "Boosting"
-    ],
-    [
-     "MDI importance bias",
-     "Favors columns with many unique values"
-    ],
-    [
-     "coef_ shape, 3 classes, 4 features",
-     "(3, 4)"
-    ],
-    [
-     "SVR ε tube",
-     "Points inside it have zero error."
-    ],
-    [
-     "stratify=y",
-     "Same class ratio in train and test"
-    ],
-    [
-     "Voting weights come from…",
-     "CV scores, never training accuracy"
-    ],
-    [
-     "Support vectors",
-     "The points closest to the margin"
+     "Import formats",
+     "Anki .apkg/.colpkg, Excel .xlsx, CSV/TSV/TXT, Darsi .json."
     ]
    ],
    "tracker": {
-    "name": "Sessions watched",
+    "name": "Guide steps",
     "items": [
      [
-      "orient",
-      "S0 Orientation"
+      "g-start",
+      "Start here"
      ],
      [
-      "py",
-      "S1–S4 Python basics"
+      "g-focus",
+      "Focus"
      ],
      [
-      "np",
-      "S5 NumPy"
+      "g-map",
+      "Map + lessons"
      ],
      [
-      "pd",
-      "S6–S8 Pandas"
+      "g-quiz",
+      "Quiz + exam"
      ],
      [
-      "viz",
-      "S9 Plots"
+      "g-cards",
+      "Flashcards"
      ],
      [
-      "prep",
-      "S10–S12 Preprocessing"
+      "g-import",
+      "Your courses"
      ],
      [
-      "lin",
-      "S13 Linear reg."
-     ],
-     [
-      "log",
-      "S14 Logistic"
-     ],
-     [
-      "svm",
-      "S15 SVM"
-     ],
-     [
-      "tree",
-      "S16 Trees & RF"
-     ],
-     [
-      "ens",
-      "S17 Ensembles"
-     ],
-     [
-      "beyond",
-      "S18 Beyond"
+      "g-sync",
+      "Sync"
      ]
     ]
    }

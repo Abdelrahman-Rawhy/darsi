@@ -44,15 +44,17 @@ Android 7.0 or newer.
 
 The app uses sound effects only, with no music, and you can turn them off.
 
-## The starter course
+## The built-in guide
 
-Darsi ships with **AI & Machine Learning**: Python basics, NumPy, Pandas, plotting, preprocessing, linear and logistic regression, SVM, decision trees, random forests and ensembles. That's 74 questions and 40 flashcards. Every question was written for this app.
+Darsi ships with a short **Darsi guide** course that shows how everything works (Focus, the map, quizzes and exam mode, flashcards, imports and sync). Your real courses come from your own files: import a course pack or an Anki deck from the Library.
+
+Lessons can be rich: several parts, code examples with their output, key points and exam traps. Quizzes support single answers, **Select ALL** and **typed answers** (the app ignores spaces and quotes when it checks them).
 
 ## Course packs and Anki import
 
 Open **Me → Courses** in the app:
 
-- **Get more courses** lists the packs in [`packs/`](packs/). Tap **Add**, and the course appears with its own map, quiz, flashcards and tracker.
+- **Get more courses** lists any shared packs in [`packs/`](packs/) (empty for now). Tap **Add**, and the course appears with its own map, quiz, flashcards and tracker.
 - **Import** opens the popular flashcard formats right on the phone, even offline:
 
   | Format | From |
@@ -60,7 +62,7 @@ Open **Me → Courses** in the app:
   | `.apkg`, `.colpkg` | Anki decks, old and new formats. Cloze cards become one card per gap. |
   | `.xlsx` | Excel or Google Sheets: front in column A, back in column B |
   | `.csv`, `.tsv`, `.txt` | Quizlet, Anki "Notes in Plain Text", Brainscape: one card per line, split by a Tab, semicolon or comma |
-  | `.json` | Darsi course files |
+  | `.json` | Darsi course packs (map, lessons, questions, flashcards). The format is shown in the guide's "Your courses" lesson. Imported packs stay private on your device and in your account if you sync. |
 
   Images and sounds inside Anki decks aren't shown yet (they appear as `[image]`).
 - **Copy** on any course gives you its file, so you can share it with a friend.
@@ -88,13 +90,16 @@ A question looks like this:
 - `level`: 1 = Easy, 2 = Medium, 3 = Hard, 4 = Extreme.
 - `answer`: the option numbers that are right, starting at 0. Put more than one number for a "select all" question.
 - `code` is optional. Use `\n` for new lines.
+- For a **typed answer**, leave `options` and `answer` empty and add `"accept": ["right answer", "another accepted form"]`.
 
-A course also has `topics` (short id → name), a `map` (the stops in order), `lessons` (`points` and a `trap` for each stop), `flashcards` (`[front, back]` pairs) and a `tracker`. Add a second object to `courses` and the app shows a course picker on the home screen.
+A course also has `topics` (short id → name), a `map` (the stops in order), `lessons` (for each stop: an optional `intro`, `sections` with `h`, `p`, `list`, `code`, `out` and `note`, plus `points` and `traps`), `flashcards` (`[front, back]` pairs) and a `tracker`. Add a second object to `courses` and the app shows a course picker on the home screen.
 
 Before you push, run the checker. It catches broken answers and missing topics:
 
 ```bash
 python3 tools/check_content.py
+# a private pack file can be checked too:
+python3 tools/check_content.py my-pack.json
 ```
 
 ## How updates work
