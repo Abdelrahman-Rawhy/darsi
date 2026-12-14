@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LevelUp</title>
+<meta name="claude:search" content="LevelUp is a gamified study app for an AI and machine learning course. Learners walk a world map of sessions, read short lessons, answer exam-style multiple-choice quizzes, fight a timed boss exam, flip flashcards and tick off daily quests to earn XP, coins, levels and badges. It looks like a warm adventure game board in sand, teal and coral, like Duolingo or a coding bootcamp quest map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0f2224);--panel:light-dark(#fffaf0,#16302f);--ink:light-dark(#1b2a2a,#eef3ee);--mute:light-dark(#5b6b66,#9fb5ae);--teal:light-dark(#1f8f84,#38b3a5);--coral:#ff5a3c;--gold:#f2b632;--line:light-dark(#e1d6bd,#24413f);--deep:light-dark(#1b2a2a,#0a1817)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:22px}
+button,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:800;background:var(--teal);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button.hot{background:var(--coral)}button.gold{background:var(--gold);color:#1b2a2a}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+pre{overflow-x:auto;background:var(--deep);color:#e8f1ec;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+code{overflow-wrap:anywhere}
+.px{font-family:Silkscreen,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#eef3ee;position:sticky;top:0;z-index:5}
+.hud{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 16px;max-width:1240px;margin:0 auto}
+.logo{font-family:"Lilita One";font-size:24px;color:var(--gold);text-decoration:none}
+.stat{display:flex;gap:6px;align-items:center;font-size:14px}
+.xpbar{flex:1 1 160px;height:14px;background:#24413f;border-radius:8px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:1240px;margin:0 auto}
+nav a{flex:none;color:#cfe2dc;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px}
+nav a.on{background:var(--coral);color:#fff}
+</style>
+<header>
+  <div class="hud">
+    <a class="logo" href="#map">LevelUp</a>
+    <span class="stat px" id="hLevel">LV 1</span>
+    <div class="xpbar" title="XP to next level"><i id="hBar"></i></div>
+    <span class="stat px" id="hXp">0 XP</span>
+    <span class="stat px" id="hCoins" style="color:var(--gold)">0 coins</span>
+    <span class="stat px" id="hStreak">0 day streak</span>
+  </div>
+  <nav id="nav">
+    <a href="#map">Map</a><a href="#quiz">Quiz</a><a href="#boss">Boss exam</a><a href="#revenge">Revenge</a><a href="#cards">Flashcards</a><a href="#quests">Quests</a><a href="#badges">Badges</a>
+  </nav>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:28px 0}
+.hero p{color:var(--mute);max-width:60ch}
+#mapSvg{width:100%;display:block}
+.today{margin-top:16px;display:grid;gap:10px}
+.today div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel);border:2px solid var(--line)}
+.today b{color:var(--coral)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section id="v-map" class="view">
+  <div class="hero">
+    <div>
+      <p class="px" id="courseName" style="color:var(--coral);margin:0 0 6px"></p><h1 id="title">Rookie, the map is open</h1>
+      <p>Walk the course one stop at a time. Read the lesson, beat its quiz, then take on the boss exam. Every right answer gives XP. Every mistake goes to your Revenge deck so you can beat it later.</p>
+      <div class="today" id="today"></div>
+      <p style="font-size:13px;margin-top:14px">New lessons download by themselves when you open the app. Progress stays on this device; use Backup in Badges to move it.</p>
+    </div>
+    <div class="card" style="padding:10px"><svg id="mapSvg" role="img" aria-label="World map of course sessions"></svg></div>
+  </div>
+</section>
+
+<style>
+.lesson ul{padding-left:20px}.lesson li{margin:.3em 0}
+.trap{background:color-mix(in srgb,var(--coral) 14%,transparent);border-left:4px solid var(--coral);padding:10px 12px;border-radius:8px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
+<section id="v-lesson" class="view hide" style="padding:24px 0">
+  <div class="card lesson" id="lessonBox"></div>
+</section>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pill{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--line)}
+.lv1{background:#cfe9d9;color:#17402b}.lv2{background:#fde7a6;color:#4a3800}.lv3{background:#ffc9b8;color:#5a1a08}.lv4{background:#1b2a2a;color:#f2b632}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;text-align:left;align-items:center;gap:10px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding:10px 14px;font-weight:600;min-height:52px}
+.opt.sel{box-shadow:inset 0 0 0 3px var(--teal)}
+.opt.ok{background:color-mix(in srgb,var(--teal) 25%,var(--panel))}
+.opt.bad{background:color-mix(in srgb,var(--coral) 25%,var(--panel))}
+.why{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg)}
+.pickers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.pickers button{min-height:40px;font-size:14px}
+.pickers button.off{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.hp{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.hp i{display:block;height:100%;background:var(--coral);transition:width .4s}
+.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bars span.b{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bars span.b i{display:block;height:100%;background:var(--teal)}
+</style>
+<section id="v-quiz" class="view hide" style="padding:24px 0">
+  <h2 id="quizTitle">Quiz arena</h2>
+  <p id="quizSub" style="color:var(--mute)">Pick a topic and level, or play everything.</p>
+  <div class="pickers" id="topicPick"></div>
+  <div class="pickers" id="lvlPick"></div>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<section id="v-boss" class="view hide" style="padding:24px 0">
+  <h2>Boss exam</h2>
+  <p style="color:var(--mute)">20 questions, 4 levels worth 1 / 2 / 3 / 5 points, a 30-minute timer, and a score for each topic at the end.</p>
+  <div class="card" id="bossBox"></div>
+</section>
+
+<section id="v-revenge" class="view hide" style="padding:24px 0">
+  <h2>Revenge deck</h2>
+  <p style="color:var(--mute)">Every question you got wrong lives here. Get it right twice in a row and it leaves for good (+15 bonus XP).</p>
+  <div class="card" id="revBox"></div>
+</section>
+
+<style>
+.flip{perspective:900px;height:260px;margin:10px 0}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800}
+.front{background:var(--teal);color:#fff}.back{background:var(--panel);border:2px solid var(--line);transform:rotateY(180deg);font-weight:600;font-size:18px}
+</style>
+<section id="v-cards" class="view hide" style="padding:24px 0">
+  <h2>Flashcards</h2>
+  <p style="color:var(--mute)">Tap the card to flip it. "Got it" moves it up a box and it shows up less. "Again" keeps it close.</p>
+  <div class="card" id="cardBox"></div>
+</section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.due{font-size:13px;font-weight:800;color:var(--coral)}
+.grid30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:8px}
+.grid30 button{min-height:34px;padding:0;font-size:12px;background:var(--line);color:var(--ink);box-shadow:none}
+.grid30 button.on{background:var(--gold);color:#1b2a2a}
+.addrow{display:flex;gap:8px;margin-top:10px}.addrow input{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+</style>
+<section id="v-quests" class="view hide" style="padding:24px 0">
+  <h2>Quests</h2>
+  <p style="color:var(--mute)">Daily quests reset every morning. Trackers stay. Ticking a box gives XP and coins; unticking takes them back.</p>
+  <div class="qgrid" id="questGrid"></div>
+</section>
+
+<style>
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{text-align:center;padding:14px;border-radius:16px;background:var(--panel);border:2px solid var(--line);opacity:.45}
+.badge.got{opacity:1;border-color:var(--gold)}
+.badge svg{width:56px;height:56px}
+textarea{width:100%;min-height:90px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+</style>
+<section id="v-badges" class="view hide" style="padding:24px 0">
+  <h2>Badges and stats</h2>
+  <div class="badges" id="badgeGrid"></div>
+  <div class="card" style="margin-top:18px">
+    <h3>Topic strength</h3>
+    <div class="bars" id="strength"></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Backup</h3>
+    <p style="color:var(--mute)">Progress lives in this browser. Copy the code to move it to your phone or laptop, then paste it there and press Load.</p>
+    <textarea id="bk" aria-label="Backup code"></textarea>
+    <div class="row"><button id="bkCopy">Copy my progress</button><button class="ghost" id="bkLoad">Load pasted code</button><button class="ghost" id="bkReset">Reset everything</button></div>
+    <p id="bkMsg" style="color:var(--teal);font-weight:800"></p>
+  </div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;transition:transform .3s;z-index:9;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
+</style>
+<div id="toast" role="status"></div>
+<footer><a href="https://github.com/Abdelrahman-Rawhy/levelup" style="color:inherit">LevelUp on GitHub</a> · open source (MIT) · sound effects only, no music · <button class="ghost" id="sfxBtn" style="min-height:36px;font-size:13px">Sound: on</button></footer>
+
+<script>
+{
+/* ---------- content (lessons, questions, flashcards live in content/content.json) ---------- */
+const BUNDLED=/*CONTENT*/null/*END*/;
+const REMOTE='https://raw.githubusercontent.com/Abdelrahman-Rawhy/levelup/main/content/content.json';
+const CKEY='levelUp.content';
+let DATA=BUNDLED;
+try{const c=JSON.parse(localStorage.getItem(CKEY)||'null');if(c&&(!DATA||c.updated>=DATA.updated))DATA=c}catch(e){}
+let COURSE,T,NODES,LESSONS,Q,QID,IDX,CARDS,DAILY;
+const hash=s=>{let x=5381;for(const ch of s)x=((x<<5)+x+ch.charCodeAt(0))|0;return 'q'+(x>>>0).toString(36)};
+function useContent(){if(!DATA||!DATA.courses||!DATA.courses.length){DATA={version:1,updated:'',daily:[],courses:[{id:'none',name:'No content yet',topics:{},map:[],lessons:{},questions:[],flashcards:[],tracker:{name:'',items:[]}}]}}
+COURSE=DATA.courses.find(c=>c.id===(S&&S.course))||DATA.courses[0];
+T=COURSE.topics;NODES=COURSE.map;LESSONS={};for(const k in COURSE.lessons)LESSONS[k]={pts:COURSE.lessons[k].points,trap:COURSE.lessons[k].trap};
+Q=COURSE.questions.map(o=>[o.topic,o.level,o.q,o.code||'',o.options,o.answer,o.why||'']);
+QID=Q.map(q=>hash(q[2]+'|'+q[3]));IDX={};QID.forEach((id,i)=>IDX[id]=i);
+CARDS=COURSE.flashcards;DAILY=DATA.daily||[]}
+function refreshContent(){if(!/^https?:|^file:/.test(location.protocol))return;
+fetch(REMOTE+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.courses)return;if(DATA&&j.updated===DATA.updated&&j.version===DATA.version)return;
+DATA=j;try{localStorage.setItem(CKEY,JSON.stringify(j))}catch(e){}useContent();route();toast('New lessons loaded ('+j.updated+')')}).catch(()=>{})}
+const PTS=[0,1,2,3,5],LVN=['','Easy','Medium','Hard','Extreme'];
+const BADGES=[['first','First blood','Answer your first question right',s=>s.right>=1],['ten','On a roll','10 right answers',s=>s.right>=10],['fifty','Half century','50 right answers',s=>s.right>=50],['boss','Boss slayer','Score 60% or more on a boss exam',s=>s.bossBest>=60],['boss80','Exam ready','Score 80% or more on a boss exam',s=>s.bossBest>=80],['map','Explorer','Read 6 lessons',s=>Object.keys(s.learned).length>=6],['allmap','Cartographer','Read 12 lessons',s=>Object.keys(s.learned).length>=12],['rev','Revenge served','Clear 5 questions from the Revenge deck',s=>s.cleared>=5],['streak3','Warming up','3-day streak',s=>s.streak.n>=3],['streak7','Unstoppable','7-day streak',s=>s.streak.n>=7],['cards','Card shark','Move 15 flashcards to box 3',s=>Object.values(s.boxes).filter(b=>b>=3).length>=15],['caught','Caught up','Check off every session in the tracker',s=>COURSE&&COURSE.tracker.items.length>0&&COURSE.tracker.items.every(x=>s.track[COURSE.id+':'+x[0]])]];
+
+/* ---------- state ---------- */
+const KEY='levelUp.v1';
+const fresh=()=>({xp:0,coins:0,right:0,wrong:0,learned:{},topic:{},rev:{},cleared:0,boxes:{},daily:{},track:{},eng:{},custom:[],bossBest:0,streak:{n:0,last:''},sfx:true,course:''});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+useContent();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const lvlOf=xp=>Math.floor(Math.sqrt(xp/60))+1;
+const xpFor=l=>60*(l-1)*(l-1);
+const RANKS=['Rookie','Data apprentice','Array wrangler','Pandas tamer','Feature smith','Model builder','Tree whisperer','Ensemble knight','ML champion','AI legend'];
+
+/* ---------- sound effects (no music) ---------- */
+let ac=null;
+function sfx(kind){if(!S.sfx)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.08],[990,.12]],bad:[[220,.18]],lvl:[[523,.1],[659,.1],[784,.1],[1047,.2]],tick:[[880,.04]],coin:[[1200,.05],[1600,.08]]}[kind]||[];let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=kind==='bad'?'sawtooth':'square';o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+
+function bumpStreak(){const d=today();if(S.streak.last===d)return;const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak.n=S.streak.last===yd?S.streak.n+1:1;S.streak.last=d}
+function gain(xp,coins,msg){const before=lvlOf(S.xp);S.xp=Math.max(0,S.xp+xp);S.coins=Math.max(0,S.coins+(coins||0));if(xp>0)bumpStreak();const after=lvlOf(S.xp);if(after>before){sfx('lvl');toast('Level up! LV '+after+' · '+RANKS[Math.min(after-1,RANKS.length-1)])}else if(msg)toast(msg);checkBadges();save();hud()}
+function hud(){const l=lvlOf(S.xp),a=xpFor(l),b=xpFor(l+1);$('hLevel').textContent='LV '+l;$('hBar').style.width=((S.xp-a)/(b-a)*100)+'%';$('hXp').textContent=S.xp+' XP';$('hCoins').textContent=S.coins+' coins';$('hStreak').textContent=S.streak.n+' day streak'}
+function checkBadges(){S.badges=S.badges||{};BADGES.forEach(b=>{if(!S.badges[b[0]]&&b[3](S)){S.badges[b[0]]=today();setTimeout(()=>{sfx('coin');toast('Badge unlocked: '+b[1])},900)}})}
+
+/* ---------- map ---------- */
+function drawMap(){const svg=$('mapSvg'),W=svg.clientWidth||600,n=NODES.length,step=74,H=step*n/2+80;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+const pts=NODES.map((d,i)=>[i%2?W*(W<500?.6:.64):W*(W<500?.4:.36),50+i*step/2+(i%2?18:0)]);
+let path='M'+pts.map(p=>p.join(',')).join(' L');
+const firstOpen=NODES.findIndex(d=>!S.learned[d[0]]);
+let h='<path d="'+path+'" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>';
+NODES.forEach((d,i)=>{const [x,y]=pts[i],done=S.learned[d[0]],cur=i===firstOpen,sc=S.topic[d[0]],pct=sc&&sc.t?Math.round(sc.c/sc.t*100):null;
+const fill=done?'var(--gold)':cur?'var(--coral)':'var(--teal)';
+h+='<g class="node" data-t="'+d[0]+'" tabindex="0" role="button" aria-label="'+esc(d[1]+' '+d[2])+'" style="cursor:pointer">'+(cur?'<circle cx="'+x+'" cy="'+y+'" r="30" fill="var(--coral)" opacity=".25"><animate attributeName="r" values="24;34;24" dur="1.6s" repeatCount="indefinite"/></circle>':'')+'<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+fill+'" stroke="var(--deep)" stroke-width="3"/>'+(done?'<path d="M'+(x-8)+' '+y+' l6 6 l11 -12" stroke="#1b2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>':'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#fff">'+(i)+'</text>');
+const lx=i%2?x+32:x-32,anc=i%2?'start':'end';
+h+='<text x="'+lx+'" y="'+(y-2)+'" text-anchor="'+anc+'" font-family="Lilita One" font-size="'+(W<500?14:17)+'" fill="var(--ink)">'+esc(d[2])+'</text><text x="'+lx+'" y="'+(y+15)+'" text-anchor="'+anc+'" font-size="12" fill="var(--mute)">'+esc(d[1])+(pct!==null?' · '+pct+'% right':'')+'</text></g>'});
+svg.innerHTML=h;
+svg.querySelectorAll('.node').forEach(g=>{const go=()=>{location.hash='lesson-'+g.dataset.t};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go()})})}
+const mapRO=new ResizeObserver(()=>drawMap());mapRO.observe($('mapSvg'));
+
+function renderHome(){const l=lvlOf(S.xp);$('title').textContent=RANKS[Math.min(l-1,RANKS.length-1)]+', the map is open';$('courseName').textContent=COURSE.name;
+const d=today(),rev=Object.keys(S.rev).filter(k=>k in IDX).length,dq=DAILY.filter(q=>(S.daily[d]||{})[q[0]]).length,nx=NODES.find(n=>!S.learned[n[0]]&&LESSONS[n[0]]);
+const rows=[];
+if(DATA.courses.length>1)rows.push('<div><b>Course</b> <select id="courseSel" style="font:inherit;min-height:40px;border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink);border:2px solid var(--line)">'+DATA.courses.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===COURSE.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></div>');
+if(nx)rows.push('<div><b>Next stop</b> <a href="#lesson-'+esc(nx[0])+'">'+esc(nx[1]+' · '+nx[2])+'</a></div>');
+rows.push('<div><b>Daily quests</b> '+dq+' of '+DAILY.length+' done · <a href="#quests">open</a></div>');
+if(rev)rows.push('<div><b>Revenge deck</b> '+rev+' questions waiting · <a href="#revenge">fight</a></div>');
+rows.push('<div><b>Content</b> '+Q.length+' questions · '+CARDS.length+' cards'+(DATA.updated?' · updated '+esc(DATA.updated):'')+'</div>');
+$('today').innerHTML=rows.join('');const cs=$('courseSel');if(cs)cs.onchange=()=>{S.course=cs.value;save();useContent();renderHome()};drawMap()}
+
+/* ---------- lesson ---------- */
+function renderLesson(t){const L=LESSONS[t],n=NODES.find(x=>x[0]===t);if(!L)return;const qs=Q.filter(q=>q[0]===t).length;
+$('lessonBox').innerHTML='<p class="px" style="color:var(--coral)">'+esc(n[1])+'</p><h2>'+esc(n[2])+'</h2><ul>'+L.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><div class="trap"><b>Exam trap:</b> '+esc(L.trap)+'</div><div class="row">'+(S.learned[t]?'<button class="ghost" disabled>Lesson read ✓</button>':'<button class="gold" id="learnBtn">I read it (+20 XP)</button>')+(qs?'<button id="qBtn">Quiz this topic ('+qs+')</button>':'')+'<button class="ghost" id="backBtn">Back to map</button></div>';
+const lb=$('learnBtn');if(lb)lb.onclick=()=>{S.learned[t]=today();sfx('coin');gain(20,5,'+20 XP · lesson read');renderLesson(t)};
+const qb=$('qBtn');if(qb)qb.onclick=()=>{qf.t=t;qf.l=0;location.hash='quiz'};$('backBtn').onclick=()=>{location.hash='map'}}
+
+/* ---------- quiz engine ---------- */
+const qf={t:'',l:0};
+function pool(){return Q.map((q,i)=>i).filter(i=>(!qf.t||Q[i][0]===qf.t)&&(!qf.l||Q[i][1]===qf.l))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qCard(box,i,opts){/* opts: {onDone(correct), label} */
+const q=Q[i],multi=q[5].length>1||/select all/i.test(q[2]);let sel=new Set(),locked=false;
+box.innerHTML='<div class="qhead"><span class="pill lv'+q[1]+'">'+LVN[q[1]]+' · '+PTS[q[1]]+' pt'+(PTS[q[1]]>1?'s':'')+'</span><span class="pill">'+esc(T[q[0]])+'</span>'+(opts.label?'<span class="pill">'+esc(opts.label)+'</span>':'')+(multi?'<span class="pill" style="background:var(--coral);color:#fff">Select ALL</span>':'')+'</div><h3>'+esc(q[2])+'</h3>'+(q[3]?'<pre><code>'+esc(q[3])+'</code></pre>':'')+'<div class="opts">'+q[4].map((o,k)=>'<button class="opt" data-k="'+k+'"><span class="px">'+'ABCDEF'[k]+'</span><span>'+esc(o)+'</span></button>').join('')+'</div><div class="row"><button class="hot" id="chk">Check</button></div><div id="whyBox"></div>';
+const bs=[...box.querySelectorAll('.opt')];
+bs.forEach(b=>b.onclick=()=>{if(locked)return;const k=+b.dataset.k;if(multi){sel.has(k)?sel.delete(k):sel.add(k)}else{sel=new Set([k])}bs.forEach(x=>x.classList.toggle('sel',sel.has(+x.dataset.k)));sfx('tick')});
+box.querySelector('#chk').onclick=function(){if(locked){opts.onNext();return}if(!sel.size){toast('Pick an answer first');return}locked=true;
+const ok=q[5].length===sel.size&&q[5].every(k=>sel.has(k));
+bs.forEach(x=>{const k=+x.dataset.k;if(q[5].includes(k))x.classList.add('ok');else if(sel.has(k))x.classList.add('bad')});
+box.querySelector('#whyBox').innerHTML='<div class="why"><b style="color:'+(ok?'var(--teal)':'var(--coral)')+'">'+(ok?'Correct!':'Not this time.')+'</b> '+esc(q[6])+'</div>';
+this.textContent='Next';sfx(ok?'ok':'bad');opts.onDone(ok)}}
+function record(i,ok,xpMult){const q=Q[i],t=q[0];S.topic[t]=S.topic[t]||{c:0,t:0};S.topic[t].t++;if(ok){S.topic[t].c++;S.right++}else{S.wrong++}
+const id=QID[i];if(!ok){S.rev[id]=0}else if(S.rev[id]!==undefined){S.rev[id]++;if(S.rev[id]>=2){delete S.rev[id];S.cleared++;gain(15,5,'Revenge cleared! +15 XP')}}
+if(ok)gain(PTS[q[1]]*10*(xpMult||1),PTS[q[1]],'+'+PTS[q[1]]*10*(xpMult||1)+' XP');else save()}
+function pickers(){$('topicPick').innerHTML='<button data-t="" class="'+(qf.t?'off':'')+'">All topics</button>'+Object.keys(T).map(k=>'<button data-t="'+k+'" class="'+(qf.t===k?'':'off')+'">'+esc(T[k])+'</button>').join('');
+$('lvlPick').innerHTML=[0,1,2,3,4].map(l=>'<button data-l="'+l+'" class="'+(qf.l===l?'':'off')+'">'+(l?LVN[l]:'All levels')+'</button>').join('');
+$('topicPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{qf.t=b.dataset.t;startQuiz()});$('lvlPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{qf.l=+b.dataset.l;startQuiz()})}
+let qq=[],qi=0,qok=0;
+function startQuiz(){pickers();qq=shuffle(pool()).slice(0,10);qi=0;qok=0;$('quizTitle').textContent=qf.t?T[qf.t]+' quiz':'Quiz arena';nextQ()}
+function nextQ(){const box=$('quizBox');if(!qq.length){box.innerHTML='<p>No questions match. Try another level.</p>';return}
+if(qi>=qq.length){box.innerHTML='<h3>Round done: '+qok+' / '+qq.length+'</h3><p style="color:var(--mute)">'+(qok/qq.length>=.8?'Strong round. Try a harder level.':qok/qq.length>=.5?'Good progress. Your misses are in the Revenge deck.':'Tough one. Read the lesson again, then come back.')+'</p><div class="row"><button id="again">Play again</button><a href="#revenge"><button class="ghost">Revenge deck</button></a></div>';$('again').onclick=startQuiz;return}
+qCard(box,qq[qi],{label:(qi+1)+' / '+qq.length,onDone:ok=>{if(ok)qok++;record(qq[qi],ok)},onNext:()=>{qi++;nextQ()}})}
+
+/* ---------- boss ---------- */
+let boss=null;
+function bossIntro(){const box=$('bossBox');box.innerHTML='<h3>Ready, challenger?</h3><p>5 Easy, 5 Medium, 5 Hard, 5 Extreme. 55 points total. 30 minutes. Best so far: <b>'+S.bossBest+'%</b>.</p><div class="row"><button class="hot" id="bossGo">Start the boss fight</button></div>';$('bossGo').onclick=bossStart}
+function bossStart(){const pick=l=>shuffle(Q.map((q,i)=>i).filter(i=>Q[i][1]===l)).slice(0,5);if(!Q.length){$('bossBox').innerHTML='<p>No questions yet.</p>';return}boss={qs:[...pick(1),...pick(2),...pick(3),...pick(4)],i:0,pts:0,max:0,by:{},end:Date.now()+30*60e3};boss.qs.forEach(i=>boss.max+=PTS[Q[i][1]]);clearInterval(boss.tm);boss.tm=setInterval(bossTick,1000);bossQ()}
+function bossTick(){const el=$('bossTime');if(!boss)return;const s=Math.max(0,Math.round((boss.end-Date.now())/1000));if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)bossEnd()}
+function bossQ(){const box=$('bossBox');if(boss.i>=boss.qs.length)return bossEnd();
+box.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>Boss HP</b><span class="px" id="bossTime">30:00</span></div><div class="hp"><i style="width:'+(100-boss.pts/boss.max*100)+'%"></i></div><div id="bq"></div>';bossTick();
+qCard($('bq'),boss.qs[boss.i],{label:'Q '+(boss.i+1)+' / 20',onDone:ok=>{const i=boss.qs[boss.i],t=Q[i][0];boss.by[t]=boss.by[t]||{c:0,t:0};boss.by[t].t++;if(ok){boss.pts+=PTS[Q[i][1]];boss.by[t].c++}record(i,ok);box.querySelector('.hp i').style.width=(100-boss.pts/boss.max*100)+'%'},onNext:()=>{boss.i++;bossQ()}})}
+function bossEnd(){if(!boss)return;clearInterval(boss.tm);const pct=Math.round(boss.pts/boss.max*100);if(pct>S.bossBest)S.bossBest=pct;gain(pct>=60?100:40,pct>=60?30:10);
+$('bossBox').innerHTML='<h3>'+(pct>=60?'Boss defeated!':'The boss survived… this time.')+'</h3><p style="font-size:22px"><b>'+boss.pts+' / '+boss.max+' points ('+pct+'%)</b></p><div class="bars">'+Object.keys(boss.by).map(t=>{const b=boss.by[t],p=Math.round(b.c/b.t*100);return '<div><span>'+esc(T[t])+'</span><span class="b"><i style="width:'+p+'%"></i></span><span>'+b.c+'/'+b.t+'</span></div>'}).join('')+'</div><div class="row"><button class="hot" id="bossGo">Fight again</button><a href="#revenge"><button class="ghost">Revenge deck</button></a></div>';$('bossGo').onclick=bossStart;boss=null;sfx(pct>=60?'lvl':'bad')}
+
+/* ---------- revenge ---------- */
+function renderRev(){const ids=Object.keys(S.rev).filter(k=>k in IDX),box=$('revBox');if(!ids.length){box.innerHTML='<h3>Deck empty</h3><p>No open mistakes. Go take a quiz or the boss exam.</p>';return}
+const id=ids[Math.floor(Math.random()*ids.length)],i=IDX[id];qCard(box,i,{label:ids.length+' left · streak '+S.rev[id]+'/2',onDone:ok=>record(i,ok),onNext:renderRev})}
+
+/* ---------- flashcards ---------- */
+function nextCard(){const box=$('cardBox');if(!CARDS.length){box.innerHTML='<p>No flashcards yet.</p>';return}const w=CARDS.map((c,i)=>[i,S.boxes[c[0]]||0]);const minB=Math.min(...w.map(x=>x[1]));const cand=w.filter(x=>x[1]<=minB+1);const [i]=cand[Math.floor(Math.random()*cand.length)];const ck=CARDS[i][0],b=S.boxes[ck]||0;
+box.innerHTML='<div class="qhead"><span class="pill">Box '+b+' of 3</span><span class="pill">'+Object.values(S.boxes).filter(x=>x>=3).length+' / '+CARDS.length+' mastered</span></div><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card"><div><div class="face front">'+esc(CARDS[i][0])+'</div><div class="face back">'+esc(CARDS[i][1])+'</div></div></div><div class="row"><button class="ghost" id="cAgain">Again</button><button id="cGot">Got it (+5 XP)</button></div>';
+const f=$('flip');const fl=()=>{f.classList.toggle('on');sfx('tick')};f.onclick=fl;f.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fl()}};
+$('cAgain').onclick=()=>{S.boxes[ck]=0;save();nextCard()};$('cGot').onclick=()=>{S.boxes[ck]=Math.min(3,b+1);gain(5,1);nextCard()}}
+
+/* ---------- quests ---------- */
+function chk(id,label,sub,on,xp){return '<label class="chk'+(on?' done':'')+'"><input type="checkbox" data-id="'+esc(id)+'" data-xp="'+xp+'"'+(on?' checked':'')+'><span>'+esc(label)+(sub?' <span class="due">'+esc(sub)+'</span>':'')+'</span></label>'}
+function renderQuests(){const d=today(),dd=S.daily[d]||{};let h='<div class="card"><h3>Today\'s quests</h3>'+DAILY.map(q=>chk('daily:'+q[0],q[1],'+'+q[2]+' XP',dd[q[0]],q[2])).join('')+'</div>';
+{const tr=COURSE.tracker,done=tr.items.filter(x=>S.track[COURSE.id+':'+x[0]]).length;h+='<div class="card"><h3>'+esc(tr.name||'Tracker')+' <span class="px" style="font-size:13px;color:var(--mute)">'+done+'/'+tr.items.length+'</span></h3><p style="margin:0;color:var(--mute);font-size:14px">'+esc(COURSE.name)+'</p>'+tr.items.map(x=>chk('track:'+COURSE.id+':'+x[0],x[1],'',S.track[COURSE.id+':'+x[0]],40)).join('')+'</div>'}
+h+='<div class="card"><h3>My quests</h3><p style="margin:0;color:var(--mute);font-size:14px">Homework, deadlines, anything. They stay on this device.</p>'+customList('me')+'</div>';
+h+='<div class="card"><h3>30-day challenge</h3><p style="margin:0;color:var(--mute)">Pick one daily habit (like 10 minutes of speaking practice) and tap each day you do it (+20 XP).</p><div class="grid30">'+Array.from({length:30},(_,i)=>'<button data-e="'+(i+1)+'" class="'+(S.eng[i+1]?'on':'')+'">'+(i+1)+'</button>').join('')+'</div></div>';
+$('questGrid').innerHTML=h;
+$('questGrid').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const m=c.dataset.id.match(/^([^:]+):(.*)$/),kind=m[1],id=m[2],xp=+c.dataset.xp,on=c.checked;
+if(kind==='daily'){S.daily[d]=S.daily[d]||{};S.daily[d][id]=on}else if(kind==='track'){S.track[id]=on}else if(kind==='cust'){S.custom[+id].done=on}
+sfx(on?'coin':'tick');gain(on?xp:-xp,on?Math.round(xp/5):-Math.round(xp/5),on?'+'+xp+' XP':'');renderQuests()});
+$('questGrid').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const k=b.dataset.e,on=!S.eng[k];S.eng[k]=on;sfx(on?'coin':'tick');gain(on?20:-20,on?4:-4,on?'+20 XP · keep talking':'');renderQuests()});
+$('questGrid').querySelectorAll('.addrow').forEach(r=>{const inp=r.querySelector('input');const add=()=>{const v=inp.value.trim();if(!v)return;S.custom.push({w:r.dataset.w,text:v,done:false});save();renderQuests()};r.querySelector('button').onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add()}});
+$('questGrid').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.custom.splice(+b.dataset.del,1);save();renderQuests()});}
+function customList(w){return S.custom.map((c,i)=>c.w===w?'<div style="display:flex;align-items:center;gap:6px">'+chk('cust:'+i,c.text,'',c.done,25)+'<button class="ghost" data-del="'+i+'" aria-label="Delete quest" style="min-height:32px;padding:0 10px">×</button></div>':'').join('')+'<div class="addrow" data-w="'+w+'"><input placeholder="Add your own quest" aria-label="New quest"><button>Add</button></div>'}
+
+/* ---------- badges & backup ---------- */
+function renderBadges(){S.badges=S.badges||{};$('badgeGrid').innerHTML=BADGES.map(b=>{const got=S.badges[b[0]];return '<div class="badge'+(got?' got':'')+'"><svg viewBox="0 0 56 56"><polygon points="28,3 51,16 51,40 28,53 5,40 5,16" fill="'+(got?'var(--gold)':'var(--line)')+'" stroke="var(--deep)" stroke-width="3"/><circle cx="28" cy="28" r="10" fill="'+(got?'var(--coral)':'var(--panel)')+'"/></svg><b style="display:block">'+esc(b[1])+'</b><span style="font-size:13px;color:var(--mute)">'+esc(b[2])+'</span></div>'}).join('');
+$('strength').innerHTML=Object.keys(T).map(t=>{const s=S.topic[t]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return '<div><span>'+esc(T[t])+'</span><span class="b"><i style="width:'+p+'%;background:'+(p>=70?'var(--teal)':p>=40?'var(--gold)':'var(--coral)')+'"></i></span><span>'+(s.t?p+'%':'–')+'</span></div>'}).join('');
+$('bk').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+$('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='Copied. Paste it on your other device.'}catch(e){$('bk').select();$('bkMsg').textContent='Select the code above and copy it.'}};
+$('bkLoad').onclick=()=>{try{S=Object.assign(fresh(),JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim())))));save();hud();$('bkMsg').textContent='Progress loaded.';renderBadges()}catch(e){$('bkMsg').textContent='That code didn\'t work. Copy it again.'}};
+$('bkReset').onclick=function(){if(this.dataset.sure){S=fresh();save();hud();renderBadges();this.textContent='Reset everything';delete this.dataset.sure;$('bkMsg').textContent='All progress cleared.'}else{this.dataset.sure=1;this.textContent='Tap again to confirm'}};
+$('sfxBtn').onclick=()=>{S.sfx=!S.sfx;save();$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off')};$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off');
+
+/* ---------- router ---------- */
+function route(){let h=(location.hash||'#map').slice(1);let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}
+if(!document.getElementById('v-'+view))view='map';
+document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+view));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));
+if(view!=='boss'&&boss){clearInterval(boss.tm);boss=null}
+({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges})[view]();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);hud();route();refreshContent();
+}
+</script>
+</body>
+</html>
