@@ -3,10 +3,12 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'content/**'
-      - 'docs/**'
-      - '**.md'
+    paths:
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -46,4 +48,4 @@ jobs:
           body: |
             Download **Darsi.apk** below and open it on your Android phone.
             Updating? Install it over the old app. Your XP and progress stay.
-            New lessons don't need a new APK: the app downloads them when you open it.
+            Most updates don't need a new APK: the app downloads them by itself.

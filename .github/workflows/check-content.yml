@@ -2,9 +2,9 @@ name: Check content
 
 on:
   push:
-    paths: ['content/**', 'tools/**']
+    paths: ['content/**', 'tools/**', 'web/**', 'update/**']
   pull_request:
-    paths: ['content/**', 'tools/**']
+    paths: ['content/**', 'tools/**', 'web/**', 'update/**']
 
 jobs:
   check:
@@ -12,3 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_content.py
+      - name: update/app.html must match web/ + content/ (run tools/bundle.py before committing)
+        run: |
+          python3 tools/bundle.py
+          git diff --exit-code update/app.html

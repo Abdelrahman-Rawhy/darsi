@@ -1,20 +1,34 @@
 package com.rajol.darsi;
 
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.database.Cursor;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
+import android.os.Environment;
+import android.provider.Settings;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import java.io.File;
+
 public class MainActivity extends Activity {
     private static final int BAR_COLOR = Color.parseColor("#1b2a2a");
     private WebView web;
+    private long downloadId = -1;
+    private boolean waitingForPermission = false;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -52,17 +66,120 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);                 // keeps XP and progress (localStorage)
+        s.setDomStorageEnabled(true);                 // keeps XP, progress and downloaded app updates
         s.setMediaPlaybackRequiresUserGesture(false); // sound effects
         web.setWebViewClient(new WebViewClient());
         web.setBackgroundColor(BAR_COLOR);
+        web.addJavascriptInterface(new Bridge(), "DarsiNative");
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
         root.requestApplyInsets();
 
+        IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(onDownloaded, f, Context.RECEIVER_EXPORTED);
+        else registerReceiver(onDownloaded, f);
+
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** What the web page can ask the phone to do. */
+    private class Bridge {
+        @JavascriptInterface
+        public int versionCode() {
+            try {
+                PackageInfo p = getPackageManager().getPackageInfo(getPackageName(), 0);
+                return (int) (Build.VERSION.SDK_INT >= 28 ? p.getLongVersionCode() : p.versionCode);
+            } catch (Exception e) { return 0; }
+        }
+
+        @JavascriptInterface
+        public String versionName() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+            catch (Exception e) { return ""; }
+        }
+
+        /** Downloads a new APK, then opens Android's installer. */
+        @JavascriptInterface
+        public void downloadApk(String url) {
+            runOnUiThread(() -> startDownload(url));
+        }
+    }
+
+    private void startDownload(String url) {
+        try {
+            File old = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "Darsi-update.apk");
+            if (old.exists()) old.delete();
+            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url))
+                    .setTitle("Darsi update")
+                    .setMimeType("application/vnd.android.package-archive")
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+                    .setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, "Darsi-update.apk");
+            DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            downloadId = dm.enqueue(r);
+            js("window.darsiApkState&&darsiApkState('downloading')");
+        } catch (Exception e) {
+            js("window.darsiApkState&&darsiApkState('failed')");
+        }
+    }
+
+    private final BroadcastReceiver onDownloaded = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            long id = i.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+            if (id != downloadId) return;
+            DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            boolean ok = false;
+            try (Cursor cur = dm.query(new DownloadManager.Query().setFilterById(id))) {
+                if (cur != null && cur.moveToFirst()) {
+                    int col = cur.getColumnIndex(DownloadManager.COLUMN_STATUS);
+                    ok = col >= 0 && cur.getInt(col) == DownloadManager.STATUS_SUCCESSFUL;
+                }
+            }
+            if (!ok) { js("window.darsiApkState&&darsiApkState('failed')"); return; }
+            js("window.darsiApkState&&darsiApkState('downloaded')");
+            install();
+        }
+    };
+
+    private void install() {
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            // Android asks once: "Allow installs from Darsi". We install when the user comes back.
+            waitingForPermission = true;
+            js("window.darsiApkState&&darsiApkState('permission')");
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+        Uri apk = dm.getUriForDownloadedFile(downloadId);
+        if (apk == null) { js("window.darsiApkState&&darsiApkState('failed')"); return; }
+        Intent it = new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(apk, "application/vnd.android.package-archive")
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(it);
+        js("window.darsiApkState&&darsiApkState('installing')");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (waitingForPermission) {
+            waitingForPermission = false;
+            if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) install();
+            else js("window.darsiApkState&&darsiApkState('denied')");
+        }
+    }
+
+    private void js(String code) {
+        if (web != null) web.post(() -> web.evaluateJavascript(code, null));
+    }
+
+    @Override
+    protected void onDestroy() {
+        try { unregisterReceiver(onDownloaded); } catch (Exception ignored) {}
+        super.onDestroy();
     }
 
     @Override

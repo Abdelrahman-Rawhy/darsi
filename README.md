@@ -21,7 +21,7 @@ It's a free, open-source Android app. It works offline, and new lessons download
 
 1. Open [**Releases**](https://github.com/Abdelrahman-Rawhy/darsi/releases/latest) and download `Darsi.apk`.
 2. Open it on your Android phone. If Android asks, allow installs from your browser or files app.
-3. To update, install the new APK over the old one. Your progress stays.
+3. That's it. Darsi updates itself from now on (see below). Your progress always stays.
 
 Android 7.0 or newer.
 
@@ -74,18 +74,31 @@ Before you push, run the checker. It catches broken answers and missing topics:
 python3 tools/check_content.py
 ```
 
+## How updates work
+
+Darsi updates itself, so you only download the APK once.
+
+- **App updates** (new features, fixes, design): the app checks this repo when it opens. If `update/version.json` has a higher `v`, it downloads `update/app.html` in the background and shows **Update ready → Restart now**. The next start uses the new version.
+- **New APK versions** (rare, only for changes to the Android part): if `apk` in `version.json` is higher than the installed build, the app shows **New app version → Download**. It downloads the APK and opens Android's installer. The first time, Android asks you to allow installs from Darsi.
+- **Lessons and questions**: `content/content.json` is downloaded each time the app opens.
+
+You can also check by hand in **Badges → App version → Check for updates**.
+
 ## How it's built
 
 ```
 content/content.json      lessons, questions, flashcards (the part you edit most)
 web/index.html            the whole app: one HTML file with its CSS and JavaScript
-tools/bundle.py           puts the content inside the page so the app works offline
+update/version.json       version numbers and "what's new" notes for self-updates
+update/app.html           the built app that installed phones download (made by bundle.py)
+tools/bundle.py           builds the app page with the content inside, plus the boot loader
 tools/check_content.py    checks content.json
 app/                      a small Android wrapper that shows the page in a WebView
 .github/workflows/        builds the APK and checks the content
 ```
 
-- **No framework, no build step for the web part.** You can open `web/index.html` in a browser after running `bundle.py`.
+- **No framework.** After `python3 tools/bundle.py`, open `app/src/main/assets/app.html` in a browser.
+- **Releasing an update:** change `web/` or `content/`, raise `v` in `update/version.json`, run `python3 tools/bundle.py`, and push. Raise `apk` too only when you change the Android code in `app/`.
 - **Progress** (XP, streak, Revenge deck) is saved on the device with `localStorage`. Use **Badges → Backup** to copy it to another phone.
 - **Content updates:** when the app opens, it downloads `content/content.json` from this repo. If the file's `updated` date changed, it switches to the new content and keeps a copy for offline use.
 - **APK builds:** every push to `main` that changes the app runs GitHub Actions, builds a signed APK and publishes it as a new release. Changes that only touch the content don't build a new APK, because they don't need one.
