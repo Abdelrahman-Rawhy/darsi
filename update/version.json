@@ -1,6 +1,6 @@
 {
- "v": 6,
- "note": "Darsi now opens straight into a Focus session: pick 25, 50, 60 or 90 minutes, write what you are working on, and follow the study steps. Finish without leaving the app for bonus XP. New exam mode works like the real exam: flag questions, jump around, and see results only after you submit. Quiz and card goals now tick your daily quests by themselves.",
- "apk": 11,
- "apk_note": "Adds a daily study reminder and a notification when your focus session ends. Includes the Focus flow and exam mode."
+ "v": 7,
+ "note": "Faster and smoother: fonts are built in, big decks are stored in a real database, and saving never freezes the screen. New welcome setup, a daily goal ring with your last 7 days, swipe flashcards (right for Good, left for Again) with Undo, a Settings page (goal, new cards per day, theme, sound, vibration), and a small celebration when you level up or finish a session.",
+ "apk": 12,
+ "apk_note": "Adds vibration on answers and swipes."
 }
