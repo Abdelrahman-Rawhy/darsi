@@ -29,14 +29,16 @@ Android 7.0 or newer.
 
 | Part | What it does |
 | --- | --- |
+| **Focus** | The app opens here. Pick 25, 50, 60 or 90 minutes, write what you're working on, and follow the study steps (cards due, next lesson, 10 questions, Revenge deck). Leaving the app is counted; finish without leaving for bonus XP. You get a notification when the session ends. |
 | **Map** | Every topic is a stop on a winding path. Done stops turn gold, and the next one pulses. |
 | **Lessons** | Short points plus one "exam trap" per topic: the mistake people make most. |
 | **Quiz** | Pick a topic and a level (Easy, Medium, Hard, Extreme). Rounds of 10, with "select all" questions and code-output questions. |
-| **Boss exam** | 20 questions, 5 per level, worth 1 / 2 / 3 / 5 points, with a 30-minute timer and a score per topic. |
+| **Boss exam** | 20 questions, 5 per level, worth 1 / 2 / 3 / 5 points, with a 30-minute timer and a score per topic. **Practice** shows answers as you go; **Exam mode** works like a real exam: flag, jump between questions, submit, then review your mistakes. |
 | **Revenge deck** | Every wrong answer lands here. Get it right twice in a row and it's gone for good. |
 | **Flashcards** | Spaced repetition like Anki: tap to see the answer, then pick Again, Hard, Good or Easy. Each card comes back right when you're about to forget it. |
 | **Courses** | Switch courses, add ready-made course packs from this repo, or import your own course file or Anki flashcards. |
 | **Quests** | Daily quests that reset each morning, a session tracker, your own quests, and a 30-day habit grid. |
+| **Daily reminder** | A notification at the time you pick, every day. |
 | **Badges and stats** | 12 badges, plus a bar for each topic showing how often you get it right. |
 
 The app uses sound effects only, with no music, and you can turn them off.

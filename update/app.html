@@ -42,6 +42,7 @@ header{background:var(--deep);color:#eef3ee;position:sticky;top:0;z-index:5}
 nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:1240px;margin:0 auto}
 nav a{flex:none;color:#cfe2dc;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px}
 nav a.on{background:var(--coral);color:#fff}
+.fpill{background:var(--coral);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
 #tabbar{display:none}
 @media(max-width:700px){
  header{position:static}#nav{display:none}
@@ -55,17 +56,51 @@ nav a.on{background:var(--coral);color:#fff}
 </style>
 <header>
   <div class="hud">
-    <a class="logo" href="#map">Darsi</a>
+    <a class="logo" href="#focus">Darsi</a>
     <span class="stat px" id="hLevel">LV 1</span>
     <div class="xpbar" title="XP to next level"><i id="hBar"></i></div>
+    <a class="fpill hide px" id="hFocus" href="#focus" aria-label="Focus session running"></a>
     <span class="stat px" id="hXp">0 XP</span>
     <span class="stat px" id="hCoins" style="color:var(--gold)">0 coins</span>
     <span class="stat px" id="hStreak">0 day streak</span>
   </div>
   <nav id="nav">
-    <a href="#map">Map</a><a href="#quiz">Quiz</a><a href="#boss">Boss exam</a><a href="#revenge">Revenge</a><a href="#cards">Flashcards</a><a href="#quests">Quests</a><a href="#library">Courses</a><a href="#badges">Badges</a>
+    <a href="#focus">Focus</a><a href="#map">Map</a><a href="#quiz">Quiz</a><a href="#boss">Boss exam</a><a href="#revenge">Revenge</a><a href="#cards">Flashcards</a><a href="#quests">Quests</a><a href="#library">Courses</a><a href="#badges">Badges</a>
   </nav>
 </header>
+
+
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.ringc{text-align:center}#ring{width:min(260px,70vw);height:auto;display:block;margin:6px auto 10px}
+#ring .bg{stroke:var(--line)}#ring .fg{stroke:var(--coral);transition:stroke-dashoffset .9s linear}
+.presets{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.presets button{min-width:64px}
+.presets button.off{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.fbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.fbtns button{min-width:120px;min-height:52px;font-size:18px}
+.tasklbl{display:grid;gap:6px;font-weight:800}.tasklbl input{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.steps{display:grid;gap:8px;margin-top:10px}.step{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800}.step.done .n{background:var(--gold);color:#1b2a2a}.step.done b{text-decoration:line-through;opacity:.7}
+.step span{flex:1}.step small{display:block;color:var(--mute)}.step::after{content:'›';font-size:24px;color:var(--coral);font-weight:800}
+.fstats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}.fstats b{font-size:22px;display:block}
+</style>
+<section id="v-focus" class="view hide wrap" style="padding:20px 16px">
+  <h2 id="fTitle">Focus session</h2>
+  <div class="fgrid">
+    <div class="card ringc">
+      <svg id="ring" viewBox="0 0 200 200" role="img" aria-label="Focus timer"><circle class="bg" cx="100" cy="100" r="86" fill="none" stroke-width="14"/><circle class="fg" id="ringFg" cx="100" cy="100" r="86" fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="0"/><text id="ringTxt" x="100" y="108" text-anchor="middle" font-family="Silkscreen" font-size="34" fill="var(--ink)">60:00</text><text id="ringSub" x="100" y="136" text-anchor="middle" font-size="14" fill="var(--mute)">minutes</text></svg>
+      <div class="presets" id="fPresets"></div>
+      <div class="fbtns" id="fBtns"></div>
+      <p id="fNote" style="color:var(--mute);font-size:14px;margin-bottom:0">Leaving the app during a session is counted, like the real exam.</p>
+    </div>
+    <div class="card">
+      <label class="tasklbl">What are you working on?<input id="fTask" maxlength="80" placeholder="e.g. McKinsey: Adaptability course"></label>
+      <h3 style="margin-top:18px">Study steps</h3>
+      <div class="steps" id="fSteps"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Today</h3><div class="fstats" id="fStats"></div></div>
+</section>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:28px 0}
@@ -78,7 +113,7 @@ nav a.on{background:var(--coral);color:#fff}
 .today b{color:var(--coral)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav id="tabbar" aria-label="Main"><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z M9 4v14 M15 6v14"/></svg><span>Map</span></a><a href="#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01"/></svg><span>Quiz</span></a><a href="#boss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l14-14 M15 6h4v4 M5 14l5 5 M3 21l3-3"/></svg><span>Boss</span></a><a href="#cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span>Cards</span></a><a href="#quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2"/></svg><span>Quests</span></a><a href="#badges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="3"/></svg><span>Me</span></a></nav>
+<nav id="tabbar" aria-label="Main"><a href="#focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2 M9 2h6"/></svg><span>Focus</span></a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z M9 4v14 M15 6v14"/></svg><span>Map</span></a><a href="#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7 M12 17h.01"/></svg><span>Quiz</span></a><a href="#cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg><span>Cards</span></a><a href="#quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11 M9 12h11 M9 18h11 M4 6l1 1 2-2 M4 12l1 1 2-2 M4 18l1 1 2-2"/></svg><span>Quests</span></a><a href="#badges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="3"/></svg><span>Me</span></a></nav>
 <main class="wrap">
 <section id="v-map" class="view">
   <div class="hero">
@@ -120,13 +155,15 @@ nav a.on{background:var(--coral);color:#fff}
 @media(max-width:700px){.selrow{display:flex}.pickers{display:none}}
 .hp{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 14px}
 .hp i{display:block;height:100%;background:var(--coral);transition:width .4s}
+.exgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0 14px}.exgrid button{min-height:38px;padding:0;font-size:14px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.exgrid .ans{background:var(--teal);color:#fff;box-shadow:none}.exgrid .flag{box-shadow:inset 0 0 0 3px var(--gold)}.exgrid .cur{outline:3px solid var(--coral);outline-offset:1px}
+@media(max-width:420px){.exgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.exgrid button{min-height:44px}}
 .bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 .bars span.b{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bars span.b i{display:block;height:100%;background:var(--teal)}
 </style>
 <section id="v-quiz" class="view hide" style="padding:24px 0">
   <h2 id="quizTitle">Quiz arena</h2>
   <p id="quizSub" style="color:var(--mute)">Pick a topic and level, or play everything.</p>
-  <a href="#revenge" class="hide revbtn" id="revLink">Revenge deck</a>
+  <div class="row" style="margin:0 0 6px"><a href="#revenge" class="hide revbtn" id="revLink">Revenge deck</a><a href="#boss" class="revbtn">Boss exam</a></div>
   <div class="selrow"><label>Topic<select id="topicSel"></select></label><label>Level<select id="lvlSel"></select></label></div>
   <div class="pickers" id="topicPick"></div>
   <div class="pickers" id="lvlPick"></div>
@@ -214,6 +251,12 @@ textarea{width:100%;min-height:90px;border-radius:10px;border:2px solid var(--li
   <div class="card" style="margin-top:18px">
     <h3>Topic strength</h3>
     <div class="bars" id="strength"></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Daily reminder</h3>
+    <label class="chk" style="border:0"><input type="checkbox" id="remOn"><span>Remind me to study every day</span></label>
+    <label class="tasklbl" style="max-width:240px">Time<input type="time" id="remTime" value="20:00"></label>
+    <p id="remMsg" style="color:var(--mute);font-size:14px"></p>
   </div>
   <div class="card" style="margin-top:18px">
     <h3>App version</h3>
@@ -340,7 +383,7 @@ const ok=q[5].length===sel.size&&q[5].every(k=>sel.has(k));
 bs.forEach(x=>{const k=+x.dataset.k;if(q[5].includes(k))x.classList.add('ok');else if(sel.has(k))x.classList.add('bad')});
 box.querySelector('#whyBox').innerHTML='<div class="why"><b style="color:'+(ok?'var(--teal)':'var(--coral)')+'">'+(ok?'Correct!':'Not this time.')+'</b> '+esc(q[6])+'</div>';
 this.textContent='Next';sfx(ok?'ok':'bad');opts.onDone(ok)}}
-function record(i,ok,xpMult){const q=Q[i],t=q[0];S.topic[t]=S.topic[t]||{c:0,t:0};S.topic[t].t++;if(ok){S.topic[t].c++;S.right++}else{S.wrong++}
+function record(i,ok,xpMult){const q=Q[i],t=q[0];{const d=dayStat();d.q++;if(d.q>=10)setTimeout(()=>autoQuest('d-quiz'),50)}S.topic[t]=S.topic[t]||{c:0,t:0};S.topic[t].t++;if(ok){S.topic[t].c++;S.right++}else{S.wrong++}
 const id=QID[i];if(!ok){S.rev[id]=0}else if(S.rev[id]!==undefined){S.rev[id]++;if(S.rev[id]>=2){delete S.rev[id];S.cleared++;gain(15,5,'Revenge cleared! +15 XP')}}
 if(ok)gain(PTS[q[1]]*10*(xpMult||1),PTS[q[1]],'+'+PTS[q[1]]*10*(xpMult||1)+' XP');else save()}
 function pickers(){$('topicPick').innerHTML='<button data-t="" class="'+(qf.t?'off':'')+'">All topics</button>'+Object.keys(T).map(k=>'<button data-t="'+k+'" class="'+(qf.t===k?'':'off')+'">'+esc(T[k])+'</button>').join('');
@@ -358,7 +401,7 @@ qCard(box,qq[qi],{label:(qi+1)+' / '+qq.length,onDone:ok=>{if(ok)qok++;record(qq
 
 /* ---------- boss ---------- */
 let boss=null;
-function bossIntro(){const box=$('bossBox');box.innerHTML='<h3>Ready, challenger?</h3><p>5 Easy, 5 Medium, 5 Hard, 5 Extreme. 55 points total. 30 minutes. Best so far: <b>'+S.bossBest+'%</b>.</p><div class="row"><button class="hot" id="bossGo">Start the boss fight</button></div>';$('bossGo').onclick=bossStart}
+function bossIntro(){if(ex)return examQ();const box=$('bossBox');box.innerHTML='<h3>Ready, challenger?</h3><p>5 Easy, 5 Medium, 5 Hard, 5 Extreme. 55 points total. 30 minutes. Best so far: <b>'+S.bossBest+'%</b>.</p><p style="color:var(--mute)"><b>Practice</b> shows the answer after each question. <b>Exam mode</b> works like the real exam: flag questions, jump around, and see your results only after you submit.</p><div class="row"><button class="hot" id="bossGo">Practice boss</button><button id="exGo">Exam mode</button></div>';$('exGo').onclick=examStart;$('bossGo').onclick=bossStart}
 function bossStart(){const pick=l=>shuffle(Q.map((q,i)=>i).filter(i=>Q[i][1]===l)).slice(0,5);if(!Q.length){$('bossBox').innerHTML='<p>No questions yet.</p>';return}boss={qs:[...pick(1),...pick(2),...pick(3),...pick(4)],i:0,pts:0,max:0,by:{},end:Date.now()+30*60e3};boss.qs.forEach(i=>boss.max+=PTS[Q[i][1]]);clearInterval(boss.tm);boss.tm=setInterval(bossTick,1000);bossQ()}
 function bossTick(){const el=$('bossTime');if(!boss)return;const s=Math.max(0,Math.round((boss.end-Date.now())/1000));if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)bossEnd()}
 function bossQ(){const box=$('bossBox');if(boss.i>=boss.qs.length)return bossEnd();
@@ -399,7 +442,7 @@ function nextCard(){const box=$('cardBox');if(!CARDS.length){box.innerHTML='<p>T
  const g=[0,1,2,3].map(n=>srsPlan(st,n).i);
  box.innerHTML='<div class="qhead"><span class="pill">'+(isNew?'New card':st&&st.i===0?'Learning':'Review')+'</span><span class="pill">'+left+' left today</span><span class="pill">'+st0.learned+' / '+CARDS.length+' learned</span></div><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card"><div><div class="face front">'+esc(c[0])+'</div><div class="face back">'+esc(c[1])+'</div></div></div><p id="flipHint" style="text-align:center;color:var(--mute);margin:6px 0 0">Tap the card to see the answer</p><div class="grades hide" id="grades">'+['Again','Hard','Good','Easy'].map((n,k)=>'<button data-g="'+k+'" class="g'+k+'"><b>'+n+'</b><small>'+ivlTxt(g[k])+'</small></button>').join('')+'</div>';
  const f=$('flip'),show=()=>{f.classList.add('on');$('grades').classList.remove('hide');$('flipHint').classList.add('hide');sfx('tick')};f.onclick=()=>{f.classList.contains('on')?f.classList.remove('on'):show()};f.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();show()}};
- box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const gr=+b.dataset.g;S.srs[ckey(c)]=srsPlan(st,gr);if(isNew)S.newDay[cq.k]=(S.newDay[cq.k]||0)+1;if(gr===0)cq.again.push(i);
+ box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const gr=+b.dataset.g;{const d=dayStat();d.c++;if(d.c>=20)setTimeout(()=>autoQuest('d-cards'),50)}S.srs[ckey(c)]=srsPlan(st,gr);if(isNew)S.newDay[cq.k]=(S.newDay[cq.k]||0)+1;if(gr===0)cq.again.push(i);
   sfx(gr?'ok':'bad');gain([1,3,5,6][gr],gr?1:0);nextCard()})}
 
 /* ---------- quests ---------- */
@@ -418,7 +461,7 @@ $('questGrid').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.custom
 function customList(w){return S.custom.map((c,i)=>c.w===w?'<div style="display:flex;align-items:center;gap:6px" class="crow">'+chk('cust:'+i,c.text,'',c.done,25)+'<button class="ghost" data-del="'+i+'" aria-label="Delete quest" style="min-height:44px;min-width:44px;padding:0;font-size:22px">×</button></div>':'').join('')+'<div class="addrow" data-w="'+w+'"><input placeholder="Add your own quest" aria-label="New quest"><button>Add</button></div>'}
 
 /* ---------- badges & backup ---------- */
-function renderBadges(){S.badges=S.badges||{};$('badgeGrid').innerHTML=BADGES.map(b=>{const got=S.badges[b[0]];return '<div class="badge'+(got?' got':'')+'"><svg viewBox="0 0 56 56"><polygon points="28,3 51,16 51,40 28,53 5,40 5,16" fill="'+(got?'var(--gold)':'var(--line)')+'" stroke="var(--deep)" stroke-width="3"/><circle cx="28" cy="28" r="10" fill="'+(got?'var(--coral)':'var(--panel)')+'"/></svg><b style="display:block">'+esc(b[1])+'</b><span style="font-size:13px;color:var(--mute)">'+esc(b[2])+'</span></div>'}).join('');
+function renderBadges(){renderReminder();S.badges=S.badges||{};$('badgeGrid').innerHTML=BADGES.map(b=>{const got=S.badges[b[0]];return '<div class="badge'+(got?' got':'')+'"><svg viewBox="0 0 56 56"><polygon points="28,3 51,16 51,40 28,53 5,40 5,16" fill="'+(got?'var(--gold)':'var(--line)')+'" stroke="var(--deep)" stroke-width="3"/><circle cx="28" cy="28" r="10" fill="'+(got?'var(--coral)':'var(--panel)')+'"/></svg><b style="display:block">'+esc(b[1])+'</b><span style="font-size:13px;color:var(--mute)">'+esc(b[2])+'</span></div>'}).join('');
 $('strength').innerHTML=Object.keys(T).map(t=>{const s=S.topic[t]||{c:0,t:0},p=s.t?Math.round(s.c/s.t*100):0;return '<div><span>'+esc(T[t])+'</span><span class="b"><i style="width:'+p+'%;background:'+(p>=70?'var(--teal)':p>=40?'var(--gold)':'var(--coral)')+'"></i></span><span>'+(s.t?p+'%':'–')+'</span></div>'}).join('');
 {const n=nativeCode(),v=Math.max(APP_VERSION,+localStorage.getItem('darsi.appV')||0);$('verTxt').textContent='Version '+APP_VERSION+(n?' · phone app 1.'+n:'')+(v>APP_VERSION?' · update '+v+' ready (restart the app)':'')+'. Updates download by themselves.'}
 $('bk').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
@@ -429,7 +472,7 @@ $('updBtn').onclick=manualCheck;
 $('sfxBtn').onclick=()=>{S.sfx=!S.sfx;save();$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off')};$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off');
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=5;
+const APP_VERSION=6;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
@@ -524,14 +567,91 @@ function renderLibrary(){
 $('impBtn').onclick=()=>importText($('impText').value,$('impName').value.trim());
 $('impFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;await importFile(f);e.target.value=''};
 
+/* ---------- focus flow (the app opens here) ---------- */
+const RING=540.35;let fTick=null,fAway=0;
+const todayKey=()=>today();
+function dayStat(){S.day=S.day&&S.day.d===todayKey()?S.day:{d:todayKey(),q:0,c:0,min:0,ses:0,left:0};return S.day}
+function autoQuest(id){const d=today();S.daily[d]=S.daily[d]||{};if(S.daily[d][id])return;const q=DAILY.find(x=>x[0]===id);if(!q)return;S.daily[d][id]=true;gain(q[2],Math.round(q[2]/5),'Quest done: '+q[1])}
+function fState(){S.focus=S.focus||{state:'idle',dur:60,task:''};return S.focus}
+function fRemain(){const f=fState();return f.state==='run'?Math.max(0,f.end-Date.now()):f.state==='pause'?f.remain:f.dur*60000}
+const mmss=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function fNative(ms){try{if(NATIVE&&NATIVE.focusAt)NATIVE.focusAt(ms)}catch(e){}}
+function fStart(){const f=fState();f.state='run';f.end=Date.now()+f.dur*60000;f.started=Date.now();f.left=0;save();fNative(f.end);sfx('coin');renderFocus()}
+function fPause(){const f=fState();f.remain=Math.max(0,f.end-Date.now());f.state='pause';save();fNative(0);renderFocus()}
+function fResume(){const f=fState();f.end=Date.now()+f.remain;f.state='run';save();fNative(f.end);renderFocus()}
+function fStop(btn){if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Tap again to stop';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='Stop'}},3000);return}
+ const f=fState(),done=Math.floor((f.dur*60000-fRemain())/60000);f.state='idle';save();fNative(0);if(done>0){const d=dayStat();d.min+=done;gain(done,0,'+'+done+' XP for '+done+' focused minutes')}renderFocus()}
+function fFinish(){const f=fState();if(f.state!=='run')return;f.state='idle';const d=dayStat();d.min+=f.dur;d.ses++;d.left+=f.left||0;
+ const bonus=(f.left||0)===0?Math.round(f.dur/3):0;sfx('lvl');gain(f.dur+bonus,Math.round(f.dur/5),'Session done! +'+(f.dur+bonus)+' XP'+(bonus?' (no-leave bonus)':''));
+ if(d.min>=60)autoQuest('d-deep');save();fNative(0);if(location.hash==='#focus'||!location.hash)renderFocus()}
+function fUpdate(){const f=fState(),pill=$('hFocus');if(f.state==='run'&&Date.now()>=f.end){fFinish();return}
+ const rem=fRemain(),frac=f.state==='idle'?1:rem/(f.dur*60000);
+ if(pill){pill.classList.toggle('hide',f.state==='idle');pill.textContent=(f.state==='pause'?'Paused ':'')+mmss(rem)}
+ if($('ringTxt')){$('ringTxt').textContent=mmss(rem);$('ringFg').style.strokeDashoffset=String(RING*(1-frac));$('ringSub').textContent=f.state==='run'?'focus':f.state==='pause'?'paused':'minutes'}}
+function stepsHtml(){const st=cardStats(),d=dayStat(),nx=NODES.find(n=>!S.learned[n[0]]&&LESSONS[n[0]]),rev=Object.keys(S.rev).filter(k=>k in IDX).length;
+ if(!cq||cqCourse!==COURSE.id)buildQueue();const cardsLeft=cq.due.length+cq.fresh.length+cq.again.length;
+ const s=[[CARDS.length?'#cards':'#library','Review flashcards',CARDS.length?(cardsLeft?cardsLeft+' cards waiting today':'Done for today'):'No cards in this course',!cardsLeft&&CARDS.length>0],
+  [nx?'#lesson-'+nx[0]:'#map',nx?'Read: '+nx[2]:'All lessons read',nx?nx[1]:'Great job',!nx],
+  ['#quiz','Answer 10 quiz questions',Math.min(d.q,10)+' / 10 today',d.q>=10],
+  ['#revenge','Clear your Revenge deck',rev?rev+' mistakes waiting':'Empty',!rev],
+  ['#boss','Boss exam (once a week)','Best so far: '+S.bossBest+'%',false]];
+ return s.map((x,i)=>'<a class="step'+(x[3]?' done':'')+'" href="'+x[0]+'"><span class="n">'+(x[3]?'✓':i+1)+'</span><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></a>').join('')}
+function renderFocus(){const f=fState();$('fTitle').textContent=f.state==='run'?'Stay with it 💪':f.state==='pause'?'Paused':'Focus session';
+ $('fPresets').innerHTML=f.state==='idle'?[25,50,60,90].map(m=>'<button data-m="'+m+'" class="'+(f.dur===m?'':'off')+'">'+m+'m</button>').join(''):'';
+ $('fPresets').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{f.dur=+b.dataset.m;save();renderFocus()});
+ $('fBtns').innerHTML=f.state==='idle'?'<button class="hot" id="fGo">Start focus</button>':f.state==='run'?'<button class="ghost" id="fP">Pause</button><button class="ghost" id="fS">Stop</button>':'<button class="hot" id="fR">Resume</button><button class="ghost" id="fS">Stop</button>';
+ const go=$('fGo'),pa=$('fP'),re=$('fR'),stp=$('fS');if(go)go.onclick=fStart;if(pa)pa.onclick=fPause;if(re)re.onclick=fResume;if(stp)stp.onclick=function(){fStop(this)};
+ const t=$('fTask');if(document.activeElement!==t)t.value=f.task||'';t.oninput=()=>{f.task=t.value;save()};
+ $('fSteps').innerHTML=stepsHtml();
+ const d=dayStat();$('fStats').innerHTML='<span><b>'+d.min+'</b>minutes focused</span><span><b>'+d.ses+'</b>sessions</span><span><b>'+d.q+'</b>questions</span><span><b>'+d.c+'</b>cards</span><span><b>'+S.streak.n+'</b>day streak</span>';
+ if(f.left&&f.state!=='idle')$('fNote').textContent='You left the app '+f.left+(f.left===1?' time':' times')+' this session.';else $('fNote').textContent='Finish without leaving the app for a +33% XP bonus.';
+ fUpdate()}
+clearInterval(fTick);fTick=setInterval(fUpdate,1000);
+document.addEventListener('visibilitychange',()=>{const f=fState();if(f.state!=='run')return;if(document.hidden){fAway=Date.now();return}
+ if(fAway&&Date.now()-fAway>5000){f.left=(f.left||0)+1;save();toast('You left for '+Math.max(1,Math.round((Date.now()-fAway)/60000))+' min. Back to focus 💪')}fAway=0;fUpdate();if(location.hash==='#focus')renderFocus()});
+
+/* ---------- exam mode (like the real exam: no answers until you submit) ---------- */
+let ex=null;
+function examStart(){if(!Q.length){$('bossBox').innerHTML='<p>No questions yet.</p>';return}const pick=l=>shuffle(Q.map((q,i)=>i).filter(i=>Q[i][1]===l)).slice(0,5);
+ ex={qs:[...pick(1),...pick(2),...pick(3),...pick(4)],ans:{},flag:{},i:0,end:Date.now()+30*60e3,left:0};clearInterval(ex.tm);ex.tm=setInterval(examTick,1000);examQ()}
+function examTick(){if(!ex)return;const s=Math.max(0,Math.round((ex.end-Date.now())/1000)),el=$('exTime');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)examSubmit(true)}
+function examQ(){const box=$('bossBox'),i=ex.qs[ex.i],q=Q[i],multi=q[5].length>1||/select all/i.test(q[2]),sel=new Set(ex.ans[ex.i]||[]);
+ box.innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><b>Exam mode · Q '+(ex.i+1)+' / '+ex.qs.length+'</b><span class="px" id="exTime"></span></div>'
+ +'<div class="exgrid">'+ex.qs.map((x,k)=>'<button data-j="'+k+'" class="'+(k===ex.i?'cur ':'')+(ex.ans[k]&&ex.ans[k].length?'ans ':'')+(ex.flag[k]?'flag':'')+'" aria-label="Question '+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>'
+ +'<div class="qhead"><span class="pill lv'+q[1]+'">'+LVN[q[1]]+' · '+PTS[q[1]]+' pt'+(PTS[q[1]]>1?'s':'')+'</span><span class="pill">'+esc(T[q[0]]||'')+'</span>'+(multi?'<span class="pill" style="background:var(--coral);color:#fff">Select ALL</span>':'')+'</div><h3>'+esc(q[2])+'</h3>'+(q[3]?'<pre><code>'+esc(q[3])+'</code></pre>':'')
+ +'<div class="opts">'+q[4].map((o,k)=>'<button class="opt'+(sel.has(k)?' sel':'')+'" data-k="'+k+'"><span class="px">'+'ABCDEF'[k]+'</span><span>'+esc(o)+'</span></button>').join('')+'</div>'
+ +'<div class="row"><button class="ghost" id="exPrev"'+(ex.i?'':' disabled')+'>Back</button><button class="ghost" id="exFlag">'+(ex.flag[ex.i]?'Unflag':'Flag')+'</button>'+(ex.i<ex.qs.length-1?'<button id="exNext">Next</button>':'')+'<button class="hot" id="exSub">Submit exam</button></div><p id="exMsg" style="color:var(--mute)"></p>';
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(multi){sel.has(k)?sel.delete(k):sel.add(k)}else{sel.clear();sel.add(k)}ex.ans[ex.i]=[...sel];box.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',sel.has(+o.dataset.k)));const g=box.querySelector('.exgrid [data-j="'+ex.i+'"]');if(g)g.classList.toggle('ans',sel.size>0);sfx('tick')});
+ box.querySelectorAll('.exgrid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;examQ()});
+ $('exPrev').onclick=()=>{if(ex.i){ex.i--;examQ()}};const n=$('exNext');if(n)n.onclick=()=>{ex.i++;examQ()};
+ $('exFlag').onclick=()=>{ex.flag[ex.i]=!ex.flag[ex.i];examQ()};
+ $('exSub').onclick=function(){const open=ex.qs.length-Object.values(ex.ans).filter(a=>a&&a.length).length,fl=Object.values(ex.flag).filter(Boolean).length;
+  if(!this.dataset.sure&&(open||fl)){this.dataset.sure=1;this.textContent='Tap again to submit';$('exMsg').textContent=(open?open+' unanswered':'')+(open&&fl?' · ':'')+(fl?fl+' flagged':'')+'. Check them first?';return}examSubmit(false)};
+ examTick()}
+function examSubmit(timeUp){if(!ex)return;clearInterval(ex.tm);let pts=0,max=0;const by={},wrong=[];
+ ex.qs.forEach((i,k)=>{const q=Q[i],a=ex.ans[k]||[],ok=a.length===q[5].length&&q[5].every(x=>a.includes(x));max+=PTS[q[1]];if(ok)pts+=PTS[q[1]];
+  by[q[0]]=by[q[0]]||{c:0,t:0};by[q[0]].t++;if(ok)by[q[0]].c++;else wrong.push([k,i,a]);record(i,ok)});
+ const pct=Math.round(pts/max*100);if(pct>S.bossBest)S.bossBest=pct;save();sfx(pct>=60?'lvl':'bad');
+ $('bossBox').innerHTML='<h3>'+(timeUp?'Time is up. ':'')+'Exam result: '+pts+' / '+max+' points ('+pct+'%)</h3>'+(ex.left?'<p style="color:var(--coral)">You left the app '+ex.left+(ex.left===1?' time':' times')+'. In the real exam that can end it.</p>':'')
+ +'<div class="bars">'+Object.keys(by).map(t=>{const b=by[t],p=Math.round(b.c/b.t*100);return '<div><span>'+esc(T[t]||t)+'</span><span class="b"><i style="width:'+p+'%"></i></span><span>'+b.c+'/'+b.t+'</span></div>'}).join('')+'</div>'
+ +(wrong.length?'<h3 style="margin-top:18px">Review your mistakes</h3>'+wrong.map(([k,i,a])=>{const q=Q[i];return '<div class="why" style="margin-top:10px"><b>Q'+(k+1)+'. '+esc(q[2])+'</b><br><span style="color:var(--coral)">You: '+(a.length?a.map(x=>esc(q[4][x])).join(', '):'no answer')+'</span><br><span style="color:var(--teal)">Right: '+q[5].map(x=>esc(q[4][x])).join(', ')+'</span><br>'+esc(q[6])+'</div>'}).join(''):'<p>No mistakes. Amazing!</p>')
+ +'<div class="row"><button class="hot" id="exAgain">New exam</button><a href="#revenge" class="revbtn" style="margin:0">Revenge deck</a></div>';
+ $('exAgain').onclick=examStart;gain(pct>=60?100:40,pct>=60?30:10);ex=null}
+document.addEventListener('visibilitychange',()=>{if(ex&&!document.hidden)ex.left++});
+
+/* ---------- daily reminder ---------- */
+function renderReminder(){const r=S.rem||{on:false,t:'20:00'};$('remOn').checked=!!r.on;$('remTime').value=r.t;$('remMsg').textContent=NATIVE&&NATIVE.setReminder?(r.on?'You will get a reminder at '+r.t+' every day.':'Off.'):'Reminders work in the Android app.';
+ const upd=()=>{S.rem={on:$('remOn').checked,t:$('remTime').value||'20:00'};save();const [hh,mm]=S.rem.t.split(':').map(Number);try{if(NATIVE&&NATIVE.setReminder)NATIVE.setReminder(S.rem.on,hh,mm)}catch(e){}renderReminder();if(S.rem.on)toast('Reminder set for '+S.rem.t)};
+ $('remOn').onchange=upd;$('remTime').onchange=upd}
+
 /* ---------- router ---------- */
-function route(){let h=(location.hash||'#map').slice(1);let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}
-if(!document.getElementById('v-'+view))view='map';
+function route(){let h=(location.hash||'#focus').slice(1);let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}
+if(!document.getElementById('v-'+view))view='focus';
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+view));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(view==='lesson'?'map':view)));
-document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({revenge:'quiz',lesson:'map',library:'badges'}[view]||view)));
+document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({revenge:'quiz',boss:'quiz',lesson:'map',library:'badges'}[view]||view)));
 if(view!=='boss'&&boss){clearInterval(boss.tm);boss=null}
-({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary})[view]();window.scrollTo(0,0)}
+({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary,focus:renderFocus})[view]();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);hud();route();refreshContent();
 if(IS_APP){setTimeout(checkUpdate,2500);let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>60000)checkUpdate()})}
 }

@@ -1,6 +1,6 @@
 {
- "v": 5,
- "note": "Import the famous flashcard formats: Anki decks (.apkg, .colpkg), Excel (.xlsx), and Quizlet or other text exports (.csv, .tsv, .txt). Go to Me, then Courses, then Choose a file.",
- "apk": 10,
- "apk_note": "Opens Anki decks and Excel files right on your phone, even offline."
+ "v": 6,
+ "note": "Darsi now opens straight into a Focus session: pick 25, 50, 60 or 90 minutes, write what you are working on, and follow the study steps. Finish without leaving the app for bonus XP. New exam mode works like the real exam: flag questions, jump around, and see results only after you submit. Quiz and card goals now tick your daily quests by themselves.",
+ "apk": 11,
+ "apk_note": "Adds a daily study reminder and a notification when your focus session ends. Includes the Focus flow and exam mode."
 }

@@ -123,11 +123,30 @@ public class MainActivity extends Activity {
             catch (Exception e) { return ""; }
         }
 
+        /** Daily study reminder at h:m (on=false turns it off). */
+        @JavascriptInterface
+        public void setReminder(boolean on, int h, int m) {
+            if (on) askNotify();
+            Reminders.setDaily(MainActivity.this, on, h, m);
+        }
+
+        /** Notification when a focus session ends (0 cancels). */
+        @JavascriptInterface
+        public void focusAt(double whenMs) {
+            if (whenMs > 0) askNotify();
+            Reminders.focusAt(MainActivity.this, (long) whenMs);
+        }
+
         /** Downloads a new APK, then opens Android's installer. */
         @JavascriptInterface
         public void downloadApk(String url) {
             runOnUiThread(() -> startDownload(url));
         }
+    }
+
+    private void askNotify() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            runOnUiThread(() -> requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3));
     }
 
     private void startDownload(String url) {
