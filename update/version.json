@@ -1,6 +1,6 @@
 {
- "v": 10,
- "note": "Removing a course now removes it on all your synced devices, and updated courses sync too.",
+ "v": 11,
+ "note": "Cleaner Content card on the Map: lessons, questions and cards as bubbles, plus when it was last updated.",
  "apk": 12,
  "apk_note": "Adds vibration on answers and swipes."
 }
