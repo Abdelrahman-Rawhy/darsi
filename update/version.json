@@ -1,6 +1,6 @@
 {
- "v": 11,
- "note": "Fresh design: a new Today card (goal ring, this week chart, stat tiles), quick chips on the Map, bubbles for content, and code that wraps on small screens.",
+ "v": 12,
+ "note": "New fonts: Fredoka for titles (softer and easier to read) and a proper Arabic font (Rubik) for Arabic text.",
  "apk": 12,
  "apk_note": "Adds vibration on answers and swipes."
 }
