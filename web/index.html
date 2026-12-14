@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LevelUp</title>
-<meta name="claude:search" content="LevelUp is a gamified study app for an AI and machine learning course. Learners walk a world map of sessions, read short lessons, answer exam-style multiple-choice quizzes, fight a timed boss exam, flip flashcards and tick off daily quests to earn XP, coins, levels and badges. It looks like a warm adventure game board in sand, teal and coral, like Duolingo or a coding bootcamp quest map.">
+<title>Darsi</title>
+<meta name="claude:search" content="Darsi is a gamified study app for an AI and machine learning course. Learners walk a world map of sessions, read short lessons, answer exam-style multiple-choice quizzes, fight a timed boss exam, flip flashcards and tick off daily quests to earn XP, coins, levels and badges. It looks like a warm adventure game board in sand, teal and coral, like Duolingo or a coding bootcamp quest map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ nav a.on{background:var(--coral);color:#fff}
 </style>
 <header>
   <div class="hud">
-    <a class="logo" href="#map">LevelUp</a>
+    <a class="logo" href="#map">Darsi</a>
     <span class="stat px" id="hLevel">LV 1</span>
     <div class="xpbar" title="XP to next level"><i id="hBar"></i></div>
     <span class="stat px" id="hXp">0 XP</span>
@@ -185,14 +185,14 @@ textarea{width:100%;min-height:90px;border-radius:10px;border:2px solid var(--li
 footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
 </style>
 <div id="toast" role="status"></div>
-<footer><a href="https://github.com/Abdelrahman-Rawhy/levelup" style="color:inherit">LevelUp on GitHub</a> · open source (MIT) · sound effects only, no music · <button class="ghost" id="sfxBtn" style="min-height:36px;font-size:13px">Sound: on</button></footer>
+<footer><a href="https://github.com/Abdelrahman-Rawhy/darsi" style="color:inherit">Darsi on GitHub</a> · open source (MIT) · sound effects only, no music · <button class="ghost" id="sfxBtn" style="min-height:36px;font-size:13px">Sound: on</button></footer>
 
 <script>
 {
 /* ---------- content (lessons, questions, flashcards live in content/content.json) ---------- */
 const BUNDLED=/*CONTENT*/null/*END*/;
-const REMOTE='https://raw.githubusercontent.com/Abdelrahman-Rawhy/levelup/main/content/content.json';
-const CKEY='levelUp.content';
+const REMOTE='https://raw.githubusercontent.com/Abdelrahman-Rawhy/darsi/main/content/content.json';
+const CKEY='darsi.content';
 let DATA=BUNDLED;
 try{const c=JSON.parse(localStorage.getItem(CKEY)||'null');if(c&&(!DATA||c.updated>=DATA.updated))DATA=c}catch(e){}
 let COURSE,T,NODES,LESSONS,Q,QID,IDX,CARDS,DAILY;
@@ -210,7 +210,7 @@ const PTS=[0,1,2,3,5],LVN=['','Easy','Medium','Hard','Extreme'];
 const BADGES=[['first','First blood','Answer your first question right',s=>s.right>=1],['ten','On a roll','10 right answers',s=>s.right>=10],['fifty','Half century','50 right answers',s=>s.right>=50],['boss','Boss slayer','Score 60% or more on a boss exam',s=>s.bossBest>=60],['boss80','Exam ready','Score 80% or more on a boss exam',s=>s.bossBest>=80],['map','Explorer','Read 6 lessons',s=>Object.keys(s.learned).length>=6],['allmap','Cartographer','Read 12 lessons',s=>Object.keys(s.learned).length>=12],['rev','Revenge served','Clear 5 questions from the Revenge deck',s=>s.cleared>=5],['streak3','Warming up','3-day streak',s=>s.streak.n>=3],['streak7','Unstoppable','7-day streak',s=>s.streak.n>=7],['cards','Card shark','Move 15 flashcards to box 3',s=>Object.values(s.boxes).filter(b=>b>=3).length>=15],['caught','Caught up','Check off every session in the tracker',s=>COURSE&&COURSE.tracker.items.length>0&&COURSE.tracker.items.every(x=>s.track[COURSE.id+':'+x[0]])]];
 
 /* ---------- state ---------- */
-const KEY='levelUp.v1';
+const KEY='darsi.v1';
 const fresh=()=>({xp:0,coins:0,right:0,wrong:0,learned:{},topic:{},rev:{},cleared:0,boxes:{},daily:{},track:{},eng:{},custom:[],bossBest:0,streak:{n:0,last:''},sfx:true,course:''});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}

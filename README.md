@@ -1,6 +1,8 @@
-# LevelUp
+# Darsi (درسي)
 
-**Study like it's a game.** LevelUp turns a course into a map you walk through: read a short lesson, beat its quiz, fight a timed boss exam, and earn XP, coins, streaks and badges along the way. Every question you get wrong goes into a Revenge deck until you beat it twice.
+*Darsi* means "my lesson" in Arabic.
+
+**Study like it's a game.** Darsi turns a course into a map you walk through: read a short lesson, beat its quiz, fight a timed boss exam, and earn XP, coins, streaks and badges along the way. Every question you get wrong goes into a Revenge deck until you beat it twice.
 
 It's a free, open-source Android app. It works offline, and new lessons download by themselves, so you don't need to reinstall anything.
 
@@ -17,7 +19,7 @@ It's a free, open-source Android app. It works offline, and new lessons download
 
 ## Download
 
-1. Open [**Releases**](https://github.com/Abdelrahman-Rawhy/levelup/releases/latest) and download `LevelUp.apk`.
+1. Open [**Releases**](https://github.com/Abdelrahman-Rawhy/darsi/releases/latest) and download `Darsi.apk`.
 2. Open it on your Android phone. If Android asks, allow installs from your browser or files app.
 3. To update, install the new APK over the old one. Your progress stays.
 
@@ -40,7 +42,7 @@ The app uses sound effects only, with no music, and you can turn them off.
 
 ## The starter course
 
-LevelUp ships with **AI & Machine Learning**: Python basics, NumPy, Pandas, plotting, preprocessing, linear and logistic regression, SVM, decision trees, random forests and ensembles. That's 74 questions and 40 flashcards. Every question was written for this app.
+Darsi ships with **AI & Machine Learning**: Python basics, NumPy, Pandas, plotting, preprocessing, linear and logistic regression, SVM, decision trees, random forests and ensembles. That's 74 questions and 40 flashcards. Every question was written for this app.
 
 ## Add your own course
 
@@ -111,7 +113,7 @@ Please write questions in your own words. Don't copy questions from real exams o
 
 ## A note on signing
 
-The signing key (`app/levelup.keystore`) is in the repo on purpose, so GitHub Actions can sign every build the same way and updates install over the old app. That's fine for a free study app, but it means anyone could sign an APK that looks like LevelUp. **Only install APKs from this repo's Releases page.**
+The signing key (`app/darsi.keystore`) is in the repo on purpose, so GitHub Actions can sign every build the same way and updates install over the old app. That's fine for a free study app, but it means anyone could sign an APK that looks like Darsi. **Only install APKs from this repo's Releases page.**
 
 ## License
 

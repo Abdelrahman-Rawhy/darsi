@@ -34,16 +34,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk LevelUp.apk
+          cp app/build/outputs/apk/release/app-release.apk Darsi.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: LevelUp 1.${{ github.run_number }}
+          name: Darsi 1.${{ github.run_number }}
           make_latest: true
-          files: LevelUp.apk
+          files: Darsi.apk
           body: |
-            Download **LevelUp.apk** below and open it on your Android phone.
+            Download **Darsi.apk** below and open it on your Android phone.
             Updating? Install it over the old app. Your XP and progress stay.
             New lessons don't need a new APK: the app downloads them when you open it.

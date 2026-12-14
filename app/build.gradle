@@ -1,9 +1,9 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.rajol.levelup'
+    namespace 'com.rajol.darsi'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.rajol.levelup'
+        applicationId 'com.rajol.darsi'
         minSdk 24
         targetSdk 35
         versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
@@ -11,10 +11,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file('levelup.keystore')
-            storePassword 'levelup123'
-            keyAlias 'levelup'
-            keyPassword 'levelup123'
+            storeFile file('darsi.keystore')
+            storePassword 'darsi123'
+            keyAlias 'darsi'
+            keyPassword 'darsi123'
         }
     }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
