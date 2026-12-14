@@ -1,6 +1,6 @@
 {
  "v": 2,
  "note": "Darsi now updates itself. New features and lessons download in the background, and big updates install from inside the app.",
- "apk": 7,
- "apk_note": "This version can update itself, just like Yawmi. It also keeps the app below the notch."
+ "apk": 8,
+ "apk_note": "Fixes the crash when the app opens. This version can update itself, just like Yawmi, and stays below the notch."
 }
