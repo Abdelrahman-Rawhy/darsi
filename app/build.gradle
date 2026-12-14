@@ -17,6 +17,15 @@ android {
             keyPassword 'darsi123'
         }
     }
+    /* Two versions from the same code, same key, same app id:
+       github = what friends install from GitHub (updates itself),
+       play   = for the Google Play Store (Play does the updates). */
+    flavorDimensions 'store'
+    productFlavors {
+        github { dimension 'store'; buildConfigField 'boolean', 'SELF_UPDATE', 'true' }
+        play { dimension 'store'; buildConfigField 'boolean', 'SELF_UPDATE', 'false' }
+    }
+    buildFeatures { buildConfig true }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }

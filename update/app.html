@@ -559,12 +559,13 @@ $('updBtn').onclick=manualCheck;
 $('sfxBtn').onclick=()=>{S.sfx=!S.sfx;save();$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off')};$('sfxBtn').textContent='Sound: '+(S.sfx?'on':'off');
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=13;
+const APP_VERSION=14;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/darsi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
  return fetch('https://raw.githubusercontent.com/Abdelrahman-Rawhy/darsi/main/update/'+f+'?t='+Date.now(),{cache:'no-store'})}
+const isPlay=()=>{try{return !!(NATIVE&&NATIVE.store&&NATIVE.store()==='play')}catch(e){return false}};
 const nativeCode=()=>{try{return NATIVE?+NATIVE.versionCode():0}catch(e){return 0}};
 function banner(id,title,note,btn,act){let b=$(id);if(b)b.remove();b=document.createElement('div');b.id=id;b.className='upd';
  b.innerHTML='<b>'+esc(title)+'</b>'+(note?'<p>'+esc(note)+'</p>':'')+'<p class="st" id="'+id+'St"></p><div class="row" style="margin-top:8px"><button class="ghost" data-x>Later</button><button class="hot" data-go>'+esc(btn)+'</button></div>';
@@ -575,7 +576,7 @@ window.darsiApkState=s=>{const t=$('apkBoxSt'),go=document.querySelector('#apkBo
  if(t)t.textContent=m[s]||'';if(go&&(s==='failed'||s==='denied')){go.disabled=false;go.textContent='Try again'}};
 async function checkUpdate(manual){if(!IS_APP)return 'web';
  try{const j=await (await updFetch('version.json')).json();
-  if(NATIVE&&j.apk&&nativeCode()<j.apk){showApkUpdate(j);return 'apk'}
+  if(NATIVE&&j.apk&&nativeCode()<j.apk&&!isPlay()){showApkUpdate(j);return 'apk'}
   const have=Math.max(APP_VERSION,+localStorage.getItem('darsi.appV')||0);
   if(j.v>have){const x=await (await updFetch('app.html')).text();if(!x.includes('APP_VERSION='+j.v+';'))throw 0;
    try{localStorage.setItem('darsi.appHtml',x);localStorage.setItem('darsi.appV',String(j.v))}catch(e){throw 0}
@@ -811,6 +812,7 @@ async function token(){if(!AUTH)throw new Error('signed out');if(Date.now()<AUTH
  const j=await r.json();if(!r.ok){AUTH=null;saveAuth();throw new Error('Please sign in again')}setAuth(j);return AUTH.id}
 const docUrl=p=>'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/users/'+AUTH.uid+'/'+p;
 async function fsGet(p){const r=await fetch(docUrl(p),{headers:{Authorization:'Bearer '+await token()}});if(r.status===404)return null;if(!r.ok)throw new Error('Cloud read failed ('+r.status+')');const j=await r.json();return j.fields||{}}
+async function fsDel(p){const r=await fetch(docUrl(p),{method:'DELETE',headers:{Authorization:'Bearer '+await token()}});if(!r.ok&&r.status!==404)throw new Error('Cloud delete failed ('+r.status+')')}
 async function fsSet(p,fields){const r=await fetch(docUrl(p),{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok)throw new Error('Cloud save failed ('+r.status+')')}
 function mergeState(a,b){/* a = this device, b = cloud. Never lose progress: take the best of both. */
  const o={...(+(b.mt||0)>+(a.mt||0)?b:a)};
@@ -847,7 +849,12 @@ async function syncNow(manual){if(!AUTH||!FB_READY()||syncing)return;syncing=tru
  catch(e){syncErr=e.message||'Sync failed';if(manual)toast(syncErr)}finally{syncing=false;hud();if(location.hash==='#settings')renderSync();else route()}}
 function renderSync(){const b=$('syncBox');if(!b)return;
  if(!FB_READY()){b.innerHTML='<p style="color:var(--mute)">Coming in the next update.</p>';return}
- if(AUTH){b.innerHTML='<p>Signed in as <b>'+esc(AUTH.email||'')+'</b></p><p style="color:var(--mute);font-size:14px">'+(syncing?'Syncing…':lastSync?'Last sync: '+new Date(lastSync).toLocaleString():'Not synced yet')+(syncErr?'<br><span style="color:var(--coral)">'+esc(syncErr)+'</span>':'')+'</p><div class="row"><button id="syncGo">Sync now</button><button class="ghost" id="syncOut">Sign out</button></div>';
+ if(AUTH){b.innerHTML='<p>Signed in as <b>'+esc(AUTH.email||'')+'</b></p><p style="color:var(--mute);font-size:14px">'+(syncing?'Syncing…':lastSync?'Last sync: '+new Date(lastSync).toLocaleString():'Not synced yet')+(syncErr?'<br><span style="color:var(--coral)">'+esc(syncErr)+'</span>':'')+'</p><div class="row"><button id="syncGo">Sync now</button><button class="ghost" id="syncOut">Sign out</button></div><div class="row"><button class="ghost" id="syncDel" style="color:var(--coral)">Delete my account</button></div><p id="delMsg" style="color:var(--mute);font-size:13px;margin:4px 0 0">Deletes your account and everything synced to it. Progress on this phone stays.</p>';
+  $('syncDel').onclick=async function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to delete forever';return}this.disabled=true;$('delMsg').textContent='Deleting…';
+   try{const pf=await fsGet('data/packs');const ids=pf&&pf.ids?JSON.parse(pf.ids.stringValue||'[]'):[];
+    for(const id of ids)await fsDel('packs/'+encodeURIComponent(id));await fsDel('data/packs');await fsDel('data/state');
+    await idCall('accounts:delete',{idToken:await token()});AUTH=null;saveAuth();localStorage.removeItem('darsi.upv');renderSync();toast('Account deleted. Your progress stays on this phone.')}
+   catch(e){this.disabled=false;$('delMsg').style.color='var(--coral)';$('delMsg').textContent=(e.message||'Could not delete')+'. If it says to sign in again, sign out, sign in, then try again.'}};
   $('syncGo').onclick=()=>syncNow(true);$('syncOut').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='Tap again to sign out';return}AUTH=null;saveAuth();renderSync();toast('Signed out. Your progress stays on this phone.')};return}
  b.innerHTML='<p style="color:var(--mute);margin-top:0">Sign in to keep your XP, cards and courses on all your devices. Optional: Darsi works fine without it.</p><label class="tasklbl">Email<input id="sEmail" type="email" autocomplete="email" inputmode="email"></label><label class="tasklbl" style="margin-top:10px">Password<input id="sPass" type="password" autocomplete="current-password" minlength="6"></label><div class="row"><button id="sIn">Sign in</button><button class="ghost" id="sUp">Create account</button><button class="ghost" id="sForgot">Forgot password</button></div><p id="sMsg" style="font-weight:800;color:var(--coral)"></p>';
  const go=async(path,btn)=>{const email=$('sEmail').value.trim(),password=$('sPass').value;$('sMsg').textContent='';btn.disabled=true;

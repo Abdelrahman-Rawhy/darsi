@@ -137,9 +137,14 @@ public class MainActivity extends Activity {
             Reminders.focusAt(MainActivity.this, (long) whenMs);
         }
 
-        /** Downloads a new APK, then opens Android's installer. */
+        /** "github" or "play": the Play version never installs APKs itself. */
+        @JavascriptInterface
+        public String store() { return BuildConfig.SELF_UPDATE ? "github" : "play"; }
+
+        /** Downloads a new APK, then opens Android's installer (GitHub version only). */
         @JavascriptInterface
         public void downloadApk(String url) {
+            if (!BuildConfig.SELF_UPDATE) return;
             runOnUiThread(() -> startDownload(url));
         }
     }

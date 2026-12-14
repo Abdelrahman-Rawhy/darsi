@@ -1,6 +1,6 @@
 {
- "v": 13,
- "note": "Discipline update: a daily minimum (10 questions or 15 min) now keeps your streak, one streak freeze a week, a study-time shortcut, and an honest weekly report.",
+ "v": 14,
+ "note": "Delete my account button in Settings (needed for the Play Store), and the app is ready for a Google Play version.",
  "apk": 12,
  "apk_note": "Adds vibration on answers and swipes."
 }
