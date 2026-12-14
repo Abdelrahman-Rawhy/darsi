@@ -13,6 +13,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider android:name=".ShareFiles" android:authorities="${applicationId}.share"
+            android:exported="false" android:grantUriPermissions="true" />
         <receiver android:name=".StreakWidget" android:exported="false" android:label="Darsi streak">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

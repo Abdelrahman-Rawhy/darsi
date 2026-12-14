@@ -1,6 +1,6 @@
 {
- "v": 27,
- "note": "Arabic interface, Anki pictures and sounds.",
- "apk": 20,
- "apk_note": "New: home screen widget (streak + daily minimum), pictures and sounds in Anki cards, and Arabic interface (Settings → Language)."
+ "v": 28,
+ "note": "Exam countdown, Pomodoro breaks and a streak card you can share.",
+ "apk": 21,
+ "apk_note": "New: share your streak card to WhatsApp, Instagram or any app."
 }

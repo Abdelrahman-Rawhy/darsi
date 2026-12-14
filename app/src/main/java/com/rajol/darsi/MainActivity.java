@@ -137,6 +137,27 @@ public class MainActivity extends Activity {
             Reminders.focusAt(MainActivity.this, (long) whenMs);
         }
 
+        /** Shares a PNG (base64) through Android's share menu: WhatsApp, Instagram, Telegram, anything. */
+        @JavascriptInterface
+        public void shareImage(String b64) {
+            try {
+                byte[] png = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                dir.mkdirs();
+                java.io.File f = new java.io.File(dir, "darsi-streak.png");
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(png); }
+                Uri uri = androidx_like_uri(f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("image/png")
+                        .putExtra(Intent.EXTRA_STREAM, uri)
+                        .putExtra(Intent.EXTRA_TEXT, "My Darsi streak \uD83D\uDD25 darsi.abdelrahmanrawhy.com")
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                send.setClipData(android.content.ClipData.newRawUri("", uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, "Share your streak")));
+            } catch (Exception e) {
+                js("window.toast&&toast('Could not share')");
+            }
+        }
+
         /** Sends today's numbers to the home screen widget. */
         @JavascriptInterface
         public void widget(String day, int streak, int q, int minQ, int min, int minMin, boolean met) {
@@ -153,6 +174,11 @@ public class MainActivity extends Activity {
             if (!BuildConfig.SELF_UPDATE) return;
             runOnUiThread(() -> startDownload(url));
         }
+    }
+
+    /** content:// link to a file in cache/share, served by ShareFiles (no extra libraries). */
+    private Uri androidx_like_uri(java.io.File f) {
+        return Uri.parse("content://" + getPackageName() + ".share/" + f.getName());
     }
 
     private void askNotify() {
