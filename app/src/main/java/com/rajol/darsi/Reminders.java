@@ -53,7 +53,7 @@ public class Reminders extends BroadcastReceiver {
                     new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);
-            b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFF2B632).setContentTitle(title).setContentText(text)
+            b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFFF5A3C).setContentTitle(title).setContentText(text)
                     .setContentIntent(open).setAutoCancel(true);
             c.getSystemService(NotificationManager.class).notify(id, b.build());
         } catch (Exception ignored) {}
