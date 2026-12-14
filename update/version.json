@@ -1,6 +1,6 @@
 {
- "v": 14,
- "note": "Delete my account button in Settings (needed for the Play Store), and the app is ready for a Google Play version.",
- "apk": 12,
- "apk_note": "Adds vibration on answers and swipes."
+ "v": 15,
+ "note": "New Darsi logo in the app.",
+ "apk": 14,
+ "apk_note": "New app icon (the Darsi path), a Darsi notification icon, and a Delete my account button."
 }
