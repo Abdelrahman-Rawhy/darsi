@@ -1,6 +1,6 @@
 {
- "v": 23,
- "note": "Safer pages: if a page fails to load, you see a Reload button instead of a blank screen.",
+ "v": 24,
+ "note": "Web: Me and Settings in the top menu.",
  "apk": 18,
  "apk_note": "New orange icon in the app's button color."
 }

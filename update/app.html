@@ -66,7 +66,7 @@ nav a.on{background:var(--coral);color:#fff}
     <span class="stat px" id="hStreak">0 day streak</span>
   </div>
   <nav id="nav">
-    <a href="#focus">Focus</a><a href="#map">Map</a><a href="#quiz">Quiz</a><a href="#boss">Boss exam</a><a href="#revenge">Revenge</a><a href="#cards">Flashcards</a><a href="#quests">Quests</a><a href="#library">Courses</a><a href="#badges">Badges</a>
+    <a href="#focus">Focus</a><a href="#map">Map</a><a href="#quiz">Quiz</a><a href="#boss">Boss exam</a><a href="#revenge">Revenge</a><a href="#cards">Flashcards</a><a href="#quests">Quests</a><a href="#library">Courses</a><a href="#badges">Me</a><a href="#settings">Settings</a>
   </nav>
 </header>
 
@@ -591,7 +591,7 @@ $('updBtn').onclick=manualCheck;
 
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=23;
+const APP_VERSION=24;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
@@ -901,7 +901,7 @@ window.__qa=()=>({COURSE,Q,NODES,CARDS,ex});/* read-only peek for automated test
 function route(){let h=(location.hash||'#focus').slice(1);if(!S.onboarded&&h!=='welcome'&&h!=='library'){h='welcome'}let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}
 if(!document.getElementById('v-'+view))view='focus';document.body.classList.toggle('onb',view==='welcome');
 document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='v-'+view));
-document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(view==='lesson'?'map':view)));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(view==='lesson'?'map':view==='report'?'focus':view)));
 document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({revenge:'quiz',boss:'quiz',lesson:'map',library:'badges',settings:'badges',report:'focus'}[view]||view)));
 if(view!=='boss'&&boss){clearInterval(boss.tm);boss=null}
 try{({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary,focus:renderFocus,settings:renderSettings,welcome:renderWelcome,report:renderReport})[view]();}catch(e){console.error('Darsi render failed',view,e);const v=document.getElementById('v-'+view);if(v)v.insertAdjacentHTML('afterbegin','<div class="card" style="margin:16px"><b>Something went wrong on this page.</b><p style="color:var(--mute)">'+esc(String(e&&e.message||e))+'</p><button onclick="location.reload()">Reload</button></div>')}window.scrollTo(0,0)}
