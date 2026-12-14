@@ -30,6 +30,8 @@ Android 7.0 or newer.
 | Part | What it does |
 | --- | --- |
 | **Focus** | The app opens here. Pick 25, 50, 60 or 90 minutes, write what you're working on, and follow the study steps (cards due, next lesson, 10 questions, Revenge deck). Leaving the app is counted; finish without leaving for bonus XP. You get a notification when the session ends. |
+| **Daily minimum and streak** | Your streak only grows on days you hit your minimum: 10 questions or 15 focused minutes (change it in Settings). One streak freeze a week saves you if you miss a single day. |
+| **Weekly report** | An honest look at the last 7 days: days you hit the minimum, minutes, questions, right answers, your weakest topics, and how it compares with the week before. No fake praise. |
 | **Map** | Every topic is a stop on a winding path. Done stops turn gold, and the next one pulses. |
 | **Lessons** | Short points plus one "exam trap" per topic: the mistake people make most. |
 | **Quiz** | Pick a topic and a level (Easy, Medium, Hard, Extreme). Rounds of 10, with "select all" questions and code-output questions. |
@@ -172,3 +174,7 @@ The signing key (`app/darsi.keystore`) is in the repo on purpose, so GitHub Acti
 ## License
 
 [MIT](LICENSE) © 2026 Abdelrahman Rawhy
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). No ads, no tracking.
