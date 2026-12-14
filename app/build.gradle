@@ -11,10 +11,13 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file('darsi.keystore')
-            storePassword 'darsi123'
+            // CI puts the real key here from GitHub secrets (DARSI_KEYSTORE_B64, DARSI_KEY_PASS).
+            // Without the secrets it falls back to the old key in the repo, so builds never break.
+            def ci = file('ci.keystore')
+            storeFile ci.exists() ? ci : file('darsi.keystore')
+            storePassword System.getenv('DARSI_KEY_PASS') ?: 'darsi123'
             keyAlias 'darsi'
-            keyPassword 'darsi123'
+            keyPassword System.getenv('DARSI_KEY_PASS') ?: 'darsi123'
         }
     }
     /* Two versions from the same code, same key, same app id:

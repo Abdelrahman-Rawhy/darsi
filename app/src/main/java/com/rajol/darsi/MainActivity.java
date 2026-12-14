@@ -137,6 +137,12 @@ public class MainActivity extends Activity {
             Reminders.focusAt(MainActivity.this, (long) whenMs);
         }
 
+        /** Sends today's numbers to the home screen widget. */
+        @JavascriptInterface
+        public void widget(String day, int streak, int q, int minQ, int min, int minMin, boolean met) {
+            StreakWidget.save(MainActivity.this, day, streak, q, minQ, min, minMin, met);
+        }
+
         /** "github" or "play": the Play version never installs APKs itself. */
         @JavascriptInterface
         public String store() { return BuildConfig.SELF_UPDATE ? "github" : "play"; }

@@ -392,7 +392,8 @@ const KEY='darsi.v1';
 const fresh=()=>({xp:0,coins:0,right:0,wrong:0,learned:{},topic:{},rev:{},cleared:0,boxes:{},daily:{},track:{},eng:{},custom:[],bossBest:0,streak:{n:0,last:''},sfx:true,course:''});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
-let saveT=0;const saveNow=()=>{clearTimeout(saveT);saveT=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let saveT=0;const saveNow=()=>{clearTimeout(saveT);saveT=0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pushWidget()};
+function pushWidget(){try{if(!window.DarsiNative||!DarsiNative.widget||typeof dayStat!=='function')return;const d=dayStat(),s=SET();DarsiNative.widget(d.d,streakNow(),d.q,s.minQ,d.min,s.minMin,minMet(d))}catch(e){}}
 const save=()=>{S.mt=Date.now();if(!saveT)saveT=setTimeout(saveNow,400);if(window.syncSoon)syncSoon()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});addEventListener('pagehide',saveNow);
 useContent();

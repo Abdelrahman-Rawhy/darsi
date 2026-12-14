@@ -32,7 +32,15 @@ jobs:
       - name: Put the content inside the app (works offline)
         run: python3 tools/bundle.py
 
+      - name: Use the signing key from secrets (if set)
+        env:
+          KS: ${{ secrets.DARSI_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > app/ci.keystore; echo "Using the key from secrets"; else echo "No secret set: using the repo key"; fi
+
       - name: Build signed APK
+        env:
+          DARSI_KEY_PASS: ${{ secrets.DARSI_KEY_PASS }}
         run: |
           chmod +x gradlew
           ./gradlew assembleGithubRelease bundlePlayRelease --no-daemon --stacktrace
