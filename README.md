@@ -50,7 +50,16 @@ Darsi ships with **AI & Machine Learning**: Python basics, NumPy, Pandas, plotti
 Open **Me → Courses** in the app:
 
 - **Get more courses** lists the packs in [`packs/`](packs/). Tap **Add**, and the course appears with its own map, quiz, flashcards and tracker.
-- **Import** takes a Darsi course file (`.json`) or flashcards as text. In Anki, use **File → Export → Notes in Plain Text**. Darsi reads one card per line, with front and back split by a Tab, a semicolon or a comma.
+- **Import** opens the popular flashcard formats right on the phone, even offline:
+
+  | Format | From |
+  | --- | --- |
+  | `.apkg`, `.colpkg` | Anki decks, old and new formats. Cloze cards become one card per gap. |
+  | `.xlsx` | Excel or Google Sheets: front in column A, back in column B |
+  | `.csv`, `.tsv`, `.txt` | Quizlet, Anki "Notes in Plain Text", Brainscape: one card per line, split by a Tab, semicolon or comma |
+  | `.json` | Darsi course files |
+
+  Images and sounds inside Anki decks aren't shown yet (they appear as `[image]`).
 - **Copy** on any course gives you its file, so you can share it with a friend.
 
 To publish a new pack: add `packs/your-course.json` (same format as a course in `content.json`, plus a `version`), list it in `packs/index.json`, and run `python3 tools/check_content.py`.
@@ -103,7 +112,8 @@ web/index.html            the whole app: one HTML file with its CSS and JavaScri
 update/version.json       version numbers and "what's new" notes for self-updates
 update/app.html           the built app that installed phones download (made by bundle.py)
 tools/bundle.py           builds the app page with the content inside, plus the boot loader
-tools/check_content.py    checks content.json
+tools/check_content.py    checks content.json and the course packs
+app/src/main/assets/lib/  sql.js, JSZip and fzstd, used to read Anki and Excel files offline (MIT)
 app/                      a small Android wrapper that shows the page in a WebView
 .github/workflows/        builds the APK and checks the content
 ```

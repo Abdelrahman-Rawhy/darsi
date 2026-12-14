@@ -149,7 +149,7 @@ nav a.on{background:var(--coral);color:#fff}
 .flip{perspective:900px;height:260px;margin:10px 0}
 .flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .flip.on>div{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800}
+.face{white-space:pre-line;overflow:auto;position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800}
 .front{background:var(--teal);color:#fff}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.grades button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:4px;gap:2px}.grades small{font-weight:600;font-size:13px;opacity:.9}.grades .g0{background:var(--coral)}.grades .g1{background:#b9852a}.grades .g2{background:var(--teal)}.grades .g3{background:#2f6fd0}.back{background:var(--panel);border:2px solid var(--line);transform:rotateY(180deg);font-weight:600;font-size:18px}
 </style>
@@ -172,8 +172,8 @@ nav a.on{background:var(--coral);color:#fff}
   <div class="card"><h3>Your courses</h3><div class="clist" id="myCourses"></div></div>
   <div class="card" style="margin-top:16px"><h3>Get more courses</h3><div class="clist" id="storeCourses"><p style="color:var(--mute)">Loading…</p></div></div>
   <div class="card" style="margin-top:16px"><h3>Import</h3>
-    <p style="color:var(--mute);margin-top:0">A Darsi course file (.json), or flashcards as text: one card per line, front and back split by a Tab (Anki: Export → Notes in Plain Text), a semicolon or a comma.</p>
-    <label class="filebtn">Choose a file<input type="file" id="impFile" accept=".json,.txt,.tsv,.csv,application/json,text/plain,text/csv"></label>
+    <p style="color:var(--mute);margin-top:0">Works with <b>Anki decks</b> (.apkg, .colpkg), <b>Excel</b> (.xlsx: front in column A, back in column B), <b>Quizlet</b> and other exports (.csv, .tsv, .txt: one card per line, split by a Tab, semicolon or comma), and Darsi course files (.json).</p>
+    <label class="filebtn">Choose a file<input type="file" id="impFile" accept=".apkg,.colpkg,.xlsx,.json,.txt,.tsv,.csv"></label>
     <p style="margin:14px 0 6px;font-weight:800">Or paste it here</p>
     <input id="impName" placeholder="Course name (for flashcard text)" aria-label="Course name" style="width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;margin-bottom:8px">
     <textarea id="impText" aria-label="Paste a course or flashcards" placeholder="front&#9;back"></textarea>
@@ -456,6 +456,49 @@ async function manualCheck(){const b=$('updBtn');if(b){b.disabled=true;b.textCon
  if(b){b.disabled=false;b.textContent='Check for updates'}
  toast({none:'You have the newest version',error:'Could not check. Check your internet.',web:'Reload the page to get the newest version',apk:'A new app version is ready',ready:'Update downloaded'}[r]||'')}
 
+/* ---------- famous formats: Anki .apkg/.colpkg and Excel .xlsx (read on the phone, offline) ---------- */
+const LIBS={jszip:['lib/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],sql:['lib/sql-asm.js','https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js'],zstd:['lib/fzstd.js','https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js']};
+const libReady={jszip:()=>window.JSZip,sql:()=>window.initSqlJs,zstd:()=>window.fzstd};
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function need(k){if(libReady[k]())return;for(const src of LIBS[k]){try{await loadScript(src);if(libReady[k]())return}catch(e){}}throw new Error('Could not load the '+k+' reader. Check your internet.')}
+function cleanHtml(x){x=String(x||'').replace(/\[sound:[^\]]*\]/g,'').replace(/<img[^>]*>/gi,' [image] ').replace(/<br\s*\/?>|<\/(div|p|li|tr|h\d)>/gi,'\n');
+ const t=new DOMParser().parseFromString(x,'text/html').body.textContent||'';return t.replace(/[ \t ]+/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+function clozeCards(text,extra){const nums=[...new Set([...text.matchAll(/\{\{c(\d+)::/g)].map(m=>m[1]))];const out=[];
+ for(const n of nums){const front=text.replace(/\{\{c(\d+)::(.*?)(?:::(.*?))?\}\}/g,(m,c,a,hint)=>c===n?'[ '+(hint||'…')+' ]':a);
+  const back=text.replace(/\{\{c(\d+)::(.*?)(?:::(.*?))?\}\}/g,(m,c,a)=>c===n?'【'+a+'】':a);out.push([cleanHtml(front),cleanHtml(back)+(extra?'\n'+cleanHtml(extra):'')])}return out}
+async function readAnki(buf){await need('jszip');const zip=await JSZip.loadAsync(buf);let bytes=null;
+ const f21b=zip.file('collection.anki21b'),f21=zip.file('collection.anki21'),f2=zip.file('collection.anki2');
+ if(f21b){await need('zstd');bytes=fzstd.decompress(await f21b.async('uint8array'))}else if(f21)bytes=await f21.async('uint8array');else if(f2)bytes=await f2.async('uint8array');else throw new Error('This file has no Anki collection inside');
+ await need('sql');const SQL=await initSqlJs();const db=new SQL.Database(bytes);
+ const rows=(db.exec('select flds from notes')[0]||{values:[]}).values;let deck='';
+ try{const top=(db.exec('select did,count(*) n from cards group by did order by n desc limit 1')[0]||{values:[]}).values[0];
+  if(top){try{const r=db.exec('select name from decks where id='+(+top[0]));if(r[0])deck=String(r[0].values[0][0])}catch(e){}
+   if(!deck){try{const r=db.exec('select decks from col');if(r[0]){const d=JSON.parse(r[0].values[0][0]);deck=(d[String(top[0])]||{}).name||''}}catch(e){}}}}catch(e){}
+ db.close();deck=deck.replace(/\u001f/g,' › ').replace(/::/g,' › ');
+ const cards=[];for(const [flds] of rows){const f=String(flds).split('\u001f');
+  if(/\{\{c\d+::/.test(f[0]))cards.push(...clozeCards(f[0],f[1]));
+  else{const front=cleanHtml(f[0]),back=cleanHtml(f.slice(1).find(x=>cleanHtml(x))||'');if(front&&back)cards.push([front,back])}
+  if(cards.length>=20000)break}
+ if(!cards.length&&rows.length===1)throw new Error('This deck needs a newer Anki export. In Anki choose "Support older Anki versions" when exporting.');
+ return {cards,deck}}
+async function readXlsx(buf){await need('jszip');const zip=await JSZip.loadAsync(buf),X=s=>new DOMParser().parseFromString(s,'application/xml');
+ const ss=zip.file('xl/sharedStrings.xml')?[...X(await zip.file('xl/sharedStrings.xml').async('string')).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ const sheetName=Object.keys(zip.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];if(!sheetName)throw new Error('No sheet found');
+ const doc=X(await zip.file(sheetName).async('string')),cards=[];
+ for(const row of doc.getElementsByTagName('row')){const vals=[];for(const c of row.getElementsByTagName('c')){const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+   let val=t==='s'?ss[+(v&&v.textContent)]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):(v?v.textContent:'');val=String(val||'').trim();if(val)vals.push(val)}
+  if(vals.length>=2)cards.push([vals[0],vals.slice(1).join(' · ')])}
+ if(cards.length&&/^(front|term|question|word|q)$/i.test(cards[0][0]))cards.shift();return cards}
+async function importFile(f){const name=f.name.replace(/\.[^.]+$/,''),ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(f.size>60*1024*1024){toast('That file is too big (max 60 MB)');return}
+ if(['apkg','colpkg','xlsx'].includes(ext)){$('impMsg').textContent='Reading '+f.name+'…';
+  try{const buf=await f.arrayBuffer();let cards,deck='';if(ext==='xlsx')cards=await readXlsx(buf);else({cards,deck}=await readAnki(buf));
+   if(!cards.length){$('impMsg').textContent='No cards found in this file.';return}
+   const o=addPack({id:'deck-'+Date.now().toString(36),name:(deck&&deck!=='Default'?deck:name).slice(0,80),subtitle:'Imported from '+f.name,flashcards:cards},true);
+   if(o){$('impMsg').textContent='Imported '+cards.length+' cards from '+f.name;toast('Imported '+cards.length+' cards');useCourse(o.id)}}
+  catch(e){$('impMsg').textContent=(e&&e.message)||'Could not read this file.';toast('Could not read this file')}return}
+ importText(await f.text(),name)}
+
 /* ---------- courses library ---------- */
 const PACK_BASE='packs/';
 function useCourse(id){S.course=id;save();useContent();cq=null;toast('Now studying: '+COURSE.name);renderLibrary()}
@@ -479,7 +522,7 @@ function renderLibrary(){
   box.innerHTML=j.packs.map(p=>{const have=PACKS[p.id];const old=have&&String(have.version)!==String(p.version);return '<div class="citem"><div class="grow"><b>'+esc(p.name)+'</b><small>'+esc(p.subtitle||'')+'</small><small>'+(+p.questions||0)+' questions · '+(+p.cards||0)+' cards</small></div>'+(have&&!old?'<span class="pill">Added</span>':'<button data-pack="'+esc(p.file)+'">'+(old?'Update':'Add')+'</button>')+'</div>'}).join('')||'<p>No courses yet.</p>';
   box.querySelectorAll('[data-pack]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Adding…';try{const c=await (await packFetch(b.dataset.pack)).json();const o=addPack(c);if(o)useCourse(o.id)}catch(e){b.disabled=false;b.textContent='Try again';toast('Could not download. Check your internet.')}})}).catch(()=>{$('storeCourses').innerHTML='<p style="color:var(--mute)">Could not load the course list. Check your internet.</p>'})}
 $('impBtn').onclick=()=>importText($('impText').value,$('impName').value.trim());
-$('impFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{importText(rd.result,f.name.replace(/\.[^.]+$/,''));e.target.value=''};rd.readAsText(f)};
+$('impFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;await importFile(f);e.target.value=''};
 
 /* ---------- router ---------- */
 function route(){let h=(location.hash||'#map').slice(1);let view=h,arg='';if(h.startsWith('lesson-')){view='lesson';arg=h.slice(7)}

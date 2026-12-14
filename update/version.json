@@ -1,6 +1,6 @@
 {
- "v": 4,
- "note": "Flashcards now work like Anki: tap to see the answer, then pick Again, Hard, Good or Easy, and each card comes back at the right time. New Courses screen: switch courses, add the McKinsey Forward course, or import your own course or Anki flashcards (Export → Notes in Plain Text).",
- "apk": 9,
- "apk_note": "Lets you pick files on your phone to import courses and Anki flashcards. Also includes the newest Anki-style flashcards and Courses screen."
+ "v": 5,
+ "note": "Import the famous flashcard formats: Anki decks (.apkg, .colpkg), Excel (.xlsx), and Quizlet or other text exports (.csv, .tsv, .txt). Go to Me, then Courses, then Choose a file.",
+ "apk": 10,
+ "apk_note": "Opens Anki decks and Excel files right on your phone, even offline."
 }

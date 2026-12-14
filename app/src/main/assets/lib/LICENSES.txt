@@ -1,0 +1,4 @@
+Third-party libraries used to read Anki and Excel files (all MIT-licensed):
+- sql.js 1.10.3   https://github.com/sql-js/sql.js       (MIT)
+- JSZip 3.10.1    https://github.com/Stuk/jszip            (MIT, dual-licensed with GPLv3)
+- fzstd 0.1.1     https://github.com/101arrowz/fzstd       (MIT)
