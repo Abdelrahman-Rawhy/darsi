@@ -1,6 +1,6 @@
 {
- "v": 20,
- "note": "Cleaner pages: the GitHub and sound line moved into Me → About Darsi.",
+ "v": 21,
+ "note": "Darsi icons in the app's colors replace the emojis.",
  "apk": 18,
  "apk_note": "New orange icon in the app's button color."
 }
