@@ -263,7 +263,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .flip.on>div{transform:rotateY(180deg)}
 .face{white-space:pre-line;overflow:auto;position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;font-weight:800}
-.front{background:var(--teal);color:#fff}
+.front{background:var(--teal);color:#fff}.face{flex-wrap:wrap}.face .cimg{flex-basis:100%;object-fit:contain;display:block;max-width:100%;max-height:160px;margin:8px auto;border-radius:10px}.face .csnd{min-height:36px;padding:0 12px;font-size:14px;margin:6px auto;display:inline-flex;gap:6px;align-items:center}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.grades button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:4px;gap:2px}.grades small{font-weight:600;font-size:13px;opacity:.9}.grades .g0{background:var(--coral)}.grades .g1{background:#b9852a}.grades .g2{background:var(--teal)}.grades .g3{background:#2f6fd0}.back{background:var(--panel);border:2px solid var(--line);transform:rotateY(180deg);font-weight:600;font-size:18px}
 </style>
 <section id="v-cards" class="view hide" style="padding:24px 0">
@@ -420,6 +420,7 @@ cards:'<rect x="3" y="6" width="12" height="15" rx="2.5" fill="#1f8f84" transfor
 check:'<circle cx="12" cy="12" r="9.5" fill="#1f8f84"/><path d="m7.6 12.3 3 3 5.8-6.2" stroke="#fffaf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 tick:'<path d="m5.5 12.5 4.2 4.2 8.8-9.4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 star:'<path d="m12 2.8 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="#f2b632" stroke="#ff5a3c" stroke-width="1.4" stroke-linejoin="round"/>',
+play:'<circle cx="12" cy="12" r="10" fill="#fffaf0"/><path d="M10 8v8l6-4z" fill="#ff5a3c"/>',
 bolt:'<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="#f2b632" stroke="#ff5a3c" stroke-width="1.4" stroke-linejoin="round"/>'
 };
 const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
@@ -553,8 +554,8 @@ function nextCard(){const box=$('cardBox');if(!CARDS.length){box.innerHTML='<p>T
   const m=$('moreNew');if(m)m.onclick=()=>{const k=COURSE.id+':'+dayNow();S.extraNew=[k,((S.extraNew&&S.extraNew[0]===k)?S.extraNew[1]:0)+10];save();cq=null;nextCard()};return}
  const c=CARDS[i],st=S.srs[ckey(c)],left=cq.due.length+cq.fresh.length+cq.again.length+1;
  const g=[0,1,2,3].map(n=>srsPlan(st,n).i);
- box.innerHTML='<div class="qhead"><span class="pill">'+(isNew?'New card':st&&st.i===0?'Learning':'Review')+'</span><span class="pill">'+left+' left today</span><span class="pill">'+st0.learned+' / '+CARDS.length+' learned</span></div><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card"><div><div class="face front">'+esc(c[0])+'</div><div class="face back">'+esc(c[1])+'</div></div></div><p id="flipHint" style="text-align:center;color:var(--mute);margin:6px 0 0">Tap the card to see the answer</p><div class="grades hide" id="grades">'+['Again','Hard','Good','Easy'].map((n,k)=>'<button data-g="'+k+'" class="g'+k+'"><b>'+n+'</b><small>'+ivlTxt(g[k])+'</small></button>').join('')+'</div>';
- const f=$('flip'),show=()=>{f.classList.add('on');$('grades').classList.remove('hide');$('flipHint').classList.add('hide');sfx('tick')};f.onclick=()=>{f.classList.contains('on')?f.classList.remove('on'):show()};f.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();show()}};
+ box.innerHTML='<div class="qhead"><span class="pill">'+(isNew?'New card':st&&st.i===0?'Learning':'Review')+'</span><span class="pill">'+left+' left today</span><span class="pill">'+st0.learned+' / '+CARDS.length+' learned</span></div><div class="flip" id="flip" tabindex="0" role="button" aria-label="Flip card"><div><div class="face front">'+cardHTML(c[0])+'</div><div class="face back">'+cardHTML(c[1])+'</div></div></div><p id="flipHint" style="text-align:center;color:var(--mute);margin:6px 0 0">Tap the card to see the answer</p><div class="grades hide" id="grades">'+['Again','Hard','Good','Easy'].map((n,k)=>'<button data-g="'+k+'" class="g'+k+'"><b>'+n+'</b><small>'+ivlTxt(g[k])+'</small></button>').join('')+'</div>';
+ hydrateMedia(box,COURSE.id);const f=$('flip'),show=()=>{f.classList.add('on');$('grades').classList.remove('hide');$('flipHint').classList.add('hide');sfx('tick')};f.onclick=()=>{f.classList.contains('on')?f.classList.remove('on'):show()};f.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();show()}};
  let sx=null,dx=0;f.addEventListener('pointerdown',e=>{if(!f.classList.contains('on'))return;sx=e.clientX;dx=0;f.setPointerCapture(e.pointerId)});
  f.addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;f.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';f.style.transition='none'});
  const endSwipe=()=>{if(sx===null)return;sx=null;f.style.transition='';f.style.transform='';if(Math.abs(dx)>80){const g=box.querySelector('[data-g="'+(dx>0?2:0)+'"]');if(g)g.click()}else if(Math.abs(dx)<6){f.classList.remove('on')}dx=0};
@@ -625,7 +626,7 @@ const LIBS={jszip:['lib/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/js
 const libReady={jszip:()=>window.JSZip,sql:()=>window.initSqlJs,zstd:()=>window.fzstd};
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function need(k){if(libReady[k]())return;for(const src of LIBS[k]){try{await loadScript(src);if(libReady[k]())return}catch(e){}}throw new Error('Could not load the '+k+' reader. Check your internet.')}
-function cleanHtml(x){x=String(x||'').replace(/\[sound:[^\]]*\]/g,'').replace(/<img[^>]*>/gi,' [image] ').replace(/<br\s*\/?>|<\/(div|p|li|tr|h\d)>/gi,'\n');
+function cleanHtml(x){x=String(x||'').replace(/\[sound:([^\]]*)\]/g,(m,n)=>' ⟦snd:'+n.trim()+'⟧ ').replace(/<img[^>]*?src=["']?([^"' >]+)["']?[^>]*>/gi,(m,n)=>' ⟦img:'+n+'⟧ ').replace(/<img[^>]*>/gi,' [image] ').replace(/<br\s*\/?>|<\/(div|p|li|tr|h\d)>/gi,'\n');
  const t=new DOMParser().parseFromString(x,'text/html').body.textContent||'';return t.replace(/[ \t ]+/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
 function clozeCards(text,extra){const nums=[...new Set([...text.matchAll(/\{\{c(\d+)::/g)].map(m=>m[1]))];const out=[];
  for(const n of nums){const front=text.replace(/\{\{c(\d+)::(.*?)(?:::(.*?))?\}\}/g,(m,c,a,hint)=>c===n?'[ '+(hint||'…')+' ]':a);
@@ -644,7 +645,22 @@ async function readAnki(buf){await need('jszip');const zip=await JSZip.loadAsync
   else{const front=cleanHtml(f[0]),back=cleanHtml(f.slice(1).find(x=>cleanHtml(x))||'');if(front&&back)cards.push([front,back])}
   if(cards.length>=20000)break}
  if(!cards.length&&rows.length===1)throw new Error('This deck needs a newer Anki export. In Anki choose "Support older Anki versions" when exporting.');
- return {cards,deck}}
+ /* media: the "media" file maps zip entries ("0","1"…) to file names */
+ const media={};let total=0;
+ try{const mf=zip.file('media');if(mf){let raw=await mf.async('uint8array'),map=null;
+   try{map=JSON.parse(new TextDecoder().decode(raw))}catch(e){}
+   if(map){const used=new Set();for(const c of cards)for(const t of c)for(const m of String(t).matchAll(/⟦(?:img|snd):([^⟧]+)⟧/g))used.add(m[1]);
+    for(const [entry,name] of Object.entries(map)){if(!used.has(name))continue;const zf=zip.file(entry);if(!zf)continue;let b=await zf.async('uint8array');
+     if(b[0]===0x28&&b[1]===0xb5&&b[2]===0x2f&&b[3]===0xfd){try{await need('zstd');b=fzstd.decompress(b)}catch(e){continue}}
+     total+=b.length;if(total>80*1024*1024)break;media[name]=new Blob([b],{type:mimeOf(name)})}}}}catch(e){}
+ return {cards,deck,media}}
+function mimeOf(n){const e=(n.split('.').pop()||'').toLowerCase();return ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',m4a:'audio/mp4',webm:'audio/webm'})[e]||'application/octet-stream'}
+/* card text with Anki media: ⟦img:x⟧ and ⟦snd:x⟧ become a picture and a play button */
+function cardHTML(t){return esc(t).replace(/⟦img:([^⟧]+)⟧/g,(m,n)=>'<img class="cimg" alt="" data-m="'+n+'">').replace(/⟦snd:([^⟧]+)⟧/g,(m,n)=>'<button type="button" class="csnd" data-m="'+n+'" aria-label="Play sound">'+ic('play')+' Play</button>')}
+const mediaURL={};
+async function hydrateMedia(box,deck){for(const el of box.querySelectorAll('[data-m]')){const n=el.dataset.m,k=deck+'/'+n;
+  try{if(!mediaURL[k]){const b=await idb.get('m:'+k);if(!b){if(el.tagName==='IMG')el.replaceWith('[image]');else el.remove();continue}mediaURL[k]=URL.createObjectURL(b)}}catch(e){continue}
+  if(el.tagName==='IMG')el.src=mediaURL[k];else el.onclick=ev=>{ev.stopPropagation();try{new Audio(mediaURL[k]).play()}catch(e){}}}}
 async function readXlsx(buf){await need('jszip');const zip=await JSZip.loadAsync(buf),X=s=>new DOMParser().parseFromString(s,'application/xml');
  const ss=zip.file('xl/sharedStrings.xml')?[...X(await zip.file('xl/sharedStrings.xml').async('string')).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  const sheetName=Object.keys(zip.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];if(!sheetName)throw new Error('No sheet found');
@@ -656,9 +672,11 @@ async function readXlsx(buf){await need('jszip');const zip=await JSZip.loadAsync
 async function importFile(f){const name=f.name.replace(/\.[^.]+$/,''),ext=(f.name.split('.').pop()||'').toLowerCase();
  if(f.size>60*1024*1024){toast('That file is too big (max 60 MB)');return}
  if(['apkg','colpkg','xlsx'].includes(ext)){$('impMsg').textContent='Reading '+f.name+'…';
-  try{const buf=await f.arrayBuffer();let cards,deck='';if(ext==='xlsx')cards=await readXlsx(buf);else({cards,deck}=await readAnki(buf));
+  try{const buf=await f.arrayBuffer();let cards,deck='';if(ext==='xlsx')cards=await readXlsx(buf);else{readAnki.last=readAnki(buf);({cards,deck}=await readAnki.last)}
    if(!cards.length){$('impMsg').textContent='No cards found in this file.';return}
+   let media={};if(ext!=='xlsx')({media}=await readAnki.last);
    const o=addPack({id:'deck-'+Date.now().toString(36),name:(deck&&deck!=='Default'?deck:name).slice(0,80),subtitle:'Imported from '+f.name,flashcards:cards},true);
+   if(o&&media){const names=Object.keys(media);for(const n of names){try{await idb.set('m:'+o.id+'/'+n,media[n])}catch(e){}}if(names.length)toast('Imported with '+names.length+' pictures and sounds')}
    if(o){$('impMsg').textContent='Imported '+cards.length+' cards from '+f.name;toast('Imported '+cards.length+' cards');useCourse(o.id)}}
   catch(e){$('impMsg').textContent=(e&&e.message)||'Could not read this file.';toast('Could not read this file')}return}
  importText(await f.text(),name)}

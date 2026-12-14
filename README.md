@@ -66,7 +66,7 @@ Open **Me → Courses** in the app:
   | `.csv`, `.tsv`, `.txt` | Quizlet, Anki "Notes in Plain Text", Brainscape: one card per line, split by a Tab, semicolon or comma |
   | `.json` | Darsi course packs (map, lessons, questions, flashcards). The format is shown in the guide's "Your courses" lesson. Imported packs stay private on your device and in your account if you sync. |
 
-  Images and sounds inside Anki decks aren't shown yet (they appear as `[image]`).
+  Pictures and sounds inside Anki decks come along too (they stay on the device; sync carries the cards, not the media).
 - **Copy** on any course gives you its file, so you can share it with a friend.
 
 To publish a new pack: add `packs/your-course.json` (same format as a course in `content.json`, plus a `version`), list it in `packs/index.json`, and run `python3 tools/check_content.py`.
