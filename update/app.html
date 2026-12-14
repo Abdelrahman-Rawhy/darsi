@@ -591,7 +591,7 @@ $('updBtn').onclick=manualCheck;
 
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=22;
+const APP_VERSION=23;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
@@ -904,7 +904,7 @@ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hide',v.id!=='
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(view==='lesson'?'map':view)));
 document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({revenge:'quiz',boss:'quiz',lesson:'map',library:'badges',settings:'badges',report:'focus'}[view]||view)));
 if(view!=='boss'&&boss){clearInterval(boss.tm);boss=null}
-({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary,focus:renderFocus,settings:renderSettings,welcome:renderWelcome,report:renderReport})[view]();window.scrollTo(0,0)}
+try{({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary,focus:renderFocus,settings:renderSettings,welcome:renderWelcome,report:renderReport})[view]();}catch(e){console.error('Darsi render failed',view,e);const v=document.getElementById('v-'+view);if(v)v.insertAdjacentHTML('afterbegin','<div class="card" style="margin:16px"><b>Something went wrong on this page.</b><p style="color:var(--mute)">'+esc(String(e&&e.message||e))+'</p><button onclick="location.reload()">Reload</button></div>')}window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);applyTheme();hud();route();refreshContent();loadPacksDB();
 if(IS_APP){setTimeout(checkUpdate,2500);let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>60000)checkUpdate()})}
 }

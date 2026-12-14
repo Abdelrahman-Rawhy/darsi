@@ -1,6 +1,6 @@
 {
- "v": 22,
- "note": "Design fixes: themed topic and level pickers, map stops numbered like the steps with cream rings, softer glow on the next stop.",
+ "v": 23,
+ "note": "Safer pages: if a page fails to load, you see a Reload button instead of a blank screen.",
  "apk": 18,
  "apk_note": "New orange icon in the app's button color."
 }
