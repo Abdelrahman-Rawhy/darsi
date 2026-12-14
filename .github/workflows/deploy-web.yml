@@ -1,0 +1,44 @@
+name: Deploy web app
+
+# Publishes Darsi as a website (same app, same sync) every time it changes.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths: ['update/app.html', 'docs/store/**', '.github/workflows/deploy-web.yml', 'web/CNAME']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the site
+        run: |
+          mkdir -p site
+          cp update/app.html site/index.html
+          cp docs/store/icon-512.png site/icon-512.png
+          cp PRIVACY.md site/privacy.md
+          if [ -f web/CNAME ]; then cp web/CNAME site/CNAME; fi
+          cat > site/manifest.webmanifest <<'M'
+          {"name":"Darsi","short_name":"Darsi","start_url":"./","display":"standalone","background_color":"#1b2a2a","theme_color":"#1b2a2a","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
+          M
+          sed -i 's|<title>Darsi</title>|<title>Darsi</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#1b2a2a">|' site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

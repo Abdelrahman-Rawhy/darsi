@@ -211,6 +211,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .pickers button{min-height:40px;font-size:14px}
 .pickers button.off{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .selrow{display:none;gap:10px;margin:10px 0 14px}.selrow label{flex:1;display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--mute)}
+.selbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:none;font:inherit;font-size:16px;font-weight:700;padding:0 12px}.selbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selbtn::after{content:'';flex:none;width:9px;height:9px;border-right:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(45deg) translateY(-3px)}
+#sheetBg{position:fixed;inset:0;background:rgba(10,20,20,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}#sheetBg.hide{display:none}
+#sheet{background:var(--panel);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:75vh;overflow:auto;animation:sheetUp .22s ease-out}
+#sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}#sheet h3{margin:0 0 8px}
+#sheet button{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:52px;margin:6px 0;padding:0 14px;border-radius:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:16px;font-weight:700;text-align:left}
+#sheet button.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--panel))}#sheet button.on::after{content:'';width:8px;height:14px;border-right:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(45deg) translateY(-2px)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .selrow select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 10px}
 .revbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:0 0 14px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--coral);color:var(--ink);font-weight:800;text-decoration:none}
 @media(max-width:700px){.selrow{display:flex}.pickers{display:none}}
@@ -225,7 +232,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
   <h2 id="quizTitle">Quiz arena</h2>
   <p id="quizSub" style="color:var(--mute)">Pick a topic and level, or play everything.</p>
   <div class="row" style="margin:0 0 6px"><a href="#revenge" class="hide revbtn" id="revLink">Revenge deck</a><a href="#boss" class="revbtn">Boss exam</a></div>
-  <div class="selrow"><label>Topic<select id="topicSel"></select></label><label>Level<select id="lvlSel"></select></label></div>
+  <div class="selrow"><label>Topic<button type="button" class="selbtn" id="topicSel"></button></label><label>Level<button type="button" class="selbtn" id="lvlSel"></button></label></div>
   <div class="pickers" id="topicPick"></div>
   <div class="pickers" id="lvlPick"></div>
   <div class="card" id="quizBox"></div>
@@ -416,6 +423,9 @@ bolt:'<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="#f2b632" stroke="#ff5a3
 };
 const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
 function toastI(icon,m){const t=$('toast');t.innerHTML=ic(icon)+' '+esc(m);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+function sheetPick(title,opts,cur,cb){let bg=$('sheetBg');if(!bg){bg=document.createElement('div');bg.id='sheetBg';bg.className='hide';bg.innerHTML='<div id="sheet" role="dialog" aria-modal="true"></div>';document.body.appendChild(bg);bg.onclick=e=>{if(e.target===bg)bg.classList.add('hide')}}
+ $('sheet').innerHTML='<div class="grab"></div><h3>'+esc(title)+'</h3>'+opts.map((o,k)=>'<button type="button" data-k="'+k+'" class="'+(o[0]===cur?'on':'')+'">'+esc(o[1])+'</button>').join('');
+ $('sheet').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{bg.classList.add('hide');buzz(8);cb(opts[+b.dataset.k][0])});bg.classList.remove('hide')}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 
 const dkey=o=>{const t=new Date();t.setDate(t.getDate()+o);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
@@ -440,7 +450,7 @@ const firstOpen=NODES.findIndex(d=>!S.learned[d[0]]);
 let h='<path d="'+path+'" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>';
 NODES.forEach((d,i)=>{const [x,y]=pts[i],done=S.learned[d[0]],cur=i===firstOpen,sc=S.topic[d[0]],pct=sc&&sc.t?Math.round(sc.c/sc.t*100):null;
 const fill=done?'var(--gold)':cur?'var(--coral)':'var(--teal)';
-h+='<g class="node" data-t="'+d[0]+'" tabindex="0" role="button" aria-label="'+esc(d[1]+' '+d[2])+'" style="cursor:pointer">'+(cur?'<circle cx="'+x+'" cy="'+y+'" r="30" fill="var(--coral)" opacity=".25"><animate attributeName="r" values="24;34;24" dur="1.6s" repeatCount="indefinite"/></circle>':'')+'<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+fill+'" stroke="var(--deep)" stroke-width="3"/>'+(done?'<path d="M'+(x-8)+' '+y+' l6 6 l11 -12" stroke="#1b2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>':'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Silkscreen" font-size="12" fill="#fff">'+(i)+'</text>');
+h+='<g class="node" data-t="'+d[0]+'" tabindex="0" role="button" aria-label="'+esc(d[1]+' '+d[2])+'" style="cursor:pointer">'+(cur?'<circle cx="'+x+'" cy="'+y+'" r="30" fill="none" stroke="var(--coral)" stroke-width="3" opacity=".6"><animate attributeName="r" values="27;34;27" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;.15;.7" dur="1.6s" repeatCount="indefinite"/></circle>':'')+'<circle cx="'+x+'" cy="'+(y+2.5)+'" r="25" fill="#000" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="22" fill="'+fill+'" stroke="#fffaf0" stroke-width="3.5"/>'+(done?'<path d="M'+(x-8)+' '+y+' l6 6 l11 -12" stroke="#1b2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>':'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="Silkscreen" font-size="13" fill="#fff">'+(i+1)+'</text>');
 const lx=N?132:(i%2?x+32:x-32),anc=N||i%2?'start':'end';
 h+='<text x="'+lx+'" y="'+(y-2)+'" text-anchor="'+anc+'" font-family="Fredoka, Rubik, sans-serif" font-weight="600" font-size="'+(N?16:17)+'" fill="var(--ink)">'+esc(d[2])+'</text><text x="'+lx+'" y="'+(y+15)+'" text-anchor="'+anc+'" font-size="12" fill="var(--mute)">'+esc(d[1])+(pct!==null?' · '+pct+'% right':'')+'</text></g>'});
 svg.innerHTML=h;
@@ -488,9 +498,11 @@ const id=QID[i];if(!ok){S.rev[id]=0}else if(S.rev[id]!==undefined){S.rev[id]++;i
 if(ok)gain(PTS[q[1]]*10*(xpMult||1),PTS[q[1]],'+'+PTS[q[1]]*10*(xpMult||1)+' XP');else save()}
 function pickers(){$('topicPick').innerHTML='<button data-t="" class="'+(qf.t?'off':'')+'">All topics</button>'+Object.keys(T).map(k=>'<button data-t="'+k+'" class="'+(qf.t===k?'':'off')+'">'+esc(T[k])+'</button>').join('');
 $('lvlPick').innerHTML=[0,1,2,3,4].map(l=>'<button data-l="'+l+'" class="'+(qf.l===l?'':'off')+'">'+(l?LVN[l]:'All levels')+'</button>').join('');
-$('topicSel').innerHTML='<option value="">All topics</option>'+Object.keys(T).map(k=>'<option value="'+k+'"'+(qf.t===k?' selected':'')+'>'+esc(T[k])+'</option>').join('');
-$('lvlSel').innerHTML=[0,1,2,3,4].map(l=>'<option value="'+l+'"'+(qf.l===l?' selected':'')+'>'+(l?LVN[l]:'All levels')+'</option>').join('');
-$('topicSel').onchange=e=>{qf.t=e.target.value;startQuiz()};$('lvlSel').onchange=e=>{qf.l=+e.target.value;startQuiz()};
+{const tops=[['','All topics'],...Object.keys(T).map(k=>[k,T[k]])],lvls=[0,1,2,3,4].map(l=>[l,l?LVN[l]:'All levels']);
+ $('topicSel').innerHTML='<span>'+esc((tops.find(x=>x[0]===qf.t)||tops[0])[1])+'</span>';$('lvlSel').innerHTML='<span>'+esc((lvls.find(x=>x[0]===qf.l)||lvls[0])[1])+'</span>';
+ $('topicSel').onclick=()=>sheetPick('Topic',tops,qf.t,v=>{qf.t=v;startQuiz()});$('lvlSel').onclick=()=>sheetPick('Level',lvls,qf.l,v=>{qf.l=v;startQuiz()})}
+
+
 {const n=Object.keys(S.rev).filter(k=>k in IDX).length,r=$('revLink');r.classList.toggle('hide',!n);r.textContent='Revenge deck: '+n+' waiting'}
 $('topicPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{qf.t=b.dataset.t;startQuiz()});$('lvlPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{qf.l=+b.dataset.l;startQuiz()})}
 let qq=[],qi=0,qok=0;
@@ -579,7 +591,7 @@ $('updBtn').onclick=manualCheck;
 
 
 /* ---------- self-update (like Yawmi): app part over the air, new APKs through Android's installer ---------- */
-const APP_VERSION=21;
+const APP_VERSION=22;
 const IS_APP=location.protocol==='file:';
 const NATIVE=window.DarsiNative||null;
 const APK_URL='https://github.com/Abdelrahman-Rawhy/darsi/releases/latest/download/Darsi.apk';
