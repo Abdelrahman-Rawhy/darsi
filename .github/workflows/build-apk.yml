@@ -33,7 +33,7 @@ jobs:
       - name: Build signed APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk LevelUp.apk
 
       - name: Publish release
