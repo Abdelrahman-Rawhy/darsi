@@ -1,6 +1,6 @@
 {
- "v": 2,
- "note": "Darsi now updates itself. New features and lessons download in the background, and big updates install from inside the app.",
+ "v": 3,
+ "note": "Made for phones: a new tab bar at the bottom shows every screen, a slimmer top bar, map labels that never get cut off, topic and level menus in the quiz, bigger buttons, and pop-ups that no longer cover Check or Next. Long code words now wrap on small screens.",
  "apk": 8,
  "apk_note": "Fixes the crash when the app opens. This version can update itself, just like Yawmi, and stays below the notch."
 }
