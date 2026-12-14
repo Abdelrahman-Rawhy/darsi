@@ -1,6 +1,6 @@
 {
- "v": 24,
- "note": "Web: Me and Settings in the top menu.",
+ "v": 25,
+ "note": "Manual backup moved to Settings → Advanced. Sync is the main way now.",
  "apk": 18,
  "apk_note": "New orange icon in the app's button color."
 }
