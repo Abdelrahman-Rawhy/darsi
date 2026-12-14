@@ -1,6 +1,6 @@
 {
- "v": 25,
- "note": "Manual backup moved to Settings → Advanced. Sync is the main way now.",
- "apk": 18,
- "apk_note": "New orange icon in the app's button color."
+ "v": 26,
+ "note": "Arabic interface, Anki pictures and sounds.",
+ "apk": 21,
+ "apk_note": "New: home screen widget (streak + daily minimum), pictures and sounds in Anki cards, and Arabic interface (Settings → Language)."
 }
