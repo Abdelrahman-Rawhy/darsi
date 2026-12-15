@@ -29,6 +29,43 @@ code{overflow-wrap:anywhere}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="comfort">
+/* ---------- comfort pass: one spacing scale (4 / 8 / 12 / 16 / 24), calmer type, roomier taps ---------- */
+body{line-height:1.6}
+h2{margin:0 0 12px;letter-spacing:-.2px}h3{margin:0 0 10px;line-height:1.2}
+p{margin:0 0 12px}
+.card{border-radius:20px;padding:20px}
+.view>.card+.card,.wrap>.card+.card,.card+details.card,details.card+.card{margin-top:16px!important}
+small{font-size:13px;line-height:1.45}
+button{min-height:46px;border-radius:14px}
+.row{gap:10px}
+.setrow{padding:16px 0;gap:10px 16px}.setrow b{margin-bottom:2px}.setrow small{display:block;max-width:46ch}
+.seg{gap:8px}.seg button{min-height:42px;padding:0 14px;border-radius:12px}
+.sgrp{margin:28px 4px 10px}
+.steps{display:grid;gap:10px}
+.step{padding:14px 14px}
+.minbox,.exrow{margin-top:14px;padding:14px 16px;border-radius:16px}
+.minrow{margin-top:12px;gap:8px 16px}
+.replink{margin-top:12px;padding:14px 16px;border-radius:16px}
+.tdgoal{margin:18px 0 8px}
+.wkhead{margin-top:18px}
+.fstats{gap:12px;margin-top:16px}.tile{padding:12px 6px;border-radius:14px;gap:4px}
+.tasklbl{gap:8px}.tasklbl input,.selbtn{min-height:50px;border-radius:14px}
+.mecard .fstats{margin-top:12px}
+.bars>div{padding:6px 0}
+.lesson li{margin:6px 0}.lesson h3{margin-top:18px}
+.opts{gap:10px}.opt{min-height:54px;border-radius:14px}
+#sheet{padding:12px 20px calc(22px + env(safe-area-inset-bottom))}
+.today{gap:12px}.hero{gap:28px}
+@media(max-width:700px){
+ body{padding-bottom:96px}
+ h1{font-size:30px;line-height:1.1}h2{font-size:26px}h3{font-size:20px}
+ .card{padding:18px}
+ .wrap{padding:0 16px}
+ .tile b{font-size:22px!important}
+ #tabbar{padding-top:8px}#tabbar a{min-height:54px;gap:3px}
+}
+</style>
 </head>
 <body>
 
