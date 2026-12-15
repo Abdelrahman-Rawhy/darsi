@@ -1,6 +1,6 @@
 {
- "v": 29,
+ "v": 30,
  "note": "Fixes: flashcards no longer skip cards when you open the page; time and date pickers in Darsi's style; 12h/24h clock; Updates in Settings.",
- "apk": 21,
- "apk_note": "New: share your streak card to WhatsApp, Instagram or any app."
+ "apk": 22,
+ "apk_note": "Darsi now shows up in the Share and Open with menus: share a course pack, Anki deck or Excel file straight into Darsi."
 }

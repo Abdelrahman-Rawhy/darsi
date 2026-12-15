@@ -1019,6 +1019,11 @@ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttr
 document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+({revenge:'quiz',boss:'quiz',lesson:'map',library:'badges',settings:'badges',report:'focus'}[view]||view)));
 if(view!=='boss'&&boss){clearInterval(boss.tm);boss=null}
 try{({map:renderHome,lesson:()=>renderLesson(arg),quiz:startQuiz,boss:bossIntro,revenge:renderRev,cards:nextCard,quests:renderQuests,badges:renderBadges,library:renderLibrary,focus:renderFocus,settings:renderSettings,welcome:renderWelcome,report:renderReport})[view]();}catch(e){console.error('Darsi render failed',view,e);const v=document.getElementById('v-'+view);if(v)v.insertAdjacentHTML('afterbegin','<div class="card" style="margin:16px"><b>Something went wrong on this page.</b><p style="color:var(--mute)">'+esc(String(e&&e.message||e))+'</p><button onclick="location.reload()">Reload</button></div>')}window.scrollTo(0,0)}
+/* a file shared into Darsi from another app ("Share" or "Open with") */
+window.darsiIncoming=async()=>{try{if(!NATIVE||!NATIVE.incomingInfo)return;const info=NATIVE.incomingInfo();if(!info)return;const k=info.lastIndexOf('|'),name=info.slice(0,k),size=+info.slice(k+1);
+ const out=new Uint8Array(size),step=393216;for(let o=0;o<size;o+=step){const b=atob(NATIVE.incomingChunk(o,step));for(let j=0;j<b.length;j++)out[o+j]=b.charCodeAt(j)}
+ NATIVE.incomingDone();location.hash='library';await new Promise(r=>setTimeout(r,300));await importFile(new File([out],/\.[a-z0-9]+$/i.test(name)?name:name+'.json'))}catch(e){toast('Could not read this file')}};
+setTimeout(()=>window.darsiIncoming(),900);
 window.addEventListener('hashchange',route);applyTheme();applyLang();hud();route();refreshContent();loadPacksDB();
 if(IS_APP){setTimeout(checkUpdate,2500);let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>60000)checkUpdate()})}
 }

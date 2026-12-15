@@ -103,8 +103,46 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(onDownloaded, f, Context.RECEIVER_EXPORTED);
         else registerReceiver(onDownloaded, f);
 
+        takeIncoming(getIntent());
         if (state != null) web.restoreState(state);
         else web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /* ---------- "Share" / "Open with" a course or deck file into Darsi ---------- */
+    private byte[] incoming = null;
+    private String incomingName = "";
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        takeIncoming(i);
+        js("window.darsiIncoming&&darsiIncoming()");
+    }
+
+    private void takeIncoming(Intent i) {
+        if (i == null) return;
+        Uri u = null;
+        if (Intent.ACTION_SEND.equals(i.getAction())) u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+        else if (Intent.ACTION_VIEW.equals(i.getAction())) u = i.getData();
+        if (u == null) return;
+        try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[65536]; int n; long total = 0;
+            while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > 60L * 1024 * 1024) return; }
+            incoming = out.toByteArray();
+            incomingName = nameOf(u);
+        } catch (Exception e) { incoming = null; }
+        i.setAction(Intent.ACTION_MAIN);   // don't import twice after rotation
+    }
+
+    private String nameOf(Uri u) {
+        String name = null;
+        try (Cursor c = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) name = c.getString(0);
+        } catch (Exception ignored) {}
+        if (name == null) name = u.getLastPathSegment();
+        return name == null ? "shared-file" : name;
     }
 
     /** What the web page can ask the phone to do. */
@@ -136,6 +174,24 @@ public class MainActivity extends Activity {
             if (whenMs > 0) askNotify();
             Reminders.focusAt(MainActivity.this, (long) whenMs);
         }
+
+        /** A file shared into Darsi: its name and size, or "" when there is none. */
+        @JavascriptInterface
+        public String incomingInfo() {
+            if (incoming == null) return "";
+            return incomingName.replace("|", "_") + "|" + incoming.length;
+        }
+
+        /** Part of the shared file as base64 (read in pieces so big decks fit). */
+        @JavascriptInterface
+        public String incomingChunk(int from, int len) {
+            if (incoming == null || from >= incoming.length) return "";
+            int n = Math.min(len, incoming.length - from);
+            return android.util.Base64.encodeToString(incoming, from, n, android.util.Base64.NO_WRAP);
+        }
+
+        @JavascriptInterface
+        public void incomingDone() { incoming = null; }
 
         /** Shares a PNG (base64) through Android's share menu: WhatsApp, Instagram, Telegram, anything. */
         @JavascriptInterface
