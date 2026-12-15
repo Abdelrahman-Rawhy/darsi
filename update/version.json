@@ -1,6 +1,6 @@
 {
- "v": 32,
- "note": "Me shows only you (level, badges, weakest topics first). About Darsi and updates moved to Settings.",
+ "v": 33,
+ "note": "Clearer app: Settings is the gear at the top, grouped into Study, Reminders, Account and App. Me shows your level and stats.",
  "apk": 22,
  "apk_note": "Darsi now shows up in the Share and Open with menus: share a course pack, Anki deck or Excel file straight into Darsi."
 }
