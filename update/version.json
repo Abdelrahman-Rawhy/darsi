@@ -1,6 +1,6 @@
 {
- "v": 31,
- "note": "New clock-dial time picker and calendar date picker, like Google's but in Darsi colors.",
+ "v": 32,
+ "note": "Me shows only you (level, badges, weakest topics first). About Darsi and updates moved to Settings.",
  "apk": 22,
  "apk_note": "Darsi now shows up in the Share and Open with menus: share a course pack, Anki deck or Excel file straight into Darsi."
 }
