@@ -1,6 +1,6 @@
 {
- "v": 28,
- "note": "Exam countdown, Pomodoro breaks and a streak card you can share.",
+ "v": 29,
+ "note": "Fixes: flashcards no longer skip cards when you open the page; time and date pickers in Darsi's style; 12h/24h clock; Updates in Settings.",
  "apk": 21,
  "apk_note": "New: share your streak card to WhatsApp, Instagram or any app."
 }
