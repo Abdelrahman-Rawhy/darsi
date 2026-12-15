@@ -1,6 +1,6 @@
 {
- "v": 30,
- "note": "Fixes: flashcards no longer skip cards when you open the page; time and date pickers in Darsi's style; 12h/24h clock; Updates in Settings.",
+ "v": 31,
+ "note": "New clock-dial time picker and calendar date picker, like Google's but in Darsi colors.",
  "apk": 22,
  "apk_note": "Darsi now shows up in the Share and Open with menus: share a course pack, Anki deck or Excel file straight into Darsi."
 }
